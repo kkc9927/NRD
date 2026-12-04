@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v3)</title>
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v4 - FX & Passive Edition)</title>
 <style>
   :root {
     --bg-dark: #0d1117;
@@ -793,37 +793,37 @@ const UNITS = {
   j_6tail: { name: '6미 인주력 우타카타', grade: 'jinchuriki', isSpecialTab: true, atk: 740, spd: 1.35, range: 155, skill: 'slow', desc: '비눗방울 산성 폭발 (이감 -30%)', icon: '🫧', recipe: { sai: 2, karin: 1 } },
   j_7tail: { name: '7미 인주력 후우', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.5, range: 150, skill: 'buff', desc: '인분 은신술 (주변 공속 +25%)', icon: '🪲', recipe: { hinata_rare: 1, anbu: 1 } },
 
-  // [전설]
-  naruto_6tail:  { name: '나루토(꼬리 6개)', grade: 'legend', atk: 1450, spd: 1.45, range: 155, skill: 'aoe', desc: '연속 미수옥 난사', icon: '🦊', recipe: { naruto_4tail: 1, jiraiya_u: 1 } },
-  sasuke_susano: { name: '사스케(스사노오)', grade: 'legend', atk: 1550, spd: 1.4, range: 160, skill: 'armor', desc: '스사노오 화살 (방깎 -22)', icon: '🟣', recipe: { sasuke_2yr: 1, itachi_aka: 1 } },
-  minato_l:      { name: '나미카제 미나토', grade: 'legend', atk: 1500, spd: 1.85, range: 155, skill: 'aoe', desc: '비뢰신 2단 & 나선환', icon: '⚡', recipe: { jiraiya_u: 1, kakashi_base: 2 } },
-  nagato_l:      { name: '나가토(페인 육도)', grade: 'legend', atk: 1480, spd: 1.35, range: 165, skill: 'stun', desc: '신라천정 & 지폭천성 (광역 기절)', icon: '🌀', recipe: { itachi_aka: 1, jiraiya_u: 1 } },
-  tobi_l:        { name: '토비(가면남)', grade: 'legend', atk: 1420, spd: 1.4, range: 150, skill: 'slow', desc: '카무이 시공간 왜곡 (이감 -35%)', icon: '🎭', recipe: { deidara_aka: 1, orochimaru_u: 1 } },
-  sannin_trio:   { name: '전설의 3닌자 집결', grade: 'legend', atk: 1600, spd: 1.35, range: 160, skill: 'buff', desc: '삼위일체 소환술 (공속 +30%)', icon: '👑', recipe: { jiraiya_u: 1, tsunade_u: 1, orochimaru_u: 1 } },
+  // [전설] - 고유 패시브 및 2중 효과 시작
+  naruto_6tail:  { name: '나루토(꼬리 6개)', grade: 'legend', atk: 1450, spd: 1.45, range: 185, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit'], desc: '미수옥 난사 · 폭주 치명타(2.2배)', icon: '🦊', recipe: { naruto_4tail: 1, jiraiya_u: 1 } },
+  sasuke_susano: { name: '사스케(스사노오)', grade: 'legend', atk: 1550, spd: 1.4, range: 195, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot'], desc: '스사노오 화살 · 방깎(-25) & 아마테라스', icon: '🟣', recipe: { sasuke_2yr: 1, itachi_aka: 1 } },
+  minato_l:      { name: '나미카제 미나토', grade: 'legend', atk: 1500, spd: 1.9, range: 190, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'chain'], desc: '비뢰신 2단 · 연쇄 공간이동(3명 동시)', icon: '⚡', recipe: { jiraiya_u: 1, kakashi_base: 2 } },
+  nagato_l:      { name: '나가토(페인 육도)', grade: 'legend', atk: 1480, spd: 1.35, range: 205, skill: 'stun', fx: 'gravity', passives: ['stun', 'aoe', 'slow'], desc: '지폭천성 · 광역 속박 & 중력 이감(-35%)', icon: '🌀', recipe: { itachi_aka: 1, jiraiya_u: 1 } },
+  tobi_l:        { name: '토비(가면남)', grade: 'legend', atk: 1420, spd: 1.4, range: 185, skill: 'slow', fx: 'gravity', passives: ['slow', 'armor'], desc: '카무이 왜곡 · 이감(-40%) & 방깎(-20)', icon: '🎭', recipe: { deidara_aka: 1, orochimaru_u: 1 } },
+  sannin_trio:   { name: '전설의 3닌자 집결', grade: 'legend', atk: 1600, spd: 1.35, range: 200, skill: 'buff', fx: 'nature', passives: ['buff', 'aoe'], desc: '삼위일체 · 주변 공속(+35%) & 광역 소환', icon: '👑', recipe: { jiraiya_u: 1, tsunade_u: 1, orochimaru_u: 1 } },
 
-  // [엘리트]
-  naruto_sage:   { name: '선인모드 나루토', grade: 'elite', atk: 3400, spd: 1.5, range: 165, skill: 'aoe', desc: '선법 초대옥 나선다련환', icon: '🟠', recipe: { naruto_6tail: 1, minato_l: 1 } },
-  sasuke_ems:    { name: '영원한 만화경 사스케', grade: 'elite', atk: 3600, spd: 1.55, range: 165, skill: 'dot', desc: '염둔 카구츠치', icon: '🔮', recipe: { sasuke_susano: 1, h_kirin: 1 } },
-  madara_edo:    { name: '예토전생 마다라', grade: 'elite', atk: 3800, spd: 1.45, range: 175, skill: 'aoe', desc: '천애진성 운석 낙하', icon: '☄️', recipe: { tobi_l: 1, h_hashirama: 1 } },
-  itachi_edo:    { name: '예토전생 이타치', grade: 'elite', atk: 3500, spd: 1.55, range: 165, skill: 'stun', desc: '이자나미 무한 루프 (장시간 기절)', icon: '🪶', recipe: { itachi_aka: 1, nagato_l: 1 } },
-  guy_7gate:     { name: '마이트 가이(7문)', grade: 'elite', atk: 3900, spd: 1.9, range: 140, skill: 'armor', desc: '점심 호랑이 충격파 (방깎 -30)', icon: '🐯', recipe: { lee_6gate: 1, sannin_trio: 1 } },
+  // [엘리트] - 3중 복합 특수능력
+  naruto_sage:   { name: '선인모드 나루토', grade: 'elite', atk: 3400, spd: 1.5, range: 225, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'stun', 'crit'], desc: '선법 초대옥 나선다련환 · 광역 기절 & 치명타', icon: '🟠', recipe: { naruto_6tail: 1, minato_l: 1 } },
+  sasuke_ems:    { name: '영원한 만화경 사스케', grade: 'elite', atk: 3600, spd: 1.55, range: 230, skill: 'dot', fx: 'amaterasu', passives: ['dot', 'armor', 'chain'], desc: '염둔 카구츠치 · 흑염 전이(3명) & 방깎(-32)', icon: '🔮', recipe: { sasuke_susano: 1, h_kirin: 1 } },
+  madara_edo:    { name: '예토전생 마다라', grade: 'elite', atk: 3800, spd: 1.45, range: 245, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'stun', 'armor'], desc: '천애진성 운석 · 광역 기절 & 방깎(-35)', icon: '☄️', recipe: { tobi_l: 1, h_hashirama: 1 } },
+  itachi_edo:    { name: '예토전생 이타치', grade: 'elite', atk: 3500, spd: 1.55, range: 230, skill: 'stun', fx: 'amaterasu', passives: ['stun', 'dot', 'slow'], desc: '이자나미 & 토츠카의 검 · 장시간 기절/흑염', icon: '🪶', recipe: { itachi_aka: 1, nagato_l: 1 } },
+  guy_7gate:     { name: '마이트 가이(7문)', grade: 'elite', atk: 3900, spd: 1.95, range: 195, skill: 'armor', fx: 'dragon', passives: ['armor', 'stun', 'crit'], desc: '점심 호랑이 · 방깎(-38) & 폭압 기절/치명타', icon: '🐯', recipe: { lee_6gate: 1, sannin_trio: 1 } },
 
-  // [에픽]
-  naruto_kcm:    { name: '나루토(구미 링크 모드)', grade: 'epic', atk: 7800, spd: 1.65, range: 175, skill: 'aoe', desc: '행성 나선환 & 미수옥', icon: '🌟', recipe: { naruto_sage: 1, minato_l: 1 } },
-  sasuke_rinne:  { name: '윤회안 사스케', grade: 'epic', atk: 8200, spd: 1.65, range: 175, skill: 'armor', desc: '천수력 & 지폭천성 (방깎 -40)', icon: '👁️‍🗨️', recipe: { sasuke_ems: 1, nagato_l: 1 } },
-  obito_10tail:  { name: '십미 인주력 오비토', grade: 'epic', atk: 8000, spd: 1.5, range: 175, skill: 'dot', desc: '구도옥 & 누노보코의 검', icon: '⚪', recipe: { tobi_l: 1, j_1tail: 1, j_4tail: 1 } },
-  hashirama_sage:{ name: '선인 하시라마(진수천수)', grade: 'epic', atk: 8500, spd: 1.5, range: 180, skill: 'stun', desc: '선법 목둔 진수천수 정토화', icon: '🗿', recipe: { h_hashirama: 1, h_tobirama: 1, sannin_trio: 1 } },
+  // [에픽] - 원작 각성 오라 & 광역 지배력
+  naruto_kcm:    { name: '나루토(구미 링크 모드)', grade: 'epic', atk: 7800, spd: 1.65, range: 275, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'buff', 'chain'], desc: '행성 나선환 · 연쇄 폭격(4명) & 차크라 공속(+35%)', icon: '🌟', recipe: { naruto_sage: 1, minato_l: 1 } },
+  sasuke_rinne:  { name: '윤회안 사스케', grade: 'epic', atk: 8200, spd: 1.65, range: 280, skill: 'armor', fx: 'lightning', passives: ['armor', 'stun', 'chain'], desc: '천수력 & 지폭천성 · 방깎(-48) & 전격 연쇄', icon: '👁️‍🗨️', recipe: { sasuke_ems: 1, nagato_l: 1 } },
+  obito_10tail:  { name: '십미 인주력 오비토', grade: 'epic', atk: 8000, spd: 1.5, range: 285, skill: 'dot', fx: 'gravity', passives: ['dot', 'slow', 'armor'], desc: '구도옥 · 절대 이감(-50%) & 방깎(-45) & 소멸독', icon: '⚪', recipe: { tobi_l: 1, j_1tail: 1, j_4tail: 1 } },
+  hashirama_sage:{ name: '선인 하시라마(진수천수)', grade: 'epic', atk: 8500, spd: 1.5, range: 290, skill: 'stun', fx: 'nature', passives: ['stun', 'aoe', 'buff'], desc: '선법 목둔 진수천수 · 광역 속박 & 선술 공속(+40%)', icon: '🗿', recipe: { h_hashirama: 1, h_tobirama: 1, sannin_trio: 1 } },
 
-  // [인피니티]
-  inf_naruto:  { name: '인피니티 나루토(육도)', grade: 'infinity', atk: 19500, spd: 1.8, range: 190, skill: 'aoe', desc: '육도 초대옥 나선수리검', icon: '☀️', woodCost: 2, recipe: { naruto_kcm: 1, obito_10tail: 1 } },
-  inf_sasuke:  { name: '인피니티 사스케', grade: 'infinity', atk: 20500, spd: 1.8, range: 190, skill: 'armor', desc: '완전체 스사노오 뇌절 (방깎 -55)', icon: '🌙', woodCost: 2, recipe: { sasuke_rinne: 1, itachi_edo: 1 } },
-  inf_madara:  { name: '인피니티 육도 마다라', grade: 'infinity', atk: 21500, spd: 1.7, range: 195, skill: 'aoe', desc: '무한 츠쿠요미 & 윤묘 변옥', icon: '🩸', woodCost: 2, recipe: { madara_edo: 1, obito_10tail: 1 } },
-  inf_guy:     { name: '인피니티 밤가이(8문)', grade: 'infinity', atk: 24000, spd: 2.1, range: 165, skill: 'stun', desc: '사문 개방 · 밤가이 공간 왜곡', icon: '🐉', woodCost: 2, recipe: { guy_7gate: 1, hashirama_sage: 1 } },
+  // [인피니티] - 전장 절반 이상 커버하는 초장거리 사거리(380~420) + 4중 특수능력
+  inf_naruto:  { name: '인피니티 나루토(육도)', grade: 'infinity', atk: 19500, spd: 1.8, range: 400, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit', 'buff', 'chain'], desc: '육도 초대옥 나선수리검 · 5연쇄 폭격 & 선술 오라', icon: '☀️', woodCost: 2, recipe: { naruto_kcm: 1, obito_10tail: 1 } },
+  inf_sasuke:  { name: '인피니티 사스케', grade: 'infinity', atk: 20500, spd: 1.8, range: 410, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot', 'stun', 'crit'], desc: '완전체 스사노오 뇌절 · 방깎(-65) & 흑염/기절', icon: '🌙', woodCost: 2, recipe: { sasuke_rinne: 1, itachi_edo: 1 } },
+  inf_madara:  { name: '인피니티 육도 마다라', grade: 'infinity', atk: 21500, spd: 1.7, range: 420, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'slow', 'stun', 'armor'], desc: '무한 츠쿠요미 · 전체급 환술 이감(-55%) & 운석', icon: '🩸', woodCost: 2, recipe: { madara_edo: 1, obito_10tail: 1 } },
+  inf_guy:     { name: '인피니티 밤가이(8문)', grade: 'infinity', atk: 24000, spd: 2.1, range: 360, skill: 'stun', fx: 'dragon', passives: ['stun', 'armor', 'crit', 'aoe'], desc: '사문 개방 · 밤가이 혈룡 공간 왜곡 & 즉사급 치명타', icon: '🐉', woodCost: 2, recipe: { guy_7gate: 1, hashirama_sage: 1 } },
 
-  // [파멸 & 창조]
-  ruin_indra_sasuke: { name: '파멸: 인드라 스사노오', grade: 'ruin', atk: 52000, spd: 1.95, range: 210, skill: 'aoe', desc: '인드라의 화살 (맵 전체급 섬멸)', icon: '🏹', woodCost: 3, recipe: { inf_sasuke: 1, inf_madara: 1 } },
-  creation_ashura:   { name: '창조: 아수라 육도나루토', grade: 'creation', atk: 55000, spd: 2.0, range: 210, skill: 'buff', desc: '육도·초대옥 나선수리검 & 신성 오라', icon: '🔱', woodCost: 3, recipe: { inf_naruto: 1, hashirama_sage: 1 } },
-  creation_majestic: { name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 230, skill: 'aoe', desc: '나루토×사스케 궁극 합체 구미 스사노오', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } }
+  // [파멸 & 창조] - 사거리 999(맵 전체 전 구간 타격) + 원작 최강 신화 패시브 총집합
+  ruin_indra_sasuke: { name: '파멸: 인드라 스사노오', grade: 'ruin', atk: 52000, spd: 1.95, range: 999, skill: 'aoe', fx: 'indra', passives: ['global', 'aoe', 'armor', 'stun', 'crit'], desc: '인드라의 화살 · [맵 전체 사거리] 방깎(-80) & 번개 섬멸', icon: '🏹', woodCost: 3, recipe: { inf_sasuke: 1, inf_madara: 1 } },
+  creation_ashura:   { name: '창조: 아수라 육도나루토', grade: 'creation', atk: 55000, spd: 2.0, range: 999, skill: 'buff', fx: 'ashura', passives: ['global', 'aoe', 'buff', 'chain', 'crit'], desc: '육도·초대옥 나선수리검 · [맵 전체 사거리] 전 아군 공속+50%', icon: '🔱', woodCost: 3, recipe: { inf_naruto: 1, hashirama_sage: 1 } },
+  creation_majestic: { name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } }
 };
 
 const NORMAL_POOL = ['naruto', 'sasuke', 'sakura', 'kabuto', 'karin', 'anbu', 'sasori_n', 'sai', 'yamato'];
@@ -860,6 +860,8 @@ const state = {
   warehouse: {},
   enemies: [],
   effects: [],
+  particles: [],
+  screenShake: 0,
   selectedUnitId: null,
   draggingUnit: null,
   hoverCell: null,
@@ -1065,7 +1067,10 @@ function craftUnit(targetKey) {
   SFX.craft();
   if (finalSlot) {
     const pos = getSlotCenter(finalSlot.col, finalSlot.row);
-    addFloatingText(pos.x, pos.y - 20, `✨ ${def.name} 완성!`, GRADES[def.grade].color);
+    addFloatingText(pos.x, pos.y - 22, `✨ ${def.name} 완성!`, GRADES[def.grade].color);
+    spawnBurstParticles(pos.x, pos.y, GRADES[def.grade].color, 26, 130);
+    state.effects.push({ type: 'shockwave', x: pos.x, y: pos.y, radius: 10, maxRadius: 85, color: GRADES[def.grade].color, life: 0.45, maxLife: 0.45 });
+    if (GRADES[def.grade].order >= 7) triggerShake(8);
   }
   updateUI();
 }
@@ -1380,31 +1385,113 @@ function sellSelectedUnit() {
 // ============================================================================
 // 8. 전투 & 메인 루프 업데이트
 // ============================================================================
+function triggerShake(amount) {
+  state.screenShake = Math.max(state.screenShake, amount);
+}
+
+function spawnBurstParticles(x, y, color, count = 14, speed = 95) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = (0.3 + Math.random() * 0.8) * speed;
+    state.particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      size: 2 + Math.random() * 3.5,
+      color,
+      life: 0.35 + Math.random() * 0.35,
+      maxLife: 0.7
+    });
+  }
+}
+
 function addFloatingText(x, y, text, color = '#fff') {
   state.effects.push({ type: 'text', x, y, text, color, life: 1.0 });
 }
 
-function addBeamEffect(x1, y1, x2, y2, color, isAoe = false) {
-  state.effects.push({ type: 'beam', x1, y1, x2, y2, color, isAoe, life: 0.18 });
+function getFxStyle(unitDef) {
+  if (unitDef.fx) return unitDef.fx;
+  if (unitDef.skill === 'aoe') return 'rasengan';
+  if (unitDef.skill === 'armor') return 'lightning';
+  if (unitDef.skill === 'dot') return 'amaterasu';
+  if (unitDef.skill === 'stun') return 'gravity';
+  if (unitDef.skill === 'slow') return 'water';
+  return 'normal';
 }
 
-function dealDamage(enemy, rawAtk, unitDef) {
-  const effArmor = Math.max(-20, enemy.baseArmor - enemy.armorDebuff);
-  const mult = effArmor >= 0 ? (100 / (100 + effArmor * 4)) : (1 + Math.min(0.6, Math.abs(effArmor) * 0.02));
-  const finalDmg = Math.max(1, rawAtk * mult);
+function spawnSkillVisual(u, target, unitDef, isCrit = false) {
+  const color = GRADES[unitDef.grade].color;
+  const order = GRADES[unitDef.grade].order;
+  const fx = getFxStyle(unitDef);
+
+  // 투사체/번개/빔 연출
+  state.effects.push({
+    type: 'skill_proj',
+    fx,
+    x1: u.x, y1: u.y,
+    x2: target.x, y2: target.y,
+    color,
+    order,
+    life: 0.26,
+    maxLife: 0.26
+  });
+
+  // 착탄 폭발 & 충격파
+  const blastRadius = (fx === 'indra' || fx === 'majestic' || fx === 'ashura') ? 135 :
+                      (order >= 7 ? 95 : (unitDef.skill === 'aoe' ? 75 : 38));
+
+  state.effects.push({
+    type: 'shockwave',
+    fx,
+    x: target.x, y: target.y,
+    radius: 8,
+    maxRadius: blastRadius,
+    color,
+    life: 0.32,
+    maxLife: 0.32
+  });
+
+  const pCount = Math.min(32, 6 + order * 3 + (isCrit ? 8 : 0));
+  spawnBurstParticles(target.x, target.y, color, pCount, 60 + order * 12);
+
+  if (order >= 9) triggerShake(6);
+  else if (order >= 7 && isCrit) triggerShake(3.5);
+}
+
+function hasPassive(unitDef, pName) {
+  if (unitDef.passives && unitDef.passives.includes(pName)) return true;
+  return unitDef.skill === pName;
+}
+
+function dealDamage(enemy, rawAtk, unitDef, isCrit = false) {
+  const order = GRADES[unitDef.grade].order;
+  const effArmor = Math.max(-40, enemy.baseArmor - enemy.armorDebuff);
+  const mult = effArmor >= 0 ? (100 / (100 + effArmor * 4)) : (1 + Math.min(0.85, Math.abs(effArmor) * 0.02));
+  const finalDmg = Math.max(1, rawAtk * mult * (isCrit ? 2.2 : 1.0));
   enemy.hp -= finalDmg;
 
-  if (unitDef.skill === 'armor') {
-    const debuffVal = GRADES[unitDef.grade].order * 4;
+  if (isCrit && order >= 6) {
+    addFloatingText(enemy.x, enemy.y - 14, `💥 ${Math.floor(finalDmg).toLocaleString()}!`, '#fde047');
+  }
+
+  // 원작 고증 다중 특수능력 발동
+  if (hasPassive(unitDef, 'armor')) {
+    const debuffVal = order >= 10 ? 80 : (order >= 9 ? 65 : order * 5);
     enemy.armorDebuff = Math.max(enemy.armorDebuff, debuffVal);
-  } else if (unitDef.skill === 'slow') {
-    const slowVal = Math.min(0.55, 0.15 + GRADES[unitDef.grade].order * 0.04);
+  }
+  if (hasPassive(unitDef, 'slow')) {
+    const slowVal = Math.min(0.65, 0.15 + order * 0.045);
     enemy.slowDebuff = Math.max(enemy.slowDebuff, slowVal);
-  } else if (unitDef.skill === 'stun') {
-    if (Math.random() < 0.28) enemy.stunTimer = Math.max(enemy.stunTimer, 0.75);
-  } else if (unitDef.skill === 'dot') {
-    enemy.dotTimer = 3.0;
-    enemy.dotDmg = Math.max(enemy.dotDmg, rawAtk * 0.35);
+  }
+  if (hasPassive(unitDef, 'stun')) {
+    const stunChance = Math.min(0.45, 0.22 + order * 0.02);
+    if (Math.random() < stunChance) {
+      enemy.stunTimer = Math.max(enemy.stunTimer, order >= 8 ? 1.1 : 0.75);
+    }
+  }
+  if (hasPassive(unitDef, 'dot')) {
+    enemy.dotTimer = 3.5;
+    enemy.dotDmg = Math.max(enemy.dotDmg, rawAtk * (0.35 + order * 0.04));
   }
 }
 
@@ -1449,10 +1536,11 @@ function update(dt) {
   for (const u of state.units) u.buffMult = 1.0;
   for (const buffer of state.units) {
     const bDef = UNITS[buffer.key];
-    if (bDef.skill === 'buff') {
-      const bonus = 0.1 + GRADES[bDef.grade].order * 0.03;
+    if (hasPassive(bDef, 'buff')) {
+      const order = GRADES[bDef.grade].order;
+      const bonus = order >= 10 ? 0.50 : (0.12 + order * 0.035);
       for (const target of state.units) {
-        if (Math.hypot(buffer.x - target.x, buffer.y - target.y) <= bDef.range) {
+        if (bDef.range >= 900 || Math.hypot(buffer.x - target.x, buffer.y - target.y) <= bDef.range) {
           target.buffMult = Math.max(target.buffMult, 1 + bonus);
         }
       }
@@ -1515,29 +1603,65 @@ function update(dt) {
 
     if (target) {
       u.cd = 1.0;
+      const order = GRADES[def.grade].order;
       const dmg = def.atk * globalAtkMult;
-      const color = GRADES[def.grade].color;
+      const isCrit = hasPassive(def, 'crit') && (Math.random() < (0.25 + order * 0.02));
 
-      if (def.skill === 'aoe') {
-        addBeamEffect(u.x, u.y, target.x, target.y, color, true);
+      spawnSkillVisual(u, target, def, isCrit);
+
+      // 연쇄 타격 (chain) 패시브 처리
+      const targets = [target];
+      if (hasPassive(def, 'chain')) {
+        const chainCount = order >= 9 ? 4 : 2;
         for (const e of state.enemies) {
-          if (Math.hypot(e.x - target.x, e.y - target.y) <= 75) {
-            dealDamage(e, dmg, def);
+          if (e !== target && targets.length <= chainCount && Math.hypot(e.x - target.x, e.y - target.y) <= 220) {
+            targets.push(e);
+            state.effects.push({
+              type: 'skill_proj', fx: 'lightning',
+              x1: target.x, y1: target.y, x2: e.x, y2: e.y,
+              color: GRADES[def.grade].color, order, life: 0.22, maxLife: 0.22
+            });
           }
         }
-      } else {
-        addBeamEffect(u.x, u.y, target.x, target.y, color, false);
-        dealDamage(target, dmg, def);
+      }
+
+      const aoeRadius = order >= 10 ? 150 : (order >= 9 ? 115 : 82);
+      for (const mainT of targets) {
+        if (hasPassive(def, 'aoe')) {
+          for (const e of state.enemies) {
+            if (Math.hypot(e.x - mainT.x, e.y - mainT.y) <= aoeRadius) {
+              dealDamage(e, dmg, def, isCrit && e === mainT);
+            }
+          }
+        } else {
+          dealDamage(mainT, dmg, def, isCrit);
+        }
       }
       SFX.hit();
     }
   }
 
+  if (state.screenShake > 0) state.screenShake = Math.max(0, state.screenShake - 28 * dt);
+
   for (let i = state.effects.length - 1; i >= 0; i--) {
     const ef = state.effects[i];
     ef.life -= dt;
-    if (ef.type === 'text') ef.y -= 24 * dt;
+    if (ef.type === 'text') ef.y -= 26 * dt;
+    if (ef.type === 'shockwave') {
+      const progress = 1 - (ef.life / ef.maxLife);
+      ef.radius = 8 + (ef.maxRadius - 8) * progress;
+    }
     if (ef.life <= 0) state.effects.splice(i, 1);
+  }
+
+  for (let i = state.particles.length - 1; i >= 0; i--) {
+    const p = state.particles[i];
+    p.life -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vx *= 0.94;
+    p.vy *= 0.94;
+    if (p.life <= 0) state.particles.splice(i, 1);
   }
 }
 
@@ -1569,11 +1693,38 @@ function drawUnitEntity(u, drawX, drawY, isGhost = false) {
   ctx.restore();
 }
 
+function drawLightningBolt(x1, y1, x2, y2, color, width = 2.5) {
+  const segs = 7;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  for (let i = 1; i < segs; i++) {
+    const t = i / segs;
+    const jx = (Math.random() - 0.5) * 26;
+    const jy = (Math.random() - 0.5) * 26;
+    ctx.lineTo(x1 + (x2 - x1) * t + jx, y1 + (y2 - y1) * t + jy);
+  }
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function draw() {
+  ctx.save();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+  if (state.screenShake > 0) {
+    const sx = (Math.random() - 0.5) * state.screenShake;
+    const sy = (Math.random() - 0.5) * state.screenShake;
+    ctx.translate(sx, sy);
+  }
+
   ctx.fillStyle = '#0b1017';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(-10, -10, canvas.width + 20, canvas.height + 20);
 
   // 순환 트랙 도로
   ctx.strokeStyle = '#1e293b';
@@ -1612,13 +1763,19 @@ function draw() {
       const def = UNITS[sel.key];
       const rx = (state.draggingUnit && state.draggingUnit.unit.id === sel.id) ? state.draggingUnit.curX : sel.x;
       const ry = (state.draggingUnit && state.draggingUnit.unit.id === sel.id) ? state.draggingUnit.curY : sel.y;
+      const displayRange = def.range >= 900 ? 520 : def.range;
       ctx.beginPath();
-      ctx.arc(rx, ry, def.range, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.1)';
+      ctx.arc(rx, ry, displayRange, 0, Math.PI * 2);
+      ctx.fillStyle = def.range >= 900 ? 'rgba(232, 121, 249, 0.08)' : 'rgba(249, 115, 22, 0.1)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = def.range >= 900 ? '#e879f9' : 'rgba(249, 115, 22, 0.7)';
+      ctx.lineWidth = def.range >= 900 ? 2.5 : 1.5;
       ctx.stroke();
+      if (def.range >= 900) {
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillStyle = '#f0abfc';
+        ctx.fillText('🌐 맵 전체 사거리 (GLOBAL)', rx, ry - 32);
+      }
     }
   }
 
@@ -1653,22 +1810,104 @@ function draw() {
     ctx.fillRect(e.x - barW / 2, e.y - e.radius - 7, barW * hpRatio, 4);
   }
 
-  // 공격 빔 및 이펙트
+  // 파티클 렌더링 (불꽃, 차크라 파편, 번개 스파크)
+  for (const p of state.particles) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 고유 스킬 투사체 및 충격파 이펙트
   for (const ef of state.effects) {
-    if (ef.type === 'beam') {
-      ctx.strokeStyle = ef.color;
-      ctx.lineWidth = ef.isAoe ? 3 : 1.8;
-      ctx.globalAlpha = Math.min(1, ef.life * 5);
-      ctx.beginPath();
-      ctx.moveTo(ef.x1, ef.y1);
-      ctx.lineTo(ef.x2, ef.y2);
-      ctx.stroke();
-      if (ef.isAoe) {
+    if (ef.type === 'skill_proj') {
+      const alpha = Math.max(0, ef.life / ef.maxLife);
+      const prog = 1 - alpha;
+      const curX = ef.x1 + (ef.x2 - ef.x1) * Math.min(1, prog * 1.6);
+      const curY = ef.y1 + (ef.y2 - ef.y1) * Math.min(1, prog * 1.6);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      if (ef.fx === 'lightning' || ef.fx === 'indra' || ef.fx === 'majestic') {
+        drawLightningBolt(ef.x1, ef.y1, ef.x2, ef.y2, ef.color, ef.order >= 9 ? 3.8 : 2.4);
+        if (ef.fx === 'indra' || ef.fx === 'majestic') {
+          // 하늘에서 내리꽂히는 인드라의 번개 화살 기둥
+          drawLightningBolt(ef.x2, ef.y2 - 190, ef.x2, ef.y2, '#ffffff', 4.5);
+          drawLightningBolt(ef.x2 - 12, ef.y2 - 180, ef.x2, ef.y2, '#e879f9', 3.0);
+        }
+      } else if (ef.fx === 'rasengan' || ef.fx === 'ashura' || ef.fx === 'bijuu') {
+        // 회전하는 나선환 / 미수옥 구체
+        const orbR = ef.fx === 'ashura' ? 22 : (ef.fx === 'bijuu' ? 16 : 11);
+        ctx.fillStyle = ef.color;
+        ctx.shadowColor = ef.color;
+        ctx.shadowBlur = 16;
         ctx.beginPath();
-        ctx.arc(ef.x2, ef.y2, 42 * (1 - ef.life * 4), 0, Math.PI * 2);
+        ctx.arc(curX, curY, orbR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 회전 칼날 고리
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(curX, curY, orbR + 6, prog * 12, prog * 12 + Math.PI * 1.3);
+        ctx.stroke();
+      } else if (ef.fx === 'meteor') {
+        // 천애진성 운석 낙하
+        const mY = ef.y2 - (1 - prog) * 160;
+        ctx.fillStyle = '#f97316';
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(ef.x2, mY, 20, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (ef.fx === 'dragon') {
+        // 밤가이 붉은 혈룡 돌진 궤적
+        ctx.strokeStyle = '#f43f5e';
+        ctx.shadowColor = '#f43f5e';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(ef.x1, ef.y1);
+        ctx.lineTo(curX, curY);
+        ctx.stroke();
+      } else {
+        // 기본 화려한 궤적
+        ctx.strokeStyle = ef.color;
+        ctx.shadowColor = ef.color;
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ef.x1, ef.y1);
+        ctx.lineTo(ef.x2, ef.y2);
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
+    } else if (ef.type === 'shockwave') {
+      const alpha = Math.max(0, ef.life / ef.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.strokeStyle = ef.color;
+      ctx.shadowColor = ef.color;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = ef.maxRadius > 100 ? 4 : 2.5;
+      ctx.beginPath();
+      ctx.arc(ef.x, ef.y, ef.radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (ef.maxRadius > 90) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ef.x, ef.y, ef.radius * 0.65, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
     } else if (ef.type === 'text') {
       ctx.globalAlpha = Math.min(1, ef.life * 1.5);
       ctx.font = 'bold 12px sans-serif';
@@ -1682,6 +1921,7 @@ function draw() {
   if (state.draggingUnit && state.draggingUnit.moved) {
     drawUnitEntity(state.draggingUnit.unit, state.draggingUnit.curX, state.draggingUnit.curY, true);
   }
+  ctx.restore();
 }
 
 // ============================================================================
