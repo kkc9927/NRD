@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v7 - Balanced Boss Timer)</title>
+<title>나루토 랜덤 디펜스 8.x — Premium Master Edition (v9)</title>
 <style>
   :root {
-    --bg-dark: #0d1117;
-    --panel-bg: #161b22;
-    --panel-border: #30363d;
+    --bg-obsidian: #07090e;
+    --bg-panel: rgba(16, 20, 29, 0.88);
+    --bg-card: rgba(22, 28, 40, 0.92);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-gold: rgba(245, 158, 11, 0.45);
     --accent: #f97316;
-    --accent-hover: #ea580c;
-    --text-main: #e6edf3;
-    --text-muted: #8b949e;
-    --gold: #facc15;
+    --accent-glow: rgba(249, 115, 22, 0.35);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --gold: #fbbf24;
     --wood: #34d399;
-    --wisp: #60a5fa;
+    --wisp: #38bdf8;
   }
 
   * {
@@ -28,23 +30,32 @@
   html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-dark);
+    background: radial-gradient(circle at 30% 20%, #111827 0%, #07090e 75%);
     color: var(--text-main);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     touch-action: manipulation;
     overflow-x: hidden;
   }
 
-  /* 상단 HUD */
+  /* 커스텀 스크롤바 */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(249, 115, 22, 0.5); }
+
+  /* 상단 HUD (글래스모피즘 + 골드 트림) */
   .top-hud {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    padding: 8px 14px;
-    background: linear-gradient(180deg, #1c2128 0%, #161b22 100%);
-    border-bottom: 1px solid var(--panel-border);
+    padding: 8px 16px;
+    background: linear-gradient(180deg, rgba(20, 26, 38, 0.96) 0%, rgba(11, 15, 23, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-gold);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
     position: sticky;
     top: 0;
     z-index: 20;
@@ -54,59 +65,75 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
 
   .title-badge {
-    font-weight: 800;
+    font-weight: 900;
     font-size: 15px;
-    color: var(--accent);
-    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.4px;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+    filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.3));
+  }
+
+  .diff-pill {
+    -webkit-text-fill-color: #090d16;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
   }
 
   .stat-pill {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
-    border-radius: 6px;
-    padding: 4px 8px;
+    background: rgba(9, 13, 22, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 4px 10px;
     font-size: 12.5px;
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
   }
 
-  .stat-gold { color: var(--gold); }
-  .stat-wood { color: var(--wood); }
-  .stat-wisp { color: var(--wisp); }
-  .stat-enemy { color: #f87171; }
+  .stat-gold { color: var(--gold); border-color: rgba(251, 191, 36, 0.25); }
+  .stat-wood { color: var(--wood); border-color: rgba(52, 211, 153, 0.25); }
+  .stat-wisp { color: var(--wisp); border-color: rgba(56, 189, 248, 0.25); }
+  .stat-enemy { color: #f87171; border-color: rgba(248, 113, 113, 0.25); }
 
   .hud-btn {
-    background: #21262d;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
     color: var(--text-main);
-    border: 1px solid #363b42;
-    border-radius: 6px;
-    padding: 6px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    padding: 6px 10px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.18s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
   }
 
-  .hud-btn:hover { background: #30363d; }
+  .hud-btn:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
   .hud-btn:active { transform: scale(0.96); }
-  .hud-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hud-btn.active { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border-color: #fdba74; }
   .hud-btn.gamble-btn {
-    background: linear-gradient(135deg, #7e22ce, #db2777);
-    border-color: #f472b6;
+    background: linear-gradient(135deg, #6d28d9 0%, #be185d 100%);
+    border-color: rgba(244, 114, 182, 0.5);
     color: #fff;
+    box-shadow: 0 0 14px rgba(190, 24, 93, 0.35);
   }
   .hud-btn.mission-btn {
-    background: linear-gradient(135deg, #0369a1, #0284c7);
-    border-color: #38bdf8;
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+    border-color: rgba(56, 189, 248, 0.5);
     color: #fff;
   }
 
@@ -114,31 +141,32 @@
   .main-container {
     display: flex;
     height: calc(100vh - 48px);
-    max-width: 1560px;
+    max-width: 1580px;
     margin: 0 auto;
   }
 
   /* 좌측 전장 영역 */
   .battle-section {
-    flex: 1.35;
+    flex: 1.38;
     display: flex;
     flex-direction: column;
-    padding: 10px;
-    gap: 8px;
+    padding: 10px 12px;
+    gap: 9px;
     min-width: 0;
   }
 
   .canvas-wrapper {
     position: relative;
     flex: 1;
-    background: #090c10;
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
+    background: #06080d;
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 320px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(0,0,0,0.8);
   }
 
   canvas {
@@ -149,15 +177,15 @@
     touch-action: none;
   }
 
-  /* 드래그 안내 배지 */
   .drag-hint {
     position: absolute;
-    top: 8px;
-    left: 10px;
-    background: rgba(13, 17, 23, 0.8);
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    padding: 3px 8px;
+    top: 10px;
+    left: 12px;
+    background: rgba(9, 13, 22, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    padding: 4px 10px;
     font-size: 11px;
     color: var(--text-muted);
     pointer-events: none;
@@ -166,17 +194,18 @@
   /* 선택 유닛 플로팅 액션바 */
   .unit-action-bar {
     position: absolute;
-    bottom: 10px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(22, 27, 34, 0.96);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 8px 14px;
     display: none;
     align-items: center;
-    gap: 8px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.85), 0 0 16px rgba(251, 191, 36, 0.25);
     z-index: 10;
     width: max-content;
     max-width: 96%;
@@ -186,63 +215,73 @@
 
   .action-btn {
     border: none;
-    border-radius: 6px;
-    padding: 6px 10px;
+    border-radius: 7px;
+    padding: 6px 11px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     color: #fff;
+    transition: 0.15s;
   }
-  .btn-store { background: #0d9488; }
-  .btn-sell { background: #dc2626; }
-  .btn-close-sel { background: #374151; }
+  .action-btn:active { transform: scale(0.95); }
+  .btn-store { background: linear-gradient(135deg, #0d9488, #0f766e); }
+  .btn-sell { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .btn-close-sel { background: #334155; }
 
   /* 하단 컨트롤 바 */
   .control-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
+    gap: 8px;
   }
 
   .ctrl-btn {
-    background: #1f242c;
-    border: 1px solid var(--panel-border);
+    background: linear-gradient(180deg, #1e2533 0%, #131822 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--text-main);
-    border-radius: 8px;
-    padding: 9px 6px;
+    border-radius: 10px;
+    padding: 10px 6px;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    transition: 0.15s;
+    gap: 3px;
+    transition: all 0.16s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
   }
 
-  .ctrl-btn:hover:not(:disabled) { border-color: var(--accent); background: #262c36; }
+  .ctrl-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  }
   .ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
   .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .ctrl-btn.primary {
-    background: linear-gradient(135deg, #ea580c, #c2410c);
-    border-color: #fb923c;
+    background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+    border-color: #fdba74;
     color: #fff;
+    box-shadow: 0 4px 16px rgba(234, 88, 12, 0.4);
   }
   .ctrl-btn.store-all {
-    background: linear-gradient(135deg, #0f766e, #115e59);
-    border-color: #2dd4bf;
+    background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+    border-color: #5eead4;
     color: #fff;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
   }
-  .ctrl-sub { font-size: 10.5px; font-weight: 500; opacity: 0.88; }
+  .ctrl-sub { font-size: 10.5px; font-weight: 500; opacity: 0.9; }
 
   /* 우측 패널 */
   .side-panel {
     flex: 1.05;
-    min-width: 370px;
-    max-width: 540px;
-    background: var(--panel-bg);
-    border-left: 1px solid var(--panel-border);
+    min-width: 375px;
+    max-width: 545px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -250,27 +289,29 @@
 
   .tab-nav {
     display: flex;
-    border-bottom: 1px solid var(--panel-border);
-    background: #12161c;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(9, 13, 22, 0.9);
   }
 
   .tab-btn {
     flex: 1;
-    padding: 11px 4px;
+    padding: 12px 4px;
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
     color: var(--text-muted);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
+    transition: 0.15s;
   }
 
+  .tab-btn:hover { color: #e2e8f0; }
   .tab-btn.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    background: rgba(249, 115, 22, 0.08);
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background: linear-gradient(180deg, transparent 0%, rgba(251, 191, 36, 0.1) 100%);
   }
 
   .tab-content {
@@ -284,7 +325,7 @@
 
   .tab-content.active { display: flex; }
 
-  /* 창고 그리드 (중첩 보관함) */
+  /* 창고 그리드 */
   .warehouse-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
@@ -292,9 +333,9 @@
   }
 
   .wh-item {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
-    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
     padding: 10px 8px;
     display: flex;
     flex-direction: column;
@@ -303,16 +344,17 @@
     gap: 4px;
     cursor: pointer;
     position: relative;
-    transition: 0.15s;
+    transition: 0.16s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }
-  .wh-item:hover { border-color: #2dd4bf; background: #131c24; }
+  .wh-item:hover { border-color: #2dd4bf; transform: translateY(-2px); background: #182232; }
   .wh-item:active { transform: scale(0.96); }
 
   .wh-count-badge {
     position: absolute;
     top: 6px;
     right: 6px;
-    background: #2dd4bf;
+    background: linear-gradient(135deg, #2dd4bf, #0d9488);
     color: #042f2e;
     font-size: 11px;
     font-weight: 900;
@@ -331,19 +373,22 @@
   }
 
   .recipe-card {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
-    border-radius: 8px;
-    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    transition: 0.16s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
   }
 
   .recipe-card.ready {
-    border-color: #22c55e;
-    background: linear-gradient(90deg, rgba(34, 197, 94, 0.12) 0%, #0d1117 100%);
+    border-color: rgba(52, 211, 153, 0.7);
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(22, 28, 40, 0.95) 100%);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
   }
 
   .recipe-info { flex: 1; min-width: 0; }
@@ -361,44 +406,44 @@
     margin-top: 4px;
     line-height: 1.4;
   }
-  .mat-ok { color: #4ade80; font-weight: 700; }
-  .mat-no { color: #9ca3af; }
+  .mat-ok { color: #34d399; font-weight: 700; }
+  .mat-no { color: #94a3b8; }
 
   .craft-btn {
-    background: #22c55e;
-    color: #052e16;
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: #022c22;
     border: none;
-    border-radius: 6px;
-    padding: 8px 12px;
+    border-radius: 7px;
+    padding: 8px 13px;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
   }
   .craft-btn:disabled {
-    background: #21262d;
-    color: #6e7681;
+    background: #1e293b;
+    color: #64748b;
+    box-shadow: none;
     cursor: not-allowed;
   }
 
-  /* 등급 배지 */
   .grade-badge {
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 4px;
-    font-weight: 800;
-    color: #fff;
+    font-weight: 900;
+    letter-spacing: 0.2px;
   }
 
-  /* 필터 바 */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
   }
   .filter-chip {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-subtle);
     color: var(--text-muted);
     border-radius: 14px;
     padding: 4px 10px;
@@ -407,25 +452,24 @@
     cursor: pointer;
   }
   .filter-chip.active {
-    background: var(--accent);
+    background: linear-gradient(135deg, #f97316, #ea580c);
     color: #fff;
-    border-color: var(--accent);
+    border-color: #fdba74;
   }
 
-  /* 역추적 도감 상세 박스 */
   .tracker-box {
-    background: #121821;
-    border: 1px solid #3b82f6;
-    border-radius: 8px;
-    padding: 10px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 10px 12px;
     font-size: 12px;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15);
   }
 
-  /* 미션 카드 */
   .mission-card {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
-    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
     padding: 12px;
     display: flex;
     justify-content: space-between;
@@ -437,7 +481,9 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
+    background: rgba(3, 5, 10, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -447,21 +493,21 @@
   .modal-backdrop.open { display: flex; }
 
   .modal-box {
-    background: #161b22;
-    border: 1px solid #484f58;
-    border-radius: 14px;
+    background: linear-gradient(180deg, #161d2b 0%, #0d111a 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
     width: 100%;
-    max-width: 480px;
-    padding: 18px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    max-width: 500px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.9), 0 0 30px rgba(245, 158, 11, 0.15);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
   .gamble-option {
-    background: #0d1117;
-    border: 1px solid var(--panel-border);
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding: 12px;
     display: flex;
@@ -471,9 +517,9 @@
   }
 
   .gamble-result-banner {
-    background: #090c10;
+    background: #06080d;
     border: 1px dashed var(--gold);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 12px;
     text-align: center;
     font-size: 14px;
@@ -485,57 +531,41 @@
     color: var(--gold);
   }
 
-  /* 난이도 선택 카드 */
   .diff-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
   .diff-card {
-    background: #0d1117;
-    border: 2px solid var(--panel-border);
-    border-radius: 10px;
-    padding: 14px 12px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 11px;
+    padding: 13px 12px;
     cursor: pointer;
     text-align: left;
-    transition: all 0.15s;
+    transition: all 0.16s ease;
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
   .diff-card:hover {
     transform: translateY(-2px);
-    background: #131922;
+    background: #182234;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
   }
-  .diff-card:active {
-    transform: scale(0.97);
-  }
+  .diff-card:active { transform: scale(0.97); }
 
-  /* 모바일 반응형 */
   @media (max-width: 900px) {
-    .main-container {
-      flex-direction: column;
-      height: auto;
-    }
-    .battle-section {
-      flex: none;
-    }
-    .canvas-wrapper {
-      height: 58vw;
-      min-height: 270px;
-      max-height: 410px;
-    }
-    .control-bar {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .ctrl-btn.store-all {
-      grid-column: span 2;
-    }
+    .main-container { flex-direction: column; height: auto; }
+    .battle-section { flex: none; }
+    .canvas-wrapper { height: 58vw; min-height: 270px; max-height: 410px; }
+    .control-bar { grid-template-columns: repeat(2, 1fr); }
+    .ctrl-btn.store-all { grid-column: span 2; }
     .side-panel {
       min-width: 100%;
       max-width: 100%;
       border-left: none;
-      border-top: 1px solid var(--panel-border);
+      border-top: 1px solid var(--border-subtle);
       min-height: 480px;
     }
   }
@@ -546,7 +576,7 @@
   <!-- 상단 HUD -->
   <header class="top-hud">
     <div class="hud-group">
-      <div class="title-badge">🍥 나랜디 8.x <span id="hud-diff-badge" style="font-size:11px;padding:2px 6px;border-radius:4px;background:#38bdf8;color:#000;font-weight:900;">NORMAL</span></div>
+      <div class="title-badge">🍥 나랜디 8.x MASTER <span id="hud-diff-badge" class="diff-pill" style="background:#38bdf8;">NORMAL</span></div>
       <div class="stat-pill">🌊 <span id="hud-wave">1 / 85</span> <span id="hud-timer" style="color:#94a3b8;font-size:11px;">(30s)</span></div>
       <div class="stat-pill stat-enemy">👾 <span id="hud-enemies">0</span>/40</div>
     </div>
@@ -617,7 +647,7 @@
       <div class="tab-content active" id="tab-craft">
         <div class="section-title">
           <span>필드 + 창고 보유 재료 통합 조합</span>
-          <span style="color:#4ade80;" id="field-count-label">필드: 0/36</span>
+          <span style="color:#34d399;" id="field-count-label">필드: 0/36</span>
         </div>
         <div id="craftList"></div>
       </div>
@@ -658,11 +688,11 @@
 
   <!-- 게임 시작 난이도 선택 모달 -->
   <div class="modal-backdrop open" id="startModal">
-    <div class="modal-box" style="max-width:520px;">
+    <div class="modal-box" style="max-width:530px;">
       <div style="text-align:center;">
-        <div style="font-size:28px;margin-bottom:4px;">🍥</div>
-        <h2 style="margin:0;color:var(--accent);font-size:21px;">나루토 랜덤 디펜스 8.x</h2>
-        <p style="color:var(--text-muted);font-size:13px;margin:6px 0 2px;">플레이할 난이도를 선택하면 즉시 1라운드가 시작됩니다.</p>
+        <div style="font-size:30px;margin-bottom:4px;">🍥</div>
+        <h2 style="margin:0;background:linear-gradient(135deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:22px;font-weight:900;">나루토 랜덤 디펜스 8.x MASTER</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin:6px 0 2px;">플레이할 난이도를 선택하면 종말의 계곡 전장이 열립니다.</p>
       </div>
 
       <div class="diff-grid">
@@ -714,9 +744,9 @@
           </div>
         </div>
 
-        <div class="diff-card" style="grid-column: span 2; border-color:#a855f7; background: linear-gradient(135deg, rgba(168,85,247,0.16), #0d1117);" onclick="selectDifficulty('nightmare')">
+        <div class="diff-card" style="grid-column: span 2; border-color:#a855f7; background: linear-gradient(135deg, rgba(168,85,247,0.18), rgba(15,23,42,0.95));" onclick="selectDifficulty('nightmare')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#d8b4fe;font-size:17px;">👿 NIGHTMARE (나이트메어)</strong>
+            <strong style="color:#e9d5ff;font-size:17px;">👿 NIGHTMARE (나이트메어)</strong>
             <span style="font-size:11px;color:#f0abfc;font-weight:800;">초월자 전용 · 극악 DPS 체크</span>
           </div>
           <div style="font-size:12px;color:#e2e8f0;line-height:1.45;">
@@ -748,7 +778,7 @@
       <div class="gamble-option">
         <div>
           <div style="font-weight:800;font-size:14px;">② 하이리스크 목재 도박 (🪵 1개) [2]</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">위로금 200G (45%) · 목재 2~3개 (20%) · 전설/히든 (25%) · 엘리트 (10%)</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">위로금 150G (50%) · 목재 2개 (15%) · 레어/유니크 (17%) · 전설/히든 (13%) · 엘리트 (5%)</div>
         </div>
         <button class="craft-btn" style="background:var(--wood);color:#000;" onclick="playGamble('wood')">🪵 1개 베팅</button>
       </div>
@@ -891,7 +921,7 @@ const UNITS = {
   j_6tail: { name: '6미 인주력 우타카타', grade: 'jinchuriki', isSpecialTab: true, atk: 740, spd: 1.35, range: 155, skill: 'slow', desc: '비눗방울 산성 폭발 (이감 -30%)', icon: '🫧', recipe: { sai: 2, karin: 1 } },
   j_7tail: { name: '7미 인주력 후우', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.5, range: 150, skill: 'buff', desc: '인분 은신술 (주변 공속 +25%)', icon: '🪲', recipe: { hinata_rare: 1, anbu: 1 } },
 
-  // [전설] - 고유 패시브 및 2중 효과 시작
+  // [전설]
   naruto_6tail:  { name: '나루토(꼬리 6개)', grade: 'legend', atk: 1450, spd: 1.45, range: 185, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit'], desc: '미수옥 난사 · 폭주 치명타(2.2배)', icon: '🦊', recipe: { naruto_4tail: 1, jiraiya_u: 1 } },
   sasuke_susano: { name: '사스케(스사노오)', grade: 'legend', atk: 1550, spd: 1.4, range: 195, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot'], desc: '스사노오 화살 · 방깎(-25) & 아마테라스', icon: '🟣', recipe: { sasuke_2yr: 1, itachi_aka: 1 } },
   minato_l:      { name: '나미카제 미나토', grade: 'legend', atk: 1500, spd: 1.9, range: 190, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'chain'], desc: '비뢰신 2단 · 연쇄 공간이동(3명 동시)', icon: '⚡', recipe: { jiraiya_u: 1, kakashi_base: 2 } },
@@ -899,26 +929,26 @@ const UNITS = {
   tobi_l:        { name: '토비(가면남)', grade: 'legend', atk: 1420, spd: 1.4, range: 185, skill: 'slow', fx: 'gravity', passives: ['slow', 'armor'], desc: '카무이 왜곡 · 이감(-40%) & 방깎(-20)', icon: '🎭', recipe: { deidara_aka: 1, orochimaru_u: 1 } },
   sannin_trio:   { name: '전설의 3닌자 집결', grade: 'legend', atk: 1600, spd: 1.35, range: 200, skill: 'buff', fx: 'nature', passives: ['buff', 'aoe'], desc: '삼위일체 · 주변 공속(+35%) & 광역 소환', icon: '👑', recipe: { jiraiya_u: 1, tsunade_u: 1, orochimaru_u: 1 } },
 
-  // [엘리트] - 3중 복합 특수능력
+  // [엘리트]
   naruto_sage:   { name: '선인모드 나루토', grade: 'elite', atk: 3400, spd: 1.5, range: 225, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'stun', 'crit'], desc: '선법 초대옥 나선다련환 · 광역 기절 & 치명타', icon: '🟠', recipe: { naruto_6tail: 1, minato_l: 1 } },
   sasuke_ems:    { name: '영원한 만화경 사스케', grade: 'elite', atk: 3600, spd: 1.55, range: 230, skill: 'dot', fx: 'amaterasu', passives: ['dot', 'armor', 'chain'], desc: '염둔 카구츠치 · 흑염 전이(3명) & 방깎(-32)', icon: '🔮', recipe: { sasuke_susano: 1, h_kirin: 1 } },
   madara_edo:    { name: '예토전생 마다라', grade: 'elite', atk: 3800, spd: 1.45, range: 245, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'stun', 'armor'], desc: '천애진성 운석 · 광역 기절 & 방깎(-35)', icon: '☄️', recipe: { tobi_l: 1, h_hashirama: 1 } },
   itachi_edo:    { name: '예토전생 이타치', grade: 'elite', atk: 3500, spd: 1.55, range: 230, skill: 'stun', fx: 'amaterasu', passives: ['stun', 'dot', 'slow'], desc: '이자나미 & 토츠카의 검 · 장시간 기절/흑염', icon: '🪶', recipe: { itachi_aka: 1, nagato_l: 1 } },
   guy_7gate:     { name: '마이트 가이(7문)', grade: 'elite', atk: 3900, spd: 1.95, range: 195, skill: 'armor', fx: 'dragon', passives: ['armor', 'stun', 'crit'], desc: '점심 호랑이 · 방깎(-38) & 폭압 기절/치명타', icon: '🐯', recipe: { lee_6gate: 1, sannin_trio: 1 } },
 
-  // [에픽] - 원작 각성 오라 & 광역 지배력
+  // [에픽]
   naruto_kcm:    { name: '나루토(구미 링크 모드)', grade: 'epic', atk: 7800, spd: 1.65, range: 275, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'buff', 'chain'], desc: '행성 나선환 · 연쇄 폭격(4명) & 차크라 공속(+35%)', icon: '🌟', recipe: { naruto_sage: 1, minato_l: 1 } },
   sasuke_rinne:  { name: '윤회안 사스케', grade: 'epic', atk: 8200, spd: 1.65, range: 280, skill: 'armor', fx: 'lightning', passives: ['armor', 'stun', 'chain'], desc: '천수력 & 지폭천성 · 방깎(-48) & 전격 연쇄', icon: '👁️‍🗨️', recipe: { sasuke_ems: 1, nagato_l: 1 } },
   obito_10tail:  { name: '십미 인주력 오비토', grade: 'epic', atk: 8000, spd: 1.5, range: 285, skill: 'dot', fx: 'gravity', passives: ['dot', 'slow', 'armor'], desc: '구도옥 · 절대 이감(-50%) & 방깎(-45) & 소멸독', icon: '⚪', recipe: { tobi_l: 1, j_1tail: 1, j_4tail: 1 } },
   hashirama_sage:{ name: '선인 하시라마(진수천수)', grade: 'epic', atk: 8500, spd: 1.5, range: 290, skill: 'stun', fx: 'nature', passives: ['stun', 'aoe', 'buff'], desc: '선법 목둔 진수천수 · 광역 속박 & 선술 공속(+40%)', icon: '🗿', recipe: { h_hashirama: 1, h_tobirama: 1, sannin_trio: 1 } },
 
-  // [인피니티] - 전장 절반 이상 커버하는 초장거리 사거리(380~420) + 4중 특수능력
+  // [인피니티]
   inf_naruto:  { name: '인피니티 나루토(육도)', grade: 'infinity', atk: 19500, spd: 1.8, range: 400, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit', 'buff', 'chain'], desc: '육도 초대옥 나선수리검 · 5연쇄 폭격 & 선술 오라', icon: '☀️', woodCost: 2, recipe: { naruto_kcm: 1, obito_10tail: 1 } },
   inf_sasuke:  { name: '인피니티 사스케', grade: 'infinity', atk: 20500, spd: 1.8, range: 410, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot', 'stun', 'crit'], desc: '완전체 스사노오 뇌절 · 방깎(-65) & 흑염/기절', icon: '🌙', woodCost: 2, recipe: { sasuke_rinne: 1, itachi_edo: 1 } },
   inf_madara:  { name: '인피니티 육도 마다라', grade: 'infinity', atk: 21500, spd: 1.7, range: 420, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'slow', 'stun', 'armor'], desc: '무한 츠쿠요미 · 전체급 환술 이감(-55%) & 운석', icon: '🩸', woodCost: 2, recipe: { madara_edo: 1, obito_10tail: 1 } },
   inf_guy:     { name: '인피니티 밤가이(8문)', grade: 'infinity', atk: 24000, spd: 2.1, range: 360, skill: 'stun', fx: 'dragon', passives: ['stun', 'armor', 'crit', 'aoe'], desc: '사문 개방 · 밤가이 혈룡 공간 왜곡 & 즉사급 치명타', icon: '🐉', woodCost: 2, recipe: { guy_7gate: 1, hashirama_sage: 1 } },
 
-  // [파멸 & 창조] - 사거리 999(맵 전체 전 구간 타격) + 원작 최강 신화 패시브 총집합
+  // [파멸 & 창조]
   ruin_indra_sasuke: { name: '파멸: 인드라 스사노오', grade: 'ruin', atk: 52000, spd: 1.95, range: 999, skill: 'aoe', fx: 'indra', passives: ['global', 'aoe', 'armor', 'stun', 'crit'], desc: '인드라의 화살 · [맵 전체 사거리] 방깎(-80) & 번개 섬멸', icon: '🏹', woodCost: 3, recipe: { inf_sasuke: 1, inf_madara: 1 } },
   creation_ashura:   { name: '창조: 아수라 육도나루토', grade: 'creation', atk: 55000, spd: 2.0, range: 999, skill: 'buff', fx: 'ashura', passives: ['global', 'aoe', 'buff', 'chain', 'crit'], desc: '육도·초대옥 나선수리검 · [맵 전체 사거리] 전 아군 공속+50%', icon: '🔱', woodCost: 3, recipe: { inf_naruto: 1, hashirama_sage: 1 } },
   creation_majestic: { name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } }
@@ -959,6 +989,7 @@ const state = {
   enemies: [],
   effects: [],
   particles: [],
+  ambientLeaves: [],
   screenShake: 0,
   selectedUnitId: null,
   draggingUnit: null,
@@ -971,6 +1002,20 @@ const state = {
   isGameOver: false,
   missionCooldowns: { c: 0, b: 0, a: 0, s: 0 }
 };
+
+// 배경 흩날리는 나뭇잎 / 불티 파티클 초기화
+for (let i = 0; i < 24; i++) {
+  state.ambientLeaves.push({
+    x: Math.random() * 860,
+    y: Math.random() * 600,
+    vx: 14 + Math.random() * 18,
+    vy: 10 + Math.random() * 16,
+    size: 2 + Math.random() * 2.5,
+    rot: Math.random() * Math.PI * 2,
+    vRot: (Math.random() - 0.5) * 3,
+    isEmber: i % 3 === 0
+  });
+}
 
 const DIFFICULTIES = {
   easy:      { label: 'EASY',      color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2,  startGold: 250, startWisp: 7, bossTime: 120 },
@@ -1024,7 +1069,9 @@ function spawnUnit(key, preferredSlot = null, fallbackToWarehouse = true) {
     x: pos.x,
     y: pos.y,
     cd: 0,
-    buffMult: 1
+    buffMult: 1,
+    attackAnim: 0,
+    facing: 1
   });
   updateUI();
   return true;
@@ -1243,16 +1290,21 @@ function resolveGambleResult(type, banner) {
     if (grade === 'unique' || grade === 'rare') SFX.jackpot(); else SFX.summon();
     banner.innerHTML = `🎉 [${GRADES[grade].label}] <span style="color:${GRADES[grade].color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 획득!`;
   } else if (type === 'wood') {
-    if (r < 45) {
-      state.gold += 200;
+    if (r < 50) {
+      state.gold += 150;
       SFX.fail();
-      banner.textContent = '💦 꽝! 위로금 +200G 환급되었습니다.';
+      banner.textContent = '💦 꽝! 위로금 +150G 환급되었습니다.';
     } else if (r < 65) {
-      const gain = Math.random() < 0.7 ? 2 : 3;
-      state.wood += gain;
+      state.wood += 2;
       SFX.jackpot();
-      banner.textContent = `🪵 대박! 목재 +${gain}개 획득!`;
-    } else if (r < 90) {
+      banner.textContent = '🪵 페이백! 목재 +2개 획득!';
+    } else if (r < 82) {
+      const pool = [...getKeysByGrade('rare'), ...getKeysByGrade('unique')];
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      spawnUnit(picked, null, true);
+      SFX.summon();
+      banner.innerHTML = `✨ [${GRADES[UNITS[picked].grade].label}] <span style="color:${GRADES[UNITS[picked].grade].color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 소환!`;
+    } else if (r < 95) {
       const pool = [...getKeysByGrade('legend'), ...getKeysByGrade('hidden'), ...getKeysByGrade('jinchuriki')];
       const picked = pool[Math.floor(Math.random() * pool.length)];
       spawnUnit(picked, null, true);
@@ -1263,7 +1315,7 @@ function resolveGambleResult(type, banner) {
       const picked = pool[Math.floor(Math.random() * pool.length)];
       spawnUnit(picked, null, true);
       SFX.jackpot();
-      banner.innerHTML = `👑 초대박!! [엘리트] <span style="color:${GRADES.elite.color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 강림!`;
+      banner.innerHTML = `👑 초대박(5%)!! [엘리트] <span style="color:${GRADES.elite.color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 강림!`;
     }
   } else if (type === 'wisp') {
     let grade = 'magic';
@@ -1546,7 +1598,6 @@ function spawnSkillVisual(u, target, unitDef, isCrit = false) {
   const order = GRADES[unitDef.grade].order;
   const fx = getFxStyle(unitDef);
 
-  // 투사체/번개/빔 연출
   state.effects.push({
     type: 'skill_proj',
     fx,
@@ -1558,7 +1609,6 @@ function spawnSkillVisual(u, target, unitDef, isCrit = false) {
     maxLife: 0.26
   });
 
-  // 착탄 폭발 & 충격파
   const blastRadius = (fx === 'indra' || fx === 'majestic' || fx === 'ashura') ? 135 :
                       (order >= 7 ? 95 : (unitDef.skill === 'aoe' ? 75 : 38));
 
@@ -1596,7 +1646,6 @@ function dealDamage(enemy, rawAtk, unitDef, isCrit = false) {
     addFloatingText(enemy.x, enemy.y - 14, `💥 ${Math.floor(finalDmg).toLocaleString()}!`, '#fde047');
   }
 
-  // 원작 고증 다중 특수능력 발동
   if (hasPassive(unitDef, 'armor')) {
     const debuffVal = order >= 10 ? 80 : (order >= 9 ? 65 : order * 5);
     enemy.armorDebuff = Math.max(enemy.armorDebuff, debuffVal);
@@ -1618,6 +1667,15 @@ function dealDamage(enemy, rawAtk, unitDef, isCrit = false) {
 }
 
 function update(dt) {
+  // 배경 나뭇잎/불티 애니메이션은 시작 전에도 부드럽게 동작
+  for (const lf of state.ambientLeaves) {
+    lf.x += lf.vx * dt;
+    lf.y += lf.vy * dt;
+    lf.rot += lf.vRot * dt;
+    if (lf.x > 870) lf.x = -10;
+    if (lf.y > 610) lf.y = -10;
+  }
+
   if (!state.gameStarted || state.isGameOver) return;
   dt *= state.speedMult;
 
@@ -1655,7 +1713,7 @@ function update(dt) {
     return;
   }
 
-  for (const u of state.units) u.buffMult = 1.0;
+  for (const u of state.units) { u.buffMult = 1.0; if (u.attackAnim > 0) u.attackAnim = Math.max(0, u.attackAnim - dt * 4.5); }
   for (const buffer of state.units) {
     const bDef = UNITS[buffer.key];
     if (hasPassive(bDef, 'buff')) {
@@ -1672,7 +1730,6 @@ function update(dt) {
   for (let i = state.enemies.length - 1; i >= 0; i--) {
     const e = state.enemies[i];
 
-    // 보스 제한시간 카운트다운 (시간 초과 시 즉시 패배)
     if (e.isBoss && e.timeLeft !== null) {
       e.timeLeft -= dt;
       if (e.timeLeft <= 0) {
@@ -1697,6 +1754,7 @@ function update(dt) {
       } else {
         addFloatingText(e.x, e.y - 10, `+${e.reward}G`, '#facc15');
       }
+      spawnBurstParticles(e.x, e.y, e.isBoss ? '#f43f5e' : '#94a3b8', e.isBoss ? 28 : 10, 110);
       state.enemies.splice(i, 1);
       continue;
     }
@@ -1739,13 +1797,14 @@ function update(dt) {
 
     if (target) {
       u.cd = 1.0;
+      u.attackAnim = 1.0;
+      u.facing = (target.x >= u.x) ? 1 : -1;
       const order = GRADES[def.grade].order;
       const dmg = def.atk * globalAtkMult;
       const isCrit = hasPassive(def, 'crit') && (Math.random() < (0.25 + order * 0.02));
 
       spawnSkillVisual(u, target, def, isCrit);
 
-      // 연쇄 타격 (chain) 패시브 처리
       const targets = [target];
       if (hasPassive(def, 'chain')) {
         const chainCount = order >= 9 ? 4 : 2;
@@ -1802,30 +1861,329 @@ function update(dt) {
 }
 
 // ============================================================================
-// 9. 캔버스 렌더링
+// 9. 프리미엄 전장 및 커스텀 닌자/적 렌더링 엔진
 // ============================================================================
+function getNinjaVisualProfile(key, def) {
+  const k = key.toLowerCase();
+  if (k.includes('naruto') || k.includes('ashura') || k.includes('minato')) {
+    const isKcm = k.includes('kcm') || k.includes('inf_') || k.includes('ashura') || k.includes('majestic');
+    const isSage = k.includes('sage');
+    const is6Tail = k.includes('6tail') || k.includes('4tail');
+    return {
+      hair: isKcm ? '#fef08a' : '#facc15',
+      hairStyle: k.includes('minato') ? 'spiky_long' : 'spiky',
+      skin: isKcm ? '#fde047' : '#fed7aa',
+      outfit: isKcm ? '#f59e0b' : (isSage ? '#b91c1c' : (k.includes('minato') ? '#f8fafc' : '#ea580c')),
+      trim: isKcm ? '#18181b' : '#1e293b',
+      eye: isKcm ? '#f59e0b' : (isSage ? '#eab308' : (is6Tail ? '#ef4444' : '#38bdf8')),
+      hasGudodama: k.includes('inf_') || k.includes('ashura'),
+      hasKuramaCloak: isKcm || is6Tail,
+      hasSusanoo: k.includes('majestic'),
+      susanooColor: '#c084fc',
+      weapon: k.includes('minato') ? 'kunai' : (k.includes('ashura') ? 'staff' : 'none')
+    };
+  }
+  if (k.includes('sasuke') || k.includes('indra') || k.includes('madara') || k.includes('itachi') || k.includes('obito') || k.includes('tobi')) {
+    const isItachi = k.includes('itachi');
+    const isMadara = k.includes('madara');
+    const isObito = k.includes('obito') || k.includes('tobi');
+    const hasSusanoo = k.includes('susano') || k.includes('ems') || k.includes('rinne') || k.includes('inf_') || k.includes('indra') || k.includes('madara');
+    return {
+      hair: isObito && k.includes('10tail') ? '#f8fafc' : '#0f172a',
+      hairStyle: isMadara ? 'wild_long' : (isItachi ? 'ponytail' : 'duckbutt'),
+      skin: isObito && k.includes('10tail') ? '#e2e8f0' : '#ffedd5',
+      outfit: isItachi ? '#18181b' : (isMadara ? '#991b1b' : (isObito ? '#f8fafc' : '#312e81')),
+      trim: isItachi ? '#ef4444' : '#a855f7',
+      eye: '#ef4444',
+      hasGudodama: k.includes('10tail') || k.includes('inf_madara'),
+      hasKuramaCloak: false,
+      hasSusanoo,
+      susanooColor: k.includes('indra') ? '#38bdf8' : (isItachi ? '#f97316' : (isMadara ? '#3b82f6' : '#a855f7')),
+      weapon: isMadara ? 'gunbai' : (k.includes('sasuke') ? 'katana' : 'none')
+    };
+  }
+  if (k.includes('kakashi') || k.includes('tobirama') || k.includes('jiraiya') || k.includes('sakumo')) {
+    return {
+      hair: '#e2e8f0',
+      hairStyle: k.includes('jiraiya') ? 'wild_long' : 'spiky',
+      skin: '#fed7aa',
+      outfit: k.includes('tobirama') ? '#1d4ed8' : (k.includes('jiraiya') ? '#15803d' : '#1e293b'),
+      trim: '#94a3b8',
+      eye: k.includes('kakashi') ? '#ef4444' : '#38bdf8',
+      hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+      weapon: k.includes('tobirama') ? 'katana' : 'none'
+    };
+  }
+  if (k.includes('sakura') || k.includes('tsunade') || k.includes('karin') || k.includes('kurotsuchi')) {
+    return {
+      hair: k.includes('sakura') ? '#f472b6' : (k.includes('tsunade') ? '#fde047' : (k.includes('karin') ? '#dc2626' : '#1e293b')),
+      hairStyle: 'long',
+      skin: '#ffedd5',
+      outfit: k.includes('tsunade') ? '#16a34a' : '#be123c',
+      trim: '#fbcfe8',
+      eye: '#34d399',
+      hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+      weapon: 'none'
+    };
+  }
+  if (k.includes('lee') || k.includes('guy')) {
+    const is8Gate = k.includes('8') || k.includes('inf_guy') || k.includes('7gate') || k.includes('6gate');
+    return {
+      hair: '#090d16',
+      hairStyle: 'bowl',
+      skin: is8Gate ? '#fca5a5' : '#fed7aa',
+      outfit: '#15803d',
+      trim: '#ef4444',
+      eye: is8Gate ? '#ffffff' : '#0f172a',
+      hasGudodama: false,
+      hasKuramaCloak: is8Gate,
+      hasSusanoo: false,
+      weapon: 'none'
+    };
+  }
+  if (k.includes('gaara') || k.includes('sasori') || k.includes('1tail')) {
+    return {
+      hair: '#b91c1c',
+      hairStyle: 'short',
+      skin: '#fde68a',
+      outfit: '#7f1d1d',
+      trim: '#d97706',
+      eye: '#2dd4bf',
+      hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+      weapon: 'gourd'
+    };
+  }
+  if (k.includes('hashirama') || k.includes('yamato')) {
+    return {
+      hair: '#1e1b4b',
+      hairStyle: k.includes('hashirama') ? 'wild_long' : 'short',
+      skin: '#fed7aa',
+      outfit: k.includes('hashirama') ? '#991b1b' : '#1e3a8a',
+      trim: '#4ade80',
+      eye: '#facc15',
+      hasGudodama: false, hasKuramaCloak: false,
+      hasSusanoo: k.includes('sage'),
+      susanooColor: '#d97706',
+      weapon: 'none'
+    };
+  }
+  return {
+    hair: k.includes('deidara') ? '#facc15' : (k.includes('kisame') ? '#38bdf8' : (k.includes('kabuto') ? '#e2e8f0' : '#1e293b')),
+    hairStyle: k.includes('deidara') ? 'ponytail' : 'short',
+    skin: k.includes('kisame') ? '#7dd3fc' : '#fed7aa',
+    outfit: k.includes('anbu') ? '#334155' : (k.includes('kisame') || k.includes('deidara') ? '#18181b' : '#1e293b'),
+    trim: GRADES[def.grade].color,
+    eye: '#f8fafc',
+    hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+    weapon: k.includes('kisame') ? 'samehada' : 'none'
+  };
+}
+
 function drawUnitEntity(u, drawX, drawY, isGhost = false) {
   const def = UNITS[u.key];
   const gColor = GRADES[def.grade].color;
+  const order = GRADES[def.grade].order;
+  const prof = getNinjaVisualProfile(u.key, def);
+  const now = performance.now() * 0.004;
+  const isSelected = (u.id === state.selectedUnitId);
+
+  const lunge = (u.attackAnim || 0) * 6 * (u.facing || 1);
+  const bob = Math.sin(now + u.id) * 1.4;
+  const cx = drawX + lunge;
+  const cy = drawY + bob;
 
   ctx.save();
   if (isGhost) ctx.globalAlpha = 0.85;
 
+  // 1) 바닥 마법진 & 등급 글로우 발판
+  ctx.save();
   ctx.beginPath();
-  ctx.arc(drawX, drawY, isGhost ? 24 : 21, 0, Math.PI * 2);
-  ctx.fillStyle = '#1e293b';
+  ctx.ellipse(drawX, drawY + 13, 22, 9.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(9, 13, 22, 0.9)';
   ctx.fill();
-  ctx.strokeStyle = (u.id === state.selectedUnitId) ? '#ffffff' : gColor;
-  ctx.lineWidth = (u.id === state.selectedUnitId || isGhost) ? 3 : 2.2;
+  ctx.strokeStyle = isSelected ? '#ffffff' : gColor;
+  ctx.shadowColor = gColor;
+  ctx.shadowBlur = order >= 6 ? 12 : 4;
+  ctx.lineWidth = isSelected ? 2.8 : 1.8;
+  ctx.stroke();
+  ctx.restore();
+
+  if (order >= 7) {
+    ctx.save();
+    ctx.translate(drawX, drawY + 13);
+    ctx.strokeStyle = gColor;
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 11.5, 0, now * 0.6, now * 0.6 + Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 2) 스사노오 / 진수천수 거대 아바타 실루엣
+  if (prof.hasSusanoo) {
+    ctx.save();
+    const sCol = prof.susanooColor || gColor;
+    ctx.strokeStyle = sCol;
+    ctx.shadowColor = sCol;
+    ctx.shadowBlur = 16;
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = 0.78;
+    for (let side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 6, cy + 8);
+      ctx.quadraticCurveTo(cx + side * 28, cy - 2, cx + side * 17, cy - 22);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 7, cy + 2);
+      ctx.quadraticCurveTo(cx + side * 24, cy - 11, cx + side * 13, cy - 26);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 3) 구미 차크라 / 8문 개방 불꽃 오라
+  if (prof.hasKuramaCloak || order >= 8) {
+    ctx.save();
+    const auraCol = prof.hasKuramaCloak ? '#f59e0b' : gColor;
+    const grad = ctx.createRadialGradient(cx, cy - 2, 3, cx, cy - 2, 27);
+    grad.addColorStop(0, auraCol + '77');
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 2, 26 + Math.sin(now * 2) * 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 4) 무기 렌더링
+  if (prof.weapon === 'katana') {
+    ctx.strokeStyle = '#f8fafc';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 6;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 12, cy + 8);
+    ctx.lineTo(cx + 15, cy - 14);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  } else if (prof.weapon === 'gunbai') {
+    ctx.fillStyle = '#991b1b';
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(cx + 15, cy - 4, 6, 9, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (prof.weapon === 'staff') {
+    ctx.strokeStyle = '#fef08a';
+    ctx.shadowColor = '#facc15';
+    ctx.shadowBlur = 8;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(cx + 14, cy + 12);
+    ctx.lineTo(cx + 14, cy - 20);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  } else if (prof.weapon === 'gourd') {
+    ctx.fillStyle = '#b45309';
+    ctx.beginPath();
+    ctx.arc(cx - 12, cy - 2, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 5) SD 닌자 캐릭터 바디
+  ctx.fillStyle = prof.outfit;
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, cy + 12);
+  ctx.lineTo(cx - 7, cy - 1);
+  ctx.lineTo(cx + 7, cy - 1);
+  ctx.lineTo(cx + 10, cy + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = prof.trim;
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.font = isGhost ? '23px sans-serif' : '20px sans-serif';
-  ctx.fillText(def.icon, drawX, drawY - 2);
+  // 6) 얼굴 & 서클렛 & 동술 눈빛
+  ctx.fillStyle = prof.skin;
+  ctx.beginPath();
+  ctx.arc(cx, cy - 8, 8.5, 0, Math.PI * 2);
+  ctx.fill();
 
-  ctx.font = 'bold 9px sans-serif';
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(cx - 8, cy - 13, 16, 3.2);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(cx - 4, cy - 12.8, 8, 2.8);
+
+  ctx.fillStyle = prof.eye;
+  ctx.fillRect(cx - 4.5, cy - 8.5, 2.5, 2);
+  ctx.fillRect(cx + 2, cy - 8.5, 2.5, 2);
+
+  // 7) 헤어스타일
+  ctx.fillStyle = prof.hair;
+  ctx.beginPath();
+  if (prof.hairStyle === 'spiky' || prof.hairStyle === 'spiky_long') {
+    ctx.moveTo(cx - 9, cy - 11);
+    ctx.lineTo(cx - 11, cy - 19);
+    ctx.lineTo(cx - 4, cy - 16);
+    ctx.lineTo(cx, cy - 22);
+    ctx.lineTo(cx + 4, cy - 16);
+    ctx.lineTo(cx + 11, cy - 19);
+    ctx.lineTo(cx + 9, cy - 11);
+  } else if (prof.hairStyle === 'duckbutt' || prof.hairStyle === 'wild_long') {
+    ctx.moveTo(cx - 9, cy - 10);
+    ctx.lineTo(cx - 12, cy - 17);
+    ctx.lineTo(cx - 5, cy - 15);
+    ctx.lineTo(cx, cy - 20);
+    ctx.lineTo(cx + 5, cy - 15);
+    ctx.lineTo(cx + 12, cy - 17);
+    ctx.lineTo(cx + 9, cy - 10);
+    if (prof.hairStyle === 'wild_long') {
+      ctx.lineTo(cx + 12, cy + 4);
+      ctx.lineTo(cx - 12, cy + 4);
+    }
+  } else if (prof.hairStyle === 'bowl') {
+    ctx.arc(cx, cy - 11, 9, Math.PI, 0);
+  } else {
+    ctx.arc(cx, cy - 10, 9.2, Math.PI * 0.9, Math.PI * 0.1);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  // 8) 육도 구도옥
+  if (prof.hasGudodama) {
+    for (let i = 0; i < 5; i++) {
+      const ang = -Math.PI * 0.85 + (i / 4) * Math.PI * 0.7 + Math.sin(now + i) * 0.08;
+      const gx = cx + Math.cos(ang) * 20;
+      const gy = cy - 6 + Math.sin(ang) * 20;
+      ctx.fillStyle = '#090d16';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // 9) 프리미엄 이름 캡슐
+  const shortName = def.name.replace('히든: ', '').replace('파멸: ', '').replace('창조: ', '');
+  const label = shortName.length > 7 ? shortName.slice(0, 7) : shortName;
+  ctx.font = 'bold 9.5px sans-serif';
+  ctx.fillStyle = 'rgba(6, 9, 16, 0.86)';
+  ctx.beginPath();
+  ctx.roundRect(drawX - 26, drawY + 14.5, 52, 13, 4);
+  ctx.fill();
+  ctx.strokeStyle = gColor + '55';
+  ctx.lineWidth = 0.8;
+  ctx.stroke();
+
   ctx.fillStyle = gColor;
-  const shortName = def.name.length > 6 ? def.name.slice(0, 6) : def.name;
-  ctx.fillText(shortName, drawX, drawY + 18);
+  ctx.fillText(label, drawX, drawY + 21);
+
   ctx.restore();
 }
 
@@ -1834,7 +2192,7 @@ function drawLightningBolt(x1, y1, x2, y2, color, width = 2.5) {
   ctx.save();
   ctx.strokeStyle = color;
   ctx.shadowColor = color;
-  ctx.shadowBlur = 10;
+  ctx.shadowBlur = 12;
   ctx.lineWidth = width;
   ctx.beginPath();
   ctx.moveTo(x1, y1);
@@ -1849,6 +2207,98 @@ function drawLightningBolt(x1, y1, x2, y2, color, width = 2.5) {
   ctx.restore();
 }
 
+function drawBattlefieldBackground() {
+  // 깊은 밤 종말의 계곡 분위기 그라데이션
+  const bgGrad = ctx.createRadialGradient(430, 300, 60, 430, 300, 520);
+  bgGrad.addColorStop(0, '#111827');
+  bgGrad.addColorStop(0.65, '#090d16');
+  bgGrad.addColorStop(1, '#05070b');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(-10, -10, canvas.width + 20, canvas.height + 20);
+
+  // 배경 은은한 붉은 달 / 차크라 문양 실루엣
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(430, 300, 245, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.06)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(430, 300, 290, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.05)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+
+  // 순환 트랙 (입체 석판 도로 + 외곽 골드 림)
+  ctx.save();
+  ctx.lineJoin = 'round';
+
+  // 도로 외곽 그림자/테두리
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 52;
+  ctx.beginPath();
+  ctx.moveTo(TRACK_POINTS[0].x, TRACK_POINTS[0].y);
+  for (let i = 1; i < TRACK_POINTS.length; i++) ctx.lineTo(TRACK_POINTS[i].x, TRACK_POINTS[i].y);
+  ctx.closePath();
+  ctx.stroke();
+
+  // 도로 본체
+  ctx.strokeStyle = '#192234';
+  ctx.lineWidth = 42;
+  ctx.stroke();
+
+  // 도로 중앙 룬 점선
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([10, 10]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 4개 코너 웨이포인트 토리이/봉인석 마커
+  for (let i = 0; i < TRACK_POINTS.length; i++) {
+    const wp = TRACK_POINTS[i];
+    ctx.fillStyle = i === 0 ? 'rgba(239, 68, 68, 0.25)' : 'rgba(245, 158, 11, 0.14)';
+    ctx.beginPath();
+    ctx.arc(wp.x, wp.y, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = i === 0 ? '#ef4444' : 'rgba(245, 158, 11, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 중앙 아군 진영 외곽 장식 프레임
+  ctx.save();
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(GRID_OFFSET_X - 8, GRID_OFFSET_Y - 8, GRID_COLS * CELL_SIZE + 16, GRID_ROWS * CELL_SIZE + 16, 12);
+  ctx.stroke();
+  ctx.restore();
+
+  // 중앙 아군 배치 그리드 (6x6 입체 타일)
+  for (let r = 0; r < GRID_ROWS; r++) {
+    for (let c = 0; c < GRID_COLS; c++) {
+      const x = GRID_OFFSET_X + c * CELL_SIZE;
+      const y = GRID_OFFSET_Y + r * CELL_SIZE;
+      const isHover = state.draggingUnit && state.hoverCell && state.hoverCell.col === c && state.hoverCell.row === r;
+
+      ctx.fillStyle = isHover
+        ? 'rgba(251, 191, 36, 0.25)'
+        : ((r + c) % 2 === 0 ? 'rgba(17, 24, 39, 0.92)' : 'rgba(12, 18, 30, 0.92)');
+      ctx.beginPath();
+      ctx.roundRect(x + 2.5, y + 2.5, CELL_SIZE - 5, CELL_SIZE - 5, 6);
+      ctx.fill();
+
+      ctx.strokeStyle = isHover ? '#fbbf24' : 'rgba(255, 255, 255, 0.06)';
+      ctx.lineWidth = isHover ? 2 : 1;
+      ctx.stroke();
+    }
+  }
+}
+
 function draw() {
   ctx.save();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1859,38 +2309,7 @@ function draw() {
     ctx.translate(sx, sy);
   }
 
-  ctx.fillStyle = '#0b1017';
-  ctx.fillRect(-10, -10, canvas.width + 20, canvas.height + 20);
-
-  // 순환 트랙 도로
-  ctx.strokeStyle = '#1e293b';
-  ctx.lineWidth = 44;
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(TRACK_POINTS[0].x, TRACK_POINTS[0].y);
-  for (let i = 1; i < TRACK_POINTS.length; i++) ctx.lineTo(TRACK_POINTS[i].x, TRACK_POINTS[i].y);
-  ctx.closePath();
-  ctx.stroke();
-
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([8, 8]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // 중앙 아군 배치 그리드 (6x6)
-  for (let r = 0; r < GRID_ROWS; r++) {
-    for (let c = 0; c < GRID_COLS; c++) {
-      const x = GRID_OFFSET_X + c * CELL_SIZE;
-      const y = GRID_OFFSET_Y + r * CELL_SIZE;
-      const isHover = state.draggingUnit && state.hoverCell && state.hoverCell.col === c && state.hoverCell.row === r;
-      ctx.fillStyle = isHover ? 'rgba(250, 204, 21, 0.25)' : ((r + c) % 2 === 0 ? '#111827' : '#0f172a');
-      ctx.fillRect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4);
-      ctx.strokeStyle = isHover ? '#facc15' : '#1f2937';
-      ctx.lineWidth = isHover ? 2 : 1;
-      ctx.strokeRect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4);
-    }
-  }
+  drawBattlefieldBackground();
 
   // 선택된 유닛 사거리 표시
   if (state.selectedUnitId) {
@@ -1902,9 +2321,9 @@ function draw() {
       const displayRange = def.range >= 900 ? 520 : def.range;
       ctx.beginPath();
       ctx.arc(rx, ry, displayRange, 0, Math.PI * 2);
-      ctx.fillStyle = def.range >= 900 ? 'rgba(232, 121, 249, 0.08)' : 'rgba(249, 115, 22, 0.1)';
+      ctx.fillStyle = def.range >= 900 ? 'rgba(232, 121, 249, 0.08)' : 'rgba(251, 191, 36, 0.09)';
       ctx.fill();
-      ctx.strokeStyle = def.range >= 900 ? '#e879f9' : 'rgba(249, 115, 22, 0.7)';
+      ctx.strokeStyle = def.range >= 900 ? '#e879f9' : 'rgba(251, 191, 36, 0.7)';
       ctx.lineWidth = def.range >= 900 ? 2.5 : 1.5;
       ctx.stroke();
       if (def.range >= 900) {
@@ -1923,34 +2342,52 @@ function draw() {
     drawUnitEntity(u, u.x, u.y, false);
   }
 
-  // 적 유닛 그리기
+  // 적 유닛 렌더링 (탈주 닌자 / 보스 오라 및 체력·시간 바)
   for (const e of state.enemies) {
+    ctx.save();
+    if (e.isBoss) {
+      // 보스 전용 붉은 위압감 오라
+      const bGrad = ctx.createRadialGradient(e.x, e.y, 4, e.x, e.y, e.radius + 14);
+      bGrad.addColorStop(0, e.color + '88');
+      bGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.radius + 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 적 본체 (닌자 두건/망토 느낌의 입체 원형)
     ctx.beginPath();
     ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
-    ctx.fillStyle = e.color;
+    ctx.fillStyle = e.isBoss ? '#1e1b2e' : '#1e293b';
     ctx.fill();
-    ctx.strokeStyle = '#090c10';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = e.color;
+    ctx.lineWidth = e.isBoss ? 3 : 2;
     ctx.stroke();
+
+    // 적 붉은 안광
+    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#f87171';
+    ctx.fillRect(e.x - e.radius * 0.42, e.y - 2, e.radius * 0.3, 2.5);
+    ctx.fillRect(e.x + e.radius * 0.12, e.y - 2, e.radius * 0.3, 2.5);
+    ctx.restore();
 
     if (e.stunTimer > 0) {
       ctx.font = '12px sans-serif';
       ctx.fillText('💫', e.x, e.y - e.radius - 12);
     }
 
-    const barW = e.isBoss ? 48 : 24;
+    const barW = e.isBoss ? 50 : 24;
     const hpRatio = Math.max(0, e.hp / e.maxHp);
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = '#090d16';
     ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW, 4);
-    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#22c55e';
+    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#34d399';
     ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW * hpRatio, 4);
 
-    // 보스 제한시간 게이지 & 남은 초 표시
     if (e.isBoss && e.timeLeft !== null) {
       const tRatio = Math.max(0, e.timeLeft / e.maxTime);
       ctx.fillStyle = '#090c10';
       ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW, 3.5);
-      ctx.fillStyle = e.timeLeft <= 12 ? '#ef4444' : '#facc15';
+      ctx.fillStyle = e.timeLeft <= 12 ? '#ef4444' : '#fbbf24';
       ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW * tRatio, 3.5);
 
       ctx.font = 'bold 10px sans-serif';
@@ -1959,15 +2396,15 @@ function draw() {
     }
   }
 
-  // 전장에 보스가 존재할 경우 캔버스 상단 중앙에 경고 배너 표시
+  // 전장 상단 보스 제한시간 경고 배너
   const activeBosses = state.enemies.filter(e => e.isBoss && e.timeLeft !== null);
   if (activeBosses.length > 0) {
     activeBosses.sort((a, b) => a.timeLeft - b.timeLeft);
     const urgent = activeBosses[0];
     const isUrgent = urgent.timeLeft <= 15;
     ctx.save();
-    ctx.fillStyle = isUrgent ? 'rgba(185, 28, 28, 0.9)' : 'rgba(15, 23, 42, 0.88)';
-    ctx.strokeStyle = isUrgent ? '#fca5a5' : '#facc15';
+    ctx.fillStyle = isUrgent ? 'rgba(185, 28, 28, 0.92)' : 'rgba(15, 23, 42, 0.9)';
+    ctx.strokeStyle = isUrgent ? '#fca5a5' : '#fbbf24';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.roundRect(265, 10, 330, 28, 8);
@@ -1980,7 +2417,7 @@ function draw() {
     ctx.restore();
   }
 
-  // 파티클 렌더링 (불꽃, 차크라 파편, 번개 스파크)
+  // 파티클 렌더링
   for (const p of state.particles) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -2007,12 +2444,10 @@ function draw() {
       if (ef.fx === 'lightning' || ef.fx === 'indra' || ef.fx === 'majestic') {
         drawLightningBolt(ef.x1, ef.y1, ef.x2, ef.y2, ef.color, ef.order >= 9 ? 3.8 : 2.4);
         if (ef.fx === 'indra' || ef.fx === 'majestic') {
-          // 하늘에서 내리꽂히는 인드라의 번개 화살 기둥
           drawLightningBolt(ef.x2, ef.y2 - 190, ef.x2, ef.y2, '#ffffff', 4.5);
           drawLightningBolt(ef.x2 - 12, ef.y2 - 180, ef.x2, ef.y2, '#e879f9', 3.0);
         }
       } else if (ef.fx === 'rasengan' || ef.fx === 'ashura' || ef.fx === 'bijuu') {
-        // 회전하는 나선환 / 미수옥 구체
         const orbR = ef.fx === 'ashura' ? 22 : (ef.fx === 'bijuu' ? 16 : 11);
         ctx.fillStyle = ef.color;
         ctx.shadowColor = ef.color;
@@ -2021,14 +2456,12 @@ function draw() {
         ctx.arc(curX, curY, orbR, 0, Math.PI * 2);
         ctx.fill();
 
-        // 회전 칼날 고리
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(curX, curY, orbR + 6, prog * 12, prog * 12 + Math.PI * 1.3);
         ctx.stroke();
       } else if (ef.fx === 'meteor') {
-        // 천애진성 운석 낙하
         const mY = ef.y2 - (1 - prog) * 160;
         ctx.fillStyle = '#f97316';
         ctx.shadowColor = '#ef4444';
@@ -2037,7 +2470,6 @@ function draw() {
         ctx.arc(ef.x2, mY, 20, 0, Math.PI * 2);
         ctx.fill();
       } else if (ef.fx === 'dragon') {
-        // 밤가이 붉은 혈룡 돌진 궤적
         ctx.strokeStyle = '#f43f5e';
         ctx.shadowColor = '#f43f5e';
         ctx.shadowBlur = 18;
@@ -2047,7 +2479,6 @@ function draw() {
         ctx.lineTo(curX, curY);
         ctx.stroke();
       } else {
-        // 기본 화려한 궤적
         ctx.strokeStyle = ef.color;
         ctx.shadowColor = ef.color;
         ctx.shadowBlur = 8;
@@ -2091,6 +2522,19 @@ function draw() {
   if (state.draggingUnit && state.draggingUnit.moved) {
     drawUnitEntity(state.draggingUnit.unit, state.draggingUnit.curX, state.draggingUnit.curY, true);
   }
+
+  // 전장 분위기용 부유 나뭇잎 & 불티 파티클
+  for (const lf of state.ambientLeaves) {
+    ctx.save();
+    ctx.translate(lf.x, lf.y);
+    ctx.rotate(lf.rot);
+    ctx.fillStyle = lf.isEmber ? 'rgba(249, 115, 22, 0.35)' : 'rgba(52, 211, 153, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, lf.size * 1.5, lf.size * 0.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   ctx.restore();
 }
 
@@ -2190,7 +2634,7 @@ function renderSidePanels() {
     const whKeys = Object.keys(state.warehouse).filter(k => state.warehouse[k] > 0);
     const container = document.getElementById('warehouseContainer');
     if (whKeys.length === 0) {
-      container.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:24px 12px;text-align:center;background:#0d1117;border-radius:8px;border:1px dashed #30363d;">
+      container.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:24px 12px;text-align:center;background:rgba(15,23,42,0.7);border-radius:10px;border:1px dashed rgba(255,255,255,0.12);">
         창고가 비어 있습니다.<br><br>
         <span style="color:#2dd4bf;font-weight:700;">[W] 키</span> 또는 하단 <span style="color:#2dd4bf;font-weight:700;">[노말 일괄 보관]</span>을 누르면<br>
         일반 닌자들이 이곳에 겹쳐서 보관되며, 창고 재료도 즉시 조합에 사용됩니다!
@@ -2251,7 +2695,7 @@ function renderSidePanels() {
       tracker.style.display = 'block';
       tracker.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="color:#60a5fa;">🔍 목표 역추적: ${tDef.icon} ${tDef.name}</strong>
+          <strong style="color:#38bdf8;">🔍 목표 역추적: ${tDef.icon} ${tDef.name}</strong>
           <button class="filter-chip" onclick="state.trackedUnitKey=null;renderSidePanels();">닫기</button>
         </div>
         <div style="line-height:1.6;">${buildTreeHTML(state.trackedUnitKey, owned, 0)}</div>
@@ -2290,9 +2734,9 @@ function renderSidePanels() {
           <div>
             <div style="font-weight:800;font-size:14px;color:${m.color};">[${m.rank}] ${m.name} <span style="font-size:11px;color:#94a3b8;">[단축키 ${m.keyNum}]</span></div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">체력: ${m.hp.toLocaleString()} · 방어력: ${m.armor}</div>
-            <div style="font-size:12px;color:#4ade80;margin-top:2px;">보상: 💰 +${m.gold}G ${m.wood > 0 ? `· 🪵 목재 +${m.wood}개` : ''}</div>
+            <div style="font-size:12px;color:#34d399;margin-top:2px;">보상: 💰 +${m.gold}G ${m.wood > 0 ? `· 🪵 목재 +${m.wood}개` : ''}</div>
           </div>
-          <button class="craft-btn" style="background:${cd > 0 ? '#21262d' : m.color};color:${cd > 0 ? '#6e7681' : '#000'};" ${cd > 0 ? 'disabled' : ''} onclick="summonMissionBoss('${m.id}')">
+          <button class="craft-btn" style="background:${cd > 0 ? '#1e293b' : m.color};color:${cd > 0 ? '#64748b' : '#000'};" ${cd > 0 ? 'disabled' : ''} onclick="summonMissionBoss('${m.id}')">
             ${cd > 0 ? `${cd}초 대기` : `소환 [${m.keyNum}]`}
           </button>
         </div>
