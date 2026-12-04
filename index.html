@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x — Premium Master Edition (v9)</title>
+<title>나루토 랜덤 디펜스 8.x — High-Detail Character & Boss Edition (v13)</title>
 <style>
   :root {
     --bg-obsidian: #07090e;
@@ -1861,121 +1861,205 @@ function update(dt) {
 }
 
 // ============================================================================
-// 9. 프리미엄 전장 및 커스텀 닌자/적 렌더링 엔진
+// 9. 초고퀄리티 일러스트급 닌자 아바타 & 보스 렌더링 엔진 (v13)
 // ============================================================================
 function getNinjaVisualProfile(key, def) {
   const k = key.toLowerCase();
+  const order = GRADES[def.grade].order;
+
+  // 나루토 / 아수라 / 미나토 계열
   if (k.includes('naruto') || k.includes('ashura') || k.includes('minato')) {
     const isKcm = k.includes('kcm') || k.includes('inf_') || k.includes('ashura') || k.includes('majestic');
     const isSage = k.includes('sage');
     const is6Tail = k.includes('6tail') || k.includes('4tail');
+    const isMinato = k.includes('minato');
     return {
-      hair: isKcm ? '#fef08a' : '#facc15',
-      hairStyle: k.includes('minato') ? 'spiky_long' : 'spiky',
-      skin: isKcm ? '#fde047' : '#fed7aa',
-      outfit: isKcm ? '#f59e0b' : (isSage ? '#b91c1c' : (k.includes('minato') ? '#f8fafc' : '#ea580c')),
-      trim: isKcm ? '#18181b' : '#1e293b',
-      eye: isKcm ? '#f59e0b' : (isSage ? '#eab308' : (is6Tail ? '#ef4444' : '#38bdf8')),
+      hair: isKcm ? '#fef9c3' : '#facc15',
+      hairHighlight: '#ffffff',
+      hairStyle: isMinato ? 'minato_spiky' : 'naruto_spiky',
+      skin: isKcm ? '#fef08a' : '#fed7aa',
+      skinShadow: isKcm ? '#f59e0b' : '#fdba74',
+      outfit: isKcm ? '#f59e0b' : (isSage ? '#991b1b' : (isMinato ? '#f8fafc' : '#ea580c')),
+      outfitSub: isKcm ? '#18181b' : (isSage ? '#18181b' : (isMinato ? '#1e3a8a' : '#1e293b')),
+      trim: isKcm ? '#fef08a' : (isMinato ? '#ef4444' : '#38bdf8'),
+      eye: isKcm ? '#f59e0b' : (isSage ? '#eab308' : (is6Tail ? '#ef4444' : '#0284c7')),
+      eyeType: isSage ? 'sage' : (is6Tail ? 'beast' : 'normal'),
+      whiskers: !isMinato,
+      cloakType: isKcm ? 'kcm_coat' : (isSage || isMinato ? 'hokage_cloak' : 'none'),
+      tails: is6Tail ? 6 : (isKcm ? 9 : 0),
       hasGudodama: k.includes('inf_') || k.includes('ashura'),
       hasKuramaCloak: isKcm || is6Tail,
       hasSusanoo: k.includes('majestic'),
-      susanooColor: '#c084fc',
-      weapon: k.includes('minato') ? 'kunai' : (k.includes('ashura') ? 'staff' : 'none')
+      susanooColor: '#a855f7',
+      susanooArmor: k.includes('majestic'),
+      weapon: isMinato ? 'hiraishin_kunai' : (k.includes('ashura') ? 'rikudo_staff' : (isSage ? 'scroll' : 'none'))
     };
   }
+
+  // 우치하 / 마다라 / 이타치 / 오비토 계열
   if (k.includes('sasuke') || k.includes('indra') || k.includes('madara') || k.includes('itachi') || k.includes('obito') || k.includes('tobi')) {
     const isItachi = k.includes('itachi');
     const isMadara = k.includes('madara');
     const isObito = k.includes('obito') || k.includes('tobi');
-    const hasSusanoo = k.includes('susano') || k.includes('ems') || k.includes('rinne') || k.includes('inf_') || k.includes('indra') || k.includes('madara');
+    const is10Tail = k.includes('10tail') || k.includes('inf_madara');
+    const hasSusanoo = k.includes('susano') || k.includes('ems') || k.includes('rinne') || k.includes('inf_') || k.includes('indra') || isMadara;
+    const fullArmor = k.includes('inf_') || k.includes('indra') || k.includes('susano') || k.includes('rinne');
     return {
-      hair: isObito && k.includes('10tail') ? '#f8fafc' : '#0f172a',
-      hairStyle: isMadara ? 'wild_long' : (isItachi ? 'ponytail' : 'duckbutt'),
-      skin: isObito && k.includes('10tail') ? '#e2e8f0' : '#ffedd5',
-      outfit: isItachi ? '#18181b' : (isMadara ? '#991b1b' : (isObito ? '#f8fafc' : '#312e81')),
-      trim: isItachi ? '#ef4444' : '#a855f7',
-      eye: '#ef4444',
-      hasGudodama: k.includes('10tail') || k.includes('inf_madara'),
+      hair: is10Tail ? '#f8fafc' : '#090d16',
+      hairHighlight: is10Tail ? '#cbd5e1' : '#334155',
+      hairStyle: isMadara ? 'madara_wild' : (isItachi ? 'itachi_long' : 'sasuke_duck'),
+      skin: is10Tail ? '#e2e8f0' : '#ffedd5',
+      skinShadow: is10Tail ? '#94a3b8' : '#fed7aa',
+      outfit: isItachi ? '#0f172a' : (isMadara ? '#7f1d1d' : (is10Tail ? '#f8fafc' : '#312e81')),
+      outfitSub: isItachi ? '#ef4444' : (isMadara ? '#18181b' : '#4c1d95'),
+      trim: isItachi ? '#ef4444' : (k.includes('rinne') || k.includes('indra') ? '#c084fc' : '#6366f1'),
+      eye: k.includes('rinne') || is10Tail ? '#c084fc' : '#ef4444',
+      eyeType: k.includes('rinne') || is10Tail ? 'rinnegan' : 'sharingan',
+      maskType: k === 'tobi_l' ? 'tobi_mask' : 'none',
+      cloakType: isItachi ? 'akatsuki' : (is10Tail ? 'rikudo_robe' : 'uchiha_collar'),
+      hasGudodama: is10Tail,
       hasKuramaCloak: false,
       hasSusanoo,
+      susanooArmor: fullArmor,
       susanooColor: k.includes('indra') ? '#38bdf8' : (isItachi ? '#f97316' : (isMadara ? '#3b82f6' : '#a855f7')),
-      weapon: isMadara ? 'gunbai' : (k.includes('sasuke') ? 'katana' : 'none')
+      weapon: isMadara ? 'gunbai' : (k.includes('indra') ? 'indra_bow' : (k.includes('sasuke') ? 'kusanagi' : 'none'))
     };
   }
-  if (k.includes('kakashi') || k.includes('tobirama') || k.includes('jiraiya') || k.includes('sakumo')) {
+
+  // 카카시 / 토비라마 / 지라이야 계열
+  if (k.includes('kakashi') || k.includes('tobirama') || k.includes('jiraiya')) {
+    const isJiraiya = k.includes('jiraiya');
+    const isTobirama = k.includes('tobirama');
     return {
-      hair: '#e2e8f0',
-      hairStyle: k.includes('jiraiya') ? 'wild_long' : 'spiky',
+      hair: '#f1f5f9',
+      hairHighlight: '#ffffff',
+      hairStyle: isJiraiya ? 'jiraiya_mane' : 'spiky',
       skin: '#fed7aa',
-      outfit: k.includes('tobirama') ? '#1d4ed8' : (k.includes('jiraiya') ? '#15803d' : '#1e293b'),
-      trim: '#94a3b8',
+      skinShadow: '#fdba74',
+      outfit: isTobirama ? '#1e3a8a' : (isJiraiya ? '#166534' : '#1e293b'),
+      outfitSub: isTobirama ? '#e2e8f0' : (isJiraiya ? '#991b1b' : '#334155'),
+      trim: isTobirama ? '#ef4444' : '#94a3b8',
       eye: k.includes('kakashi') ? '#ef4444' : '#38bdf8',
+      eyeType: k.includes('kakashi') ? 'sharingan' : 'normal',
+      maskType: k.includes('kakashi') ? 'ninja_mask' : 'none',
+      cloakType: isTobirama ? 'fur_collar' : (isJiraiya ? 'hokage_cloak' : 'jonin_vest'),
       hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
-      weapon: k.includes('tobirama') ? 'katana' : 'none'
+      weapon: isTobirama ? 'kusanagi' : (isJiraiya ? 'scroll' : 'lightning_hand')
     };
   }
-  if (k.includes('sakura') || k.includes('tsunade') || k.includes('karin') || k.includes('kurotsuchi')) {
+
+  // 사쿠라 / 츠나데 / 카린 / 쿠로츠치 / 히나타 / 테마리
+  if (k.includes('sakura') || k.includes('tsunade') || k.includes('karin') || k.includes('kurotsuchi') || k.includes('hinata') || k.includes('temari')) {
+    const isHinata = k.includes('hinata');
+    const isTsunade = k.includes('tsunade');
+    const isTemari = k.includes('temari');
     return {
-      hair: k.includes('sakura') ? '#f472b6' : (k.includes('tsunade') ? '#fde047' : (k.includes('karin') ? '#dc2626' : '#1e293b')),
-      hairStyle: 'long',
+      hair: k.includes('sakura') ? '#f472b6' : (isTsunade ? '#fef08a' : (k.includes('karin') ? '#dc2626' : (isTemari ? '#fde047' : '#1e1b4b'))),
+      hairHighlight: '#ffffff',
+      hairStyle: isTemari ? 'ponytails' : 'long',
       skin: '#ffedd5',
-      outfit: k.includes('tsunade') ? '#16a34a' : '#be123c',
-      trim: '#fbcfe8',
-      eye: '#34d399',
+      skinShadow: '#fed7aa',
+      outfit: isTsunade ? '#15803d' : (isHinata ? '#c084fc' : (isTemari ? '#312e81' : '#be123c')),
+      outfitSub: '#1e293b',
+      trim: isHinata ? '#e9d5ff' : '#fbcfe8',
+      eye: isHinata ? '#e9d5ff' : '#34d399',
+      eyeType: isHinata ? 'byakugan' : 'normal',
+      cloakType: isTsunade ? 'hokage_cloak' : 'none',
       hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
-      weapon: 'none'
+      weapon: isTemari ? 'giant_fan' : 'none'
     };
   }
+
+  // 록리 / 마이트 가이 (체술 & 팔문둔갑)
   if (k.includes('lee') || k.includes('guy')) {
-    const is8Gate = k.includes('8') || k.includes('inf_guy') || k.includes('7gate') || k.includes('6gate');
+    const is8Gate = k.includes('8') || k.includes('inf_guy');
+    const isGate = is8Gate || k.includes('7gate') || k.includes('6gate');
     return {
       hair: '#090d16',
+      hairHighlight: '#475569',
       hairStyle: 'bowl',
-      skin: is8Gate ? '#fca5a5' : '#fed7aa',
+      skin: is8Gate ? '#f87171' : (isGate ? '#fca5a5' : '#fed7aa'),
+      skinShadow: is8Gate ? '#dc2626' : '#fdba74',
       outfit: '#15803d',
-      trim: '#ef4444',
-      eye: is8Gate ? '#ffffff' : '#0f172a',
+      outfitSub: '#ef4444',
+      trim: is8Gate ? '#f43f5e' : '#4ade80',
+      eye: isGate ? '#ffffff' : '#0f172a',
+      eyeType: isGate ? 'gate' : 'normal',
+      cloakType: 'none',
       hasGudodama: false,
-      hasKuramaCloak: is8Gate,
+      hasKuramaCloak: isGate,
+      gateColor: is8Gate ? '#ef4444' : '#22c55e',
       hasSusanoo: false,
       weapon: 'none'
     };
   }
-  if (k.includes('gaara') || k.includes('sasori') || k.includes('1tail')) {
+
+  // 가아라 / 사소리 / 데이다라 / 키사메 / 나가토 / 하시라마 / 야마토
+  if (k.includes('gaara') || k.includes('1tail')) {
     return {
-      hair: '#b91c1c',
-      hairStyle: 'short',
-      skin: '#fde68a',
-      outfit: '#7f1d1d',
-      trim: '#d97706',
-      eye: '#2dd4bf',
+      hair: '#991b1b', hairHighlight: '#ef4444', hairStyle: 'short',
+      skin: '#fde68a', skinShadow: '#fcd34d',
+      outfit: '#7f1d1d', outfitSub: '#18181b', trim: '#d97706',
+      eye: '#2dd4bf', eyeType: 'normal', cloakType: 'none',
       hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
       weapon: 'gourd'
     };
   }
   if (k.includes('hashirama') || k.includes('yamato')) {
+    const isHashi = k.includes('hashirama');
     return {
-      hair: '#1e1b4b',
-      hairStyle: k.includes('hashirama') ? 'wild_long' : 'short',
-      skin: '#fed7aa',
-      outfit: k.includes('hashirama') ? '#991b1b' : '#1e3a8a',
-      trim: '#4ade80',
-      eye: '#facc15',
+      hair: '#1e1b4b', hairHighlight: '#4338ca', hairStyle: isHashi ? 'madara_wild' : 'short',
+      skin: '#fed7aa', skinShadow: '#fdba74',
+      outfit: isHashi ? '#991b1b' : '#1e3a8a', outfitSub: '#18181b', trim: '#4ade80',
+      eye: '#facc15', eyeType: k.includes('sage') ? 'sage' : 'normal',
+      cloakType: isHashi ? 'samurai_armor' : 'jonin_vest',
       hasGudodama: false, hasKuramaCloak: false,
-      hasSusanoo: k.includes('sage'),
-      susanooColor: '#d97706',
+      hasSusanoo: k.includes('sage'), susanooArmor: true, susanooColor: '#d97706',
       weapon: 'none'
     };
   }
+  if (k.includes('nagato')) {
+    return {
+      hair: '#dc2626', hairHighlight: '#f87171', hairStyle: 'madara_wild',
+      skin: '#e2e8f0', skinShadow: '#cbd5e1',
+      outfit: '#0f172a', outfitSub: '#ef4444', trim: '#ef4444',
+      eye: '#c084fc', eyeType: 'rinnegan', cloakType: 'akatsuki',
+      hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+      weapon: 'black_rods'
+    };
+  }
+  if (k.includes('kisame') || k.includes('deidara') || k.includes('sasori')) {
+    const isKisame = k.includes('kisame');
+    const isDeidara = k.includes('deidara');
+    return {
+      hair: isDeidara ? '#facc15' : (isKisame ? '#1e3a8a' : '#991b1b'),
+      hairHighlight: '#ffffff',
+      hairStyle: isDeidara ? 'itachi_long' : 'spiky',
+      skin: isKisame ? '#7dd3fc' : '#fed7aa', skinShadow: isKisame ? '#38bdf8' : '#fdba74',
+      outfit: '#0f172a', outfitSub: '#ef4444', trim: '#ef4444',
+      eye: '#facc15', eyeType: 'normal',
+      cloakType: k.includes('_m') || k.includes('_n') ? 'none' : 'akatsuki',
+      hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
+      weapon: isKisame ? 'samehada' : 'none'
+    };
+  }
+
+  // 기본 닌자 (암부, 네지, 시카마루, 카부토, 사이, 오로치마루 등)
   return {
-    hair: k.includes('deidara') ? '#facc15' : (k.includes('kisame') ? '#38bdf8' : (k.includes('kabuto') ? '#e2e8f0' : '#1e293b')),
-    hairStyle: k.includes('deidara') ? 'ponytail' : 'short',
-    skin: k.includes('kisame') ? '#7dd3fc' : '#fed7aa',
-    outfit: k.includes('anbu') ? '#334155' : (k.includes('kisame') || k.includes('deidara') ? '#18181b' : '#1e293b'),
+    hair: k.includes('kabuto') ? '#f1f5f9' : '#1e293b',
+    hairHighlight: '#64748b',
+    hairStyle: k.includes('neji') || k.includes('orochimaru') ? 'itachi_long' : 'short',
+    skin: k.includes('sai') || k.includes('orochimaru') ? '#f1f5f9' : '#fed7aa',
+    skinShadow: '#cbd5e1',
+    outfit: k.includes('anbu') ? '#334155' : (k.includes('orochimaru') ? '#f8fafc' : '#1e293b'),
+    outfitSub: '#0f172a',
     trim: GRADES[def.grade].color,
-    eye: '#f8fafc',
+    eye: k.includes('neji') ? '#e9d5ff' : (k.includes('orochimaru') ? '#facc15' : '#f8fafc'),
+    eyeType: k.includes('neji') ? 'byakugan' : 'normal',
+    maskType: k.includes('anbu') ? 'anbu_mask' : 'none',
+    cloakType: k.includes('anbu') ? 'jonin_vest' : 'none',
     hasGudodama: false, hasKuramaCloak: false, hasSusanoo: false,
-    weapon: k.includes('kisame') ? 'samehada' : 'none'
+    weapon: k.includes('anbu') ? 'kusanagi' : 'none'
   };
 }
 
@@ -1987,202 +2071,561 @@ function drawUnitEntity(u, drawX, drawY, isGhost = false) {
   const now = performance.now() * 0.004;
   const isSelected = (u.id === state.selectedUnitId);
 
-  const lunge = (u.attackAnim || 0) * 6 * (u.facing || 1);
-  const bob = Math.sin(now + u.id) * 1.4;
+  const lunge = (u.attackAnim || 0) * 7 * (u.facing || 1);
+  const bob = Math.sin(now * 1.2 + u.id) * 1.4;
   const cx = drawX + lunge;
   const cy = drawY + bob;
 
   ctx.save();
   if (isGhost) ctx.globalAlpha = 0.85;
 
-  // 1) 바닥 마법진 & 등급 글로우 발판
+  // 1) 다층 등급 마법진 발판 (3D 원근 링 + 등급별 오라)
   ctx.save();
   ctx.beginPath();
-  ctx.ellipse(drawX, drawY + 13, 22, 9.5, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(9, 13, 22, 0.9)';
+  ctx.ellipse(drawX, drawY + 15, 23, 9.5, 0, 0, Math.PI * 2);
+  const baseGrad = ctx.createRadialGradient(drawX, drawY + 15, 2, drawX, drawY + 15, 23);
+  baseGrad.addColorStop(0, gColor + '44');
+  baseGrad.addColorStop(1, 'rgba(6, 9, 16, 0.92)');
+  ctx.fillStyle = baseGrad;
   ctx.fill();
   ctx.strokeStyle = isSelected ? '#ffffff' : gColor;
   ctx.shadowColor = gColor;
-  ctx.shadowBlur = order >= 6 ? 12 : 4;
+  ctx.shadowBlur = order >= 6 ? 14 : 5;
   ctx.lineWidth = isSelected ? 2.8 : 1.8;
   ctx.stroke();
+
+  // 전설 이상 회전 룬 서클
+  if (order >= 6) {
+    ctx.translate(drawX, drawY + 15);
+    ctx.strokeStyle = gColor;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 27, 11.5, 0, now * 0.7, now * 0.7 + Math.PI * 2);
+    ctx.stroke();
+  }
   ctx.restore();
 
-  if (order >= 7) {
-    ctx.save();
-    ctx.translate(drawX, drawY + 13);
-    ctx.strokeStyle = gColor;
-    ctx.lineWidth = 1.3;
-    ctx.setLineDash([5, 4]);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 26, 11.5, 0, now * 0.6, now * 0.6 + Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 2) 스사노오 / 진수천수 거대 아바타 실루엣
+  // 2) 스사노오 / 진수천수 거대 아바타 (갈비뼈 + 어깨 갑주 + 투구 실루엣)
   if (prof.hasSusanoo) {
     ctx.save();
     const sCol = prof.susanooColor || gColor;
     ctx.strokeStyle = sCol;
+    ctx.fillStyle = sCol + '1A';
     ctx.shadowColor = sCol;
-    ctx.shadowBlur = 16;
-    ctx.lineWidth = 2.5;
-    ctx.globalAlpha = 0.78;
-    for (let side of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(cx + side * 6, cy + 8);
-      ctx.quadraticCurveTo(cx + side * 28, cy - 2, cx + side * 17, cy - 22);
-      ctx.stroke();
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = 2.2;
 
-      ctx.beginPath();
-      ctx.moveTo(cx + side * 7, cy + 2);
-      ctx.quadraticCurveTo(cx + side * 24, cy - 11, cx + side * 13, cy - 26);
-      ctx.stroke();
+    // 스사노오 상반신 외곽 오라 실루엣
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, cy + 12);
+    ctx.quadraticCurveTo(cx - 32, cy - 12, cx - 14, cy - 28);
+    ctx.lineTo(cx, cy - 34);
+    ctx.lineTo(cx + 14, cy - 28);
+    ctx.quadraticCurveTo(cx + 32, cy - 12, cx + 24, cy + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 스사노오 늑골 3중 아크
+    for (let side of [-1, 1]) {
+      for (let rib = 0; rib < 3; rib++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + side * 6, cy + 9 - rib * 4);
+        ctx.quadraticCurveTo(cx + side * (27 - rib * 2), cy - 1 - rib * 4, cx + side * (16 - rib * 2), cy - 18 - rib * 3);
+        ctx.stroke();
+      }
+      // 완성체 스사노오 어깨 견갑
+      if (prof.susanooArmor) {
+        ctx.beginPath();
+        ctx.moveTo(cx + side * 12, cy - 14);
+        ctx.lineTo(cx + side * 29, cy - 20);
+        ctx.lineTo(cx + side * 24, cy - 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }
 
-  // 3) 구미 차크라 / 8문 개방 불꽃 오라
+  // 3) 구미 차크라 / 팔문둔갑 불꽃 오라 & 미수 꼬리
   if (prof.hasKuramaCloak || order >= 8) {
     ctx.save();
-    const auraCol = prof.hasKuramaCloak ? '#f59e0b' : gColor;
-    const grad = ctx.createRadialGradient(cx, cy - 2, 3, cx, cy - 2, 27);
-    grad.addColorStop(0, auraCol + '77');
+    const auraCol = prof.gateColor || (prof.hasKuramaCloak ? '#f59e0b' : gColor);
+    const grad = ctx.createRadialGradient(cx, cy - 2, 2, cx, cy - 2, 29);
+    grad.addColorStop(0, auraCol + '88');
+    grad.addColorStop(0.6, auraCol + '33');
     grad.addColorStop(1, 'transparent');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(cx, cy - 2, 26 + Math.sin(now * 2) * 2, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 2, 28 + Math.sin(now * 2.5) * 2.5, 0, Math.PI * 2);
     ctx.fill();
+
+    // 구미 차크라 꼬리 파동
+    if (prof.tails > 0) {
+      ctx.strokeStyle = '#fbbf24';
+      ctx.shadowColor = '#f59e0b';
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 2.2;
+      const tailCount = Math.min(5, prof.tails);
+      for (let t = 0; t < tailCount; t++) {
+        const spread = (t - (tailCount - 1) / 2) * 0.42;
+        const wave = Math.sin(now * 2 + t) * 5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 8);
+        ctx.quadraticCurveTo(cx + Math.sin(spread) * 24 + wave, cy - 4, cx + Math.sin(spread) * 30, cy - 18 + wave);
+        ctx.stroke();
+      }
+    }
     ctx.restore();
   }
 
-  // 4) 무기 렌더링
-  if (prof.weapon === 'katana') {
+  // 4) 등 뒤 무기 (가아라 표주박, 선인 두루마리, 사메하다, 군배 부채, 거대 부채)
+  if (prof.weapon === 'gourd') {
+    ctx.fillStyle = '#92400e';
+    ctx.strokeStyle = '#fde68a';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx - 11, cy + 2, 6.5, 0, Math.PI * 2);
+    ctx.arc(cx - 13, cy - 6, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (prof.weapon === 'scroll') {
+    ctx.fillStyle = '#b91c1c';
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 1.2;
+    ctx.save();
+    ctx.translate(cx - 8, cy - 2);
+    ctx.rotate(-0.5);
+    ctx.fillRect(-3, -11, 6, 22);
+    ctx.strokeRect(-3, -11, 6, 22);
+    ctx.restore();
+  } else if (prof.weapon === 'samehada') {
+    ctx.fillStyle = '#1e3a8a';
+    ctx.strokeStyle = '#93c5fd';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(cx + 14, cy - 2, 5.5, 13, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else if (prof.weapon === 'giant_fan') {
+    ctx.fillStyle = '#312e81';
+    ctx.strokeStyle = '#a855f7';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy + 6);
+    ctx.arc(cx + 8, cy + 6, 17, -Math.PI * 0.85, -Math.PI * 0.25);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 5) 전신 다리 & 닌자 샌들 (입체감 향상)
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(cx - 6.5, cy + 8, 4.5, 6);
+  ctx.fillRect(cx + 2, cy + 8, 4.5, 6);
+  // 닌자 신발 앞코
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(cx - 7.5, cy + 12.5, 5.5, 2.5);
+  ctx.fillRect(cx + 2, cy + 12.5, 5.5, 2.5);
+
+  // 6) 상체 의상 & 망토 (호카게 망토, 아카츠키 구름 망토, 사무라이 갑옷, 상급닌자 조끼)
+  ctx.fillStyle = prof.outfit;
+  ctx.beginPath();
+  if (prof.cloakType === 'akatsuki' || prof.cloakType === 'hokage_cloak' || prof.cloakType === 'rikudo_robe') {
+    // 펄럭이는 롱 코트/망토 실루엣
+    ctx.moveTo(cx - 12, cy + 11);
+    ctx.lineTo(cx - 8, cy - 2);
+    ctx.lineTo(cx + 8, cy - 2);
+    ctx.lineTo(cx + 12, cy + 11);
+  } else {
+    ctx.moveTo(cx - 9, cy + 9);
+    ctx.lineTo(cx - 7, cy - 2);
+    ctx.lineTo(cx + 7, cy - 2);
+    ctx.lineTo(cx + 9, cy + 9);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = prof.trim;
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  // 아카츠키 붉은 구름 문양 디테일
+  if (prof.cloakType === 'akatsuki') {
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(cx - 4.5, cy + 5, 2.3, 0, Math.PI * 2);
+    ctx.arc(cx + 4.5, cy + 3, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // 호카게 망토 하단 불꽃 무늬
+  if (prof.cloakType === 'hokage_cloak') {
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.moveTo(cx - 11, cy + 11);
+    ctx.lineTo(cx - 8, cy + 7);
+    ctx.lineTo(cx - 5, cy + 11);
+    ctx.lineTo(cx, cy + 7);
+    ctx.lineTo(cx + 5, cy + 11);
+    ctx.lineTo(cx + 8, cy + 7);
+    ctx.lineTo(cx + 11, cy + 11);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // 육도 곡옥 목걸이
+  if (prof.cloakType === 'rikudo_robe' || prof.cloakType === 'kcm_coat') {
+    ctx.fillStyle = '#090d16';
+    for (let m = -2; m <= 2; m++) {
+      ctx.beginPath();
+      ctx.arc(cx + m * 2.5, cy + 0.5, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // 토비라마 흰 털 깃
+  if (prof.cloakType === 'fur_collar') {
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 1.5, 9.5, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 7) 양팔 & 손 (무기 파지 포즈)
+  ctx.strokeStyle = prof.outfit;
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - 7, cy);
+  ctx.lineTo(cx - 11, cy + 5);
+  ctx.moveTo(cx + 7, cy);
+  ctx.lineTo(cx + 12, cy + 3);
+  ctx.stroke();
+
+  // 손목/장갑 포인트
+  ctx.fillStyle = prof.skin;
+  ctx.beginPath();
+  ctx.arc(cx - 11, cy + 5, 2.2, 0, Math.PI * 2);
+  ctx.arc(cx + 12, cy + 3, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 8) 전방 무기 (쿠사나기 검, 비뢰신 쿠나이, 육도 석장, 군배 부채, 인드라 활)
+  if (prof.weapon === 'kusanagi') {
     ctx.strokeStyle = '#f8fafc';
     ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 6;
+    ctx.shadowBlur = 7;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(cx - 12, cy + 8);
-    ctx.lineTo(cx + 15, cy - 14);
+    ctx.moveTo(cx + 11, cy + 4);
+    ctx.lineTo(cx + 22, cy - 13);
     ctx.stroke();
     ctx.shadowBlur = 0;
+  } else if (prof.weapon === 'hiraishin_kunai') {
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + 11, cy + 3);
+    ctx.lineTo(cx + 19, cy - 4);
+    ctx.stroke();
+  } else if (prof.weapon === 'rikudo_staff' || prof.weapon === 'black_rods') {
+    ctx.strokeStyle = prof.weapon === 'rikudo_staff' ? '#fef08a' : '#090d16';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(cx + 13, cy + 13);
+    ctx.lineTo(cx + 13, cy - 22);
+    ctx.stroke();
+    if (prof.weapon === 'rikudo_staff') {
+      ctx.beginPath();
+      ctx.arc(cx + 13, cy - 24, 3.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
   } else if (prof.weapon === 'gunbai') {
     ctx.fillStyle = '#991b1b';
     ctx.strokeStyle = '#f8fafc';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.ellipse(cx + 15, cy - 4, 6, 9, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(cx + 16, cy - 2, 6, 8.5, 0.25, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-  } else if (prof.weapon === 'staff') {
-    ctx.strokeStyle = '#fef08a';
-    ctx.shadowColor = '#facc15';
-    ctx.shadowBlur = 8;
+  } else if (prof.weapon === 'indra_bow') {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 10;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(cx + 14, cy + 12);
-    ctx.lineTo(cx + 14, cy - 20);
+    ctx.arc(cx + 10, cy, 15, -Math.PI * 0.45, Math.PI * 0.45);
     ctx.stroke();
     ctx.shadowBlur = 0;
-  } else if (prof.weapon === 'gourd') {
-    ctx.fillStyle = '#b45309';
-    ctx.beginPath();
-    ctx.arc(cx - 12, cy - 2, 7, 0, Math.PI * 2);
-    ctx.fill();
   }
 
-  // 5) SD 닌자 캐릭터 바디
-  ctx.fillStyle = prof.outfit;
-  ctx.beginPath();
-  ctx.moveTo(cx - 10, cy + 12);
-  ctx.lineTo(cx - 7, cy - 1);
-  ctx.lineTo(cx + 7, cy - 1);
-  ctx.lineTo(cx + 10, cy + 12);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = prof.trim;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // 6) 얼굴 & 서클렛 & 동술 눈빛
+  // 9) 입체 두상 & 얼굴 음영 & 눈동자(사륜안/윤회안/백안/선인모드)
   ctx.fillStyle = prof.skin;
   ctx.beginPath();
-  ctx.arc(cx, cy - 8, 8.5, 0, Math.PI * 2);
+  ctx.arc(cx, cy - 9, 8.8, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(cx - 8, cy - 13, 16, 3.2);
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillRect(cx - 4, cy - 12.8, 8, 2.8);
+  // 턱선 음영
+  ctx.fillStyle = prof.skinShadow;
+  ctx.beginPath();
+  ctx.arc(cx, cy - 8.2, 8.5, 0.2, Math.PI - 0.2);
+  ctx.fill();
 
-  ctx.fillStyle = prof.eye;
-  ctx.fillRect(cx - 4.5, cy - 8.5, 2.5, 2);
-  ctx.fillRect(cx + 2, cy - 8.5, 2.5, 2);
+  // 나루토 볼 수염 디테일
+  if (prof.whiskers) {
+    ctx.strokeStyle = '#9a3412';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(cx - 6.5, cy - 7.5); ctx.lineTo(cx - 4, cy - 7.5);
+    ctx.moveTo(cx - 6.5, cy - 5.8); ctx.lineTo(cx - 4, cy - 5.8);
+    ctx.moveTo(cx + 4, cy - 7.5); ctx.lineTo(cx + 6.5, cy - 7.5);
+    ctx.moveTo(cx + 4, cy - 5.8); ctx.lineTo(cx + 6.5, cy - 5.8);
+    ctx.stroke();
+  }
 
-  // 7) 헤어스타일
+  // 복면 / 가면 처리 (카카시 복면, 암부 가면, 토비 소용돌이 가면)
+  if (prof.maskType === 'ninja_mask') {
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 8.5, 8.5, 0.1, Math.PI - 0.1);
+    ctx.fill();
+  } else if (prof.maskType === 'tobi_mask') {
+    ctx.fillStyle = '#ea580c';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 9, 8.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#090d16';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx + 2, cy - 9, 4, 0, Math.PI * 1.5);
+    ctx.stroke();
+  } else if (prof.maskType === 'anbu_mask') {
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 9, 8.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(cx - 5, cy - 7, 2.5, 2);
+    ctx.fillRect(cx + 2.5, cy - 7, 2.5, 2);
+  }
+
+  // 눈동자 렌더링 (가면 제외)
+  if (prof.maskType !== 'tobi_mask' && prof.maskType !== 'anbu_mask') {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cx - 5, cy - 9.5, 3.2, 2.3);
+    ctx.fillRect(cx + 1.8, cy - 9.5, 3.2, 2.3);
+
+    ctx.fillStyle = prof.eye;
+    ctx.fillRect(cx - 4.2, cy - 9.5, 2, 2.3);
+    ctx.fillRect(cx + 2.6, cy - 9.5, 2, 2.3);
+  }
+
+  // 나뭇잎 이마보호대 (서클렛)
+  if (prof.maskType !== 'tobi_mask' && prof.maskType !== 'anbu_mask') {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(cx - 8.5, cy - 14.2, 17, 3.4);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(cx - 4.5, cy - 13.9, 9, 2.8);
+  }
+
+  // 10) 정밀 다층 헤어스타일 + 하이라이트
   ctx.fillStyle = prof.hair;
   ctx.beginPath();
-  if (prof.hairStyle === 'spiky' || prof.hairStyle === 'spiky_long') {
-    ctx.moveTo(cx - 9, cy - 11);
-    ctx.lineTo(cx - 11, cy - 19);
-    ctx.lineTo(cx - 4, cy - 16);
-    ctx.lineTo(cx, cy - 22);
-    ctx.lineTo(cx + 4, cy - 16);
-    ctx.lineTo(cx + 11, cy - 19);
-    ctx.lineTo(cx + 9, cy - 11);
-  } else if (prof.hairStyle === 'duckbutt' || prof.hairStyle === 'wild_long') {
-    ctx.moveTo(cx - 9, cy - 10);
-    ctx.lineTo(cx - 12, cy - 17);
-    ctx.lineTo(cx - 5, cy - 15);
-    ctx.lineTo(cx, cy - 20);
-    ctx.lineTo(cx + 5, cy - 15);
-    ctx.lineTo(cx + 12, cy - 17);
-    ctx.lineTo(cx + 9, cy - 10);
-    if (prof.hairStyle === 'wild_long') {
-      ctx.lineTo(cx + 12, cy + 4);
-      ctx.lineTo(cx - 12, cy + 4);
+  if (prof.hairStyle === 'naruto_spiky' || prof.hairStyle === 'minato_spiky' || prof.hairStyle === 'spiky') {
+    ctx.moveTo(cx - 9.5, cy - 12);
+    ctx.lineTo(cx - 12, cy - 20);
+    ctx.lineTo(cx - 5, cy - 17);
+    ctx.lineTo(cx, cy - 23.5);
+    ctx.lineTo(cx + 5, cy - 17);
+    ctx.lineTo(cx + 12, cy - 20);
+    ctx.lineTo(cx + 9.5, cy - 12);
+    if (prof.hairStyle === 'minato_spiky') {
+      ctx.lineTo(cx + 11, cy - 4);
+      ctx.lineTo(cx + 8, cy - 10);
+      ctx.lineTo(cx - 8, cy - 10);
+      ctx.lineTo(cx - 11, cy - 4);
     }
+  } else if (prof.hairStyle === 'sasuke_duck' || prof.hairStyle === 'madara_wild' || prof.hairStyle === 'jiraiya_mane') {
+    ctx.moveTo(cx - 9.5, cy - 11);
+    ctx.lineTo(cx - 13, cy - 18);
+    ctx.lineTo(cx - 5, cy - 15.5);
+    ctx.lineTo(cx, cy - 21);
+    ctx.lineTo(cx + 5, cy - 15.5);
+    ctx.lineTo(cx + 13, cy - 18);
+    ctx.lineTo(cx + 9.5, cy - 11);
+    if (prof.hairStyle === 'madara_wild' || prof.hairStyle === 'jiraiya_mane') {
+      ctx.lineTo(cx + 13, cy + 5);
+      ctx.lineTo(cx - 13, cy + 5);
+    }
+  } else if (prof.hairStyle === 'itachi_long' || prof.hairStyle === 'long') {
+    ctx.arc(cx, cy - 11, 9.5, Math.PI * 0.95, Math.PI * 0.05);
+    ctx.lineTo(cx + 10.5, cy + 3);
+    ctx.lineTo(cx + 7.5, cy + 3);
+    ctx.lineTo(cx + 7.5, cy - 8);
+    ctx.lineTo(cx - 7.5, cy - 8);
+    ctx.lineTo(cx - 7.5, cy + 3);
+    ctx.lineTo(cx - 10.5, cy + 3);
   } else if (prof.hairStyle === 'bowl') {
-    ctx.arc(cx, cy - 11, 9, Math.PI, 0);
+    ctx.arc(cx, cy - 12, 9.2, Math.PI, 0);
   } else {
-    ctx.arc(cx, cy - 10, 9.2, Math.PI * 0.9, Math.PI * 0.1);
+    ctx.arc(cx, cy - 11, 9.3, Math.PI * 0.9, Math.PI * 0.1);
   }
   ctx.closePath();
   ctx.fill();
 
-  // 8) 육도 구도옥
+  // 11) 육도 구도옥 5연성 (황금 테두리 + 회전 공전)
   if (prof.hasGudodama) {
     for (let i = 0; i < 5; i++) {
       const ang = -Math.PI * 0.85 + (i / 4) * Math.PI * 0.7 + Math.sin(now + i) * 0.08;
-      const gx = cx + Math.cos(ang) * 20;
-      const gy = cy - 6 + Math.sin(ang) * 20;
+      const gx = cx + Math.cos(ang) * 21;
+      const gy = cy - 7 + Math.sin(ang) * 21;
       ctx.fillStyle = '#090d16';
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 1;
+      ctx.shadowColor = '#fde047';
+      ctx.shadowBlur = 6;
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.arc(gx, gy, 2.8, 0, Math.PI * 2);
+      ctx.arc(gx, gy, 3, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.shadowBlur = 0;
     }
   }
 
-  // 9) 프리미엄 이름 캡슐
+  // 12) 등급 배지 도트 & 이름 캡슐
   const shortName = def.name.replace('히든: ', '').replace('파멸: ', '').replace('창조: ', '');
   const label = shortName.length > 7 ? shortName.slice(0, 7) : shortName;
   ctx.font = 'bold 9.5px sans-serif';
-  ctx.fillStyle = 'rgba(6, 9, 16, 0.86)';
+  ctx.fillStyle = 'rgba(5, 8, 15, 0.88)';
   ctx.beginPath();
-  ctx.roundRect(drawX - 26, drawY + 14.5, 52, 13, 4);
+  ctx.roundRect(drawX - 26, drawY + 15.5, 52, 13, 4);
   ctx.fill();
-  ctx.strokeStyle = gColor + '55';
-  ctx.lineWidth = 0.8;
+  ctx.strokeStyle = gColor + '66';
+  ctx.lineWidth = 0.9;
   ctx.stroke();
 
   ctx.fillStyle = gColor;
-  ctx.fillText(label, drawX, drawY + 21);
+  ctx.fillText(label, drawX, drawY + 22);
+
+  ctx.restore();
+}
+
+function drawEnemyEntity(e) {
+  const now = performance.now() * 0.005;
+  const bob = Math.sin(now + e.id) * 1.5;
+  const ex = e.x;
+  const ey = e.y + bob;
+  const r = e.radius;
+
+  ctx.save();
+
+  if (e.isBoss) {
+    // 보스 거대 위압감 오라 & 회전 룬 링
+    const bGrad = ctx.createRadialGradient(ex, ey, 4, ex, ey, r + 18);
+    bGrad.addColorStop(0, e.color + '99');
+    bGrad.addColorStop(0.6, e.color + '33');
+    bGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = bGrad;
+    ctx.beginPath();
+    ctx.arc(ex, ey, r + 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 보스 바닥 룬 링
+    ctx.save();
+    ctx.translate(e.x, e.y + r * 0.7);
+    ctx.strokeStyle = e.color;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r + 7, (r + 7) * 0.45, 0, -now * 0.6, -now * 0.6 + Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 보스 어깨 갑주 & 뿔 실루엣 (아카츠키/오오츠츠키 보스 느낌)
+    ctx.fillStyle = '#0f172a';
+    ctx.strokeStyle = e.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ex - r * 1.15, ey + r * 0.4);
+    ctx.lineTo(ex - r * 0.7, ey - r * 0.65);
+    ctx.lineTo(ex + r * 0.7, ey - r * 0.65);
+    ctx.lineTo(ex + r * 1.15, ey + r * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 보스 뿔/왕관 장식
+    ctx.fillStyle = e.color;
+    ctx.beginPath();
+    ctx.moveTo(ex - r * 0.55, ey - r * 0.55);
+    ctx.lineTo(ex - r * 0.85, ey - r * 1.25);
+    ctx.lineTo(ex - r * 0.25, ey - r * 0.75);
+    ctx.moveTo(ex + r * 0.55, ey - r * 0.55);
+    ctx.lineTo(ex + r * 0.85, ey - r * 1.25);
+    ctx.lineTo(ex + r * 0.25, ey - r * 0.75);
+    ctx.fill();
+  }
+
+  // 적 본체 (입체 탈주 닌자 두건 & 삿갓/복면 디자인)
+  const bodyGrad = ctx.createRadialGradient(ex - r * 0.3, ey - r * 0.3, 2, ex, ey, r);
+  bodyGrad.addColorStop(0, e.isBoss ? '#312e81' : '#334155');
+  bodyGrad.addColorStop(1, '#090d16');
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.arc(ex, ey, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = e.color;
+  ctx.lineWidth = e.isBoss ? 2.6 : 1.8;
+  ctx.stroke();
+
+  // 탈주 닌자 이마보호대(긁힌 서클렛)
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(ex - r * 0.72, ey - r * 0.45, r * 1.44, r * 0.32);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(ex - r * 0.35, ey - r * 0.3);
+  ctx.lineTo(ex + r * 0.35, ey - r * 0.3);
+  ctx.stroke();
+
+  // 붉은 안광 (보스는 윤회안/사륜안 글로우)
+  ctx.fillStyle = e.isBoss ? '#f43f5e' : '#ef4444';
+  ctx.shadowColor = '#ef4444';
+  ctx.shadowBlur = e.isBoss ? 8 : 3;
+  ctx.fillRect(ex - r * 0.48, ey - r * 0.05, r * 0.34, r * 0.22);
+  ctx.fillRect(ex + r * 0.14, ey - r * 0.05, r * 0.34, r * 0.22);
+  ctx.shadowBlur = 0;
+
+  // 상태이상 아이콘/오라 (기절, 독, 이감, 방깎)
+  if (e.stunTimer > 0) {
+    ctx.font = '12px sans-serif';
+    ctx.fillText('💫', ex, ey - r - 14);
+  } else if (e.dotTimer > 0) {
+    ctx.strokeStyle = '#18181b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(ex, ey, r + 2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 체력바
+  const barW = e.isBoss ? 52 : 24;
+  const hpRatio = Math.max(0, e.hp / e.maxHp);
+  ctx.fillStyle = '#06080d';
+  ctx.fillRect(ex - barW / 2, ey - r - 9, barW, 4.5);
+  ctx.fillStyle = e.isBoss ? '#f43f5e' : '#34d399';
+  ctx.fillRect(ex - barW / 2, ey - r - 9, barW * hpRatio, 4.5);
+
+  // 보스 제한시간 게이지 & 남은 초
+  if (e.isBoss && e.timeLeft !== null) {
+    const tRatio = Math.max(0, e.timeLeft / e.maxTime);
+    ctx.fillStyle = '#06080d';
+    ctx.fillRect(ex - barW / 2, ey - r - 14.5, barW, 3.8);
+    ctx.fillStyle = e.timeLeft <= 12 ? '#ef4444' : '#fbbf24';
+    ctx.fillRect(ex - barW / 2, ey - r - 14.5, barW * tRatio, 3.8);
+
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillStyle = e.timeLeft <= 12 ? '#f87171' : '#fde047';
+    ctx.fillText(`⏳${Math.ceil(e.timeLeft)}s`, ex, ey - r - 23);
+  }
 
   ctx.restore();
 }
@@ -2208,7 +2651,6 @@ function drawLightningBolt(x1, y1, x2, y2, color, width = 2.5) {
 }
 
 function drawBattlefieldBackground() {
-  // 깊은 밤 종말의 계곡 분위기 그라데이션
   const bgGrad = ctx.createRadialGradient(430, 300, 60, 430, 300, 520);
   bgGrad.addColorStop(0, '#111827');
   bgGrad.addColorStop(0.65, '#090d16');
@@ -2216,7 +2658,6 @@ function drawBattlefieldBackground() {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(-10, -10, canvas.width + 20, canvas.height + 20);
 
-  // 배경 은은한 붉은 달 / 차크라 문양 실루엣
   ctx.save();
   ctx.beginPath();
   ctx.arc(430, 300, 245, 0, Math.PI * 2);
@@ -2231,11 +2672,8 @@ function drawBattlefieldBackground() {
   ctx.stroke();
   ctx.restore();
 
-  // 순환 트랙 (입체 석판 도로 + 외곽 골드 림)
   ctx.save();
   ctx.lineJoin = 'round';
-
-  // 도로 외곽 그림자/테두리
   ctx.strokeStyle = '#0f172a';
   ctx.lineWidth = 52;
   ctx.beginPath();
@@ -2244,19 +2682,16 @@ function drawBattlefieldBackground() {
   ctx.closePath();
   ctx.stroke();
 
-  // 도로 본체
   ctx.strokeStyle = '#192234';
   ctx.lineWidth = 42;
   ctx.stroke();
 
-  // 도로 중앙 룬 점선
   ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
   ctx.lineWidth = 1.5;
   ctx.setLineDash([10, 10]);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // 4개 코너 웨이포인트 토리이/봉인석 마커
   for (let i = 0; i < TRACK_POINTS.length; i++) {
     const wp = TRACK_POINTS[i];
     ctx.fillStyle = i === 0 ? 'rgba(239, 68, 68, 0.25)' : 'rgba(245, 158, 11, 0.14)';
@@ -2269,7 +2704,6 @@ function drawBattlefieldBackground() {
   }
   ctx.restore();
 
-  // 중앙 아군 진영 외곽 장식 프레임
   ctx.save();
   ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
   ctx.lineWidth = 2;
@@ -2278,7 +2712,6 @@ function drawBattlefieldBackground() {
   ctx.stroke();
   ctx.restore();
 
-  // 중앙 아군 배치 그리드 (6x6 입체 타일)
   for (let r = 0; r < GRID_ROWS; r++) {
     for (let c = 0; c < GRID_COLS; c++) {
       const x = GRID_OFFSET_X + c * CELL_SIZE;
@@ -2311,7 +2744,6 @@ function draw() {
 
   drawBattlefieldBackground();
 
-  // 선택된 유닛 사거리 표시
   if (state.selectedUnitId) {
     const sel = state.units.find(u => u.id === state.selectedUnitId);
     if (sel) {
@@ -2334,7 +2766,6 @@ function draw() {
     }
   }
 
-  // 아군 유닛 그리기
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const u of state.units) {
@@ -2342,61 +2773,10 @@ function draw() {
     drawUnitEntity(u, u.x, u.y, false);
   }
 
-  // 적 유닛 렌더링 (탈주 닌자 / 보스 오라 및 체력·시간 바)
   for (const e of state.enemies) {
-    ctx.save();
-    if (e.isBoss) {
-      // 보스 전용 붉은 위압감 오라
-      const bGrad = ctx.createRadialGradient(e.x, e.y, 4, e.x, e.y, e.radius + 14);
-      bGrad.addColorStop(0, e.color + '88');
-      bGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = bGrad;
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, e.radius + 14, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 적 본체 (닌자 두건/망토 느낌의 입체 원형)
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
-    ctx.fillStyle = e.isBoss ? '#1e1b2e' : '#1e293b';
-    ctx.fill();
-    ctx.strokeStyle = e.color;
-    ctx.lineWidth = e.isBoss ? 3 : 2;
-    ctx.stroke();
-
-    // 적 붉은 안광
-    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#f87171';
-    ctx.fillRect(e.x - e.radius * 0.42, e.y - 2, e.radius * 0.3, 2.5);
-    ctx.fillRect(e.x + e.radius * 0.12, e.y - 2, e.radius * 0.3, 2.5);
-    ctx.restore();
-
-    if (e.stunTimer > 0) {
-      ctx.font = '12px sans-serif';
-      ctx.fillText('💫', e.x, e.y - e.radius - 12);
-    }
-
-    const barW = e.isBoss ? 50 : 24;
-    const hpRatio = Math.max(0, e.hp / e.maxHp);
-    ctx.fillStyle = '#090d16';
-    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW, 4);
-    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#34d399';
-    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW * hpRatio, 4);
-
-    if (e.isBoss && e.timeLeft !== null) {
-      const tRatio = Math.max(0, e.timeLeft / e.maxTime);
-      ctx.fillStyle = '#090c10';
-      ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW, 3.5);
-      ctx.fillStyle = e.timeLeft <= 12 ? '#ef4444' : '#fbbf24';
-      ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW * tRatio, 3.5);
-
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillStyle = e.timeLeft <= 12 ? '#f87171' : '#fde047';
-      ctx.fillText(`⏳${Math.ceil(e.timeLeft)}s`, e.x, e.y - e.radius - 21);
-    }
+    drawEnemyEntity(e);
   }
 
-  // 전장 상단 보스 제한시간 경고 배너
   const activeBosses = state.enemies.filter(e => e.isBoss && e.timeLeft !== null);
   if (activeBosses.length > 0) {
     activeBosses.sort((a, b) => a.timeLeft - b.timeLeft);
@@ -2417,7 +2797,6 @@ function draw() {
     ctx.restore();
   }
 
-  // 파티클 렌더링
   for (const p of state.particles) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -2430,7 +2809,6 @@ function draw() {
     ctx.restore();
   }
 
-  // 고유 스킬 투사체 및 충격파 이펙트
   for (const ef of state.effects) {
     if (ef.type === 'skill_proj') {
       const alpha = Math.max(0, ef.life / ef.maxLife);
@@ -2518,12 +2896,10 @@ function draw() {
     }
   }
 
-  // 드래그 중인 유닛 표시
   if (state.draggingUnit && state.draggingUnit.moved) {
     drawUnitEntity(state.draggingUnit.unit, state.draggingUnit.curX, state.draggingUnit.curY, true);
   }
 
-  // 전장 분위기용 부유 나뭇잎 & 불티 파티클
   for (const lf of state.ambientLeaves) {
     ctx.save();
     ctx.translate(lf.x, lf.y);
@@ -2863,6 +3239,15 @@ function selectDifficulty(diffKey) {
   addFloatingText(430, 260, `🔥 [${diff.label}] 모드 시작!`, diff.color);
   updateUI();
 }
+
+
+// 게임 진행 중 실수로 새로고침/창 닫기 시 한 번 더 확인
+window.addEventListener('beforeunload', (e) => {
+  if (state.gameStarted && !state.isGameOver) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
 
 updateUI();
 requestAnimationFrame(gameLoop);
