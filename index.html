@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v5 - Difficulty Edition)</title>
+<style>
+  :root {
+    --bg-dark: #0d1117;
+    --panel-bg: #161b22;
+    --panel-border: #30363d;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --text-main: #e6edf3;
+    --text-muted: #8b949e;
+    --gold: #facc15;
+    --wood: #34d399;
+    --wisp: #60a5fa;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+
+  /* 상단 HUD */
+  .top-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: linear-gradient(180deg, #1c2128 0%, #161b22 100%);
+    border-bottom: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .hud-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .title-badge {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stat-pill {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-gold { color: var(--gold); }
+  .stat-wood { color: var(--wood); }
+  .stat-wisp { color: var(--wisp); }
+  .stat-enemy { color: #f87171; }
+
+  .hud-btn {
+    background: #21262d;
+    color: var(--text-main);
+    border: 1px solid #363b42;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .hud-btn:hover { background: #30363d; }
+  .hud-btn:active { transform: scale(0.96); }
+  .hud-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hud-btn.gamble-btn {
+    background: linear-gradient(135deg, #7e22ce, #db2777);
+    border-color: #f472b6;
+    color: #fff;
+  }
+  .hud-btn.mission-btn {
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+
+  /* 메인 레이아웃 */
+  .main-container {
+    display: flex;
+    height: calc(100vh - 48px);
+    max-width: 1560px;
+    margin: 0 auto;
+  }
+
+  /* 좌측 전장 영역 */
+  .battle-section {
+    flex: 1.35;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    flex: 1;
+    background: #090c10;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    touch-action: none;
+  }
+
+  /* 드래그 안내 배지 */
+  .drag-hint {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  /* 선택 유닛 플로팅 액션바 */
+  .unit-action-bar {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(22, 27, 34, 0.96);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 7px 12px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+    z-index: 10;
+    width: max-content;
+    max-width: 96%;
+  }
+
+  .unit-action-bar.visible { display: flex; }
+
+  .action-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+  }
+  .btn-store { background: #0d9488; }
+  .btn-sell { background: #dc2626; }
+  .btn-close-sel { background: #374151; }
+
+  /* 하단 컨트롤 바 */
+  .control-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+
+  .ctrl-btn {
+    background: #1f242c;
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 9px 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: 0.15s;
+  }
+
+  .ctrl-btn:hover:not(:disabled) { border-color: var(--accent); background: #262c36; }
+  .ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+  .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ctrl-btn.primary {
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    border-color: #fb923c;
+    color: #fff;
+  }
+  .ctrl-btn.store-all {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    border-color: #2dd4bf;
+    color: #fff;
+  }
+  .ctrl-sub { font-size: 10.5px; font-weight: 500; opacity: 0.88; }
+
+  /* 우측 패널 */
+  .side-panel {
+    flex: 1.05;
+    min-width: 370px;
+    max-width: 540px;
+    background: var(--panel-bg);
+    border-left: 1px solid var(--panel-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tab-nav {
+    display: flex;
+    border-bottom: 1px solid var(--panel-border);
+    background: #12161c;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 11px 4px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(249, 115, 22, 0.08);
+  }
+
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tab-content.active { display: flex; }
+
+  /* 창고 그리드 (중첩 보관함) */
+  .warehouse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 8px;
+  }
+
+  .wh-item {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.15s;
+  }
+  .wh-item:hover { border-color: #2dd4bf; background: #131c24; }
+  .wh-item:active { transform: scale(0.96); }
+
+  .wh-count-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #2dd4bf;
+    color: #042f2e;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* 조합 카드 */
+  .section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .recipe-card {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .recipe-card.ready {
+    border-color: #22c55e;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.12) 0%, #0d1117 100%);
+  }
+
+  .recipe-info { flex: 1; min-width: 0; }
+  .recipe-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .recipe-mats {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .mat-ok { color: #4ade80; font-weight: 700; }
+  .mat-no { color: #9ca3af; }
+
+  .craft-btn {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .craft-btn:disabled {
+    background: #21262d;
+    color: #6e7681;
+    cursor: not-allowed;
+  }
+
+  /* 등급 배지 */
+  .grade-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* 필터 바 */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .filter-chip {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    color: var(--text-muted);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* 역추적 도감 상세 박스 */
+  .tracker-box {
+    background: #121821;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* 미션 카드 */
+  .mission-card {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #161b22;
+    border: 1px solid #484f58;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gamble-option {
+    background: #0d1117;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gamble-result-banner {
+    background: #090c10;
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  /* 난이도 선택 카드 */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .diff-card {
+    background: #0d1117;
+    border: 2px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .diff-card:hover {
+    transform: translateY(-2px);
+    background: #131922;
+  }
+  .diff-card:active {
+    transform: scale(0.97);
+  }
+
+  /* 모바일 반응형 */
+  @media (max-width: 900px) {
+    .main-container {
+      flex-direction: column;
+      height: auto;
+    }
+    .battle-section {
+      flex: none;
+    }
+    .canvas-wrapper {
+      height: 58vw;
+      min-height: 270px;
+      max-height: 410px;
+    }
+    .control-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ctrl-btn.store-all {
+      grid-column: span 2;
+    }
+    .side-panel {
+      min-width: 100%;
+      max-width: 100%;
+      border-left: none;
+      border-top: 1px solid var(--panel-border);
+      min-height: 480px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 HUD -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <div class="title-badge">🍥 나랜디 8.x <span id="hud-diff-badge" style="font-size:11px;padding:2px 6px;border-radius:4px;background:#38bdf8;color:#000;font-weight:900;">NORMAL</span></div>
+      <div class="stat-pill">🌊 <span id="hud-wave">1 / 85</span> <span id="hud-timer" style="color:#94a3b8;font-size:11px;">(30s)</span></div>
+      <div class="stat-pill stat-enemy">👾 <span id="hud-enemies">0</span>/40</div>
+    </div>
+    <div class="hud-group">
+      <div class="stat-pill stat-wisp">🐾 <span id="hud-wisp">5</span></div>
+      <div class="stat-pill stat-gold">💰 <span id="hud-gold">150</span>G</div>
+      <div class="stat-pill stat-wood">🪵 <span id="hud-wood">0</span></div>
+      <button class="hud-btn gamble-btn" onclick="openGambleModal()">🎰 도박장 [G]</button>
+      <button class="hud-btn mission-btn" onclick="toggleTab('mission')">🏯 미션 [H]</button>
+      <button class="hud-btn" id="btn-speed" onclick="toggleSpeed()">⏩ 1x</button>
+      <button class="hud-btn" id="btn-sound" onclick="toggleSound()">🔊</button>
+    </div>
+  </header>
+
+  <!-- 메인 게임 영역 -->
+  <main class="main-container">
+    <!-- 좌측 전장 -->
+    <section class="battle-section">
+      <div class="canvas-wrapper">
+        <div class="drag-hint">💡 닌자를 드래그하여 위치 이동 / 교체 가능</div>
+        <canvas id="gameCanvas" width="860" height="600"></canvas>
+
+        <!-- 유닛 선택 액션 바 -->
+        <div class="unit-action-bar" id="unitActionBar">
+          <div id="selUnitLabel" style="font-size:12px;font-weight:800;">선택된 닌자</div>
+          <button class="action-btn btn-store" onclick="storeSelectedUnit()">📦 창고 보관 [E]</button>
+          <button class="action-btn btn-sell" onclick="sellSelectedUnit()">💰 판매 [Q]</button>
+          <button class="action-btn btn-close-sel" onclick="clearSelection()">✖</button>
+        </div>
+      </div>
+
+      <!-- 하단 컨트롤 바 -->
+      <div class="control-bar">
+        <button class="ctrl-btn primary" id="btnSummon" onclick="summonWispUnit()">
+          <span>🐾 위습 소환 [S]</span>
+          <span class="ctrl-sub">위습 1개 소모</span>
+        </button>
+        <button class="ctrl-btn store-all" onclick="storeAllNormals()">
+          <span>📦 노말 일괄 보관 [W]</span>
+          <span class="ctrl-sub">일반 닌자 전부 창고로</span>
+        </button>
+        <button class="ctrl-btn" id="btnUpgrade" onclick="upgradeAttack()">
+          <span>⚔️ 공격력 Lv.<span id="atk-lv">0</span></span>
+          <span class="ctrl-sub"><span id="atk-cost">100</span>G (+15%)</span>
+        </button>
+        <button class="ctrl-btn" onclick="buyWisp()">
+          <span>🐾 위습 구매</span>
+          <span class="ctrl-sub">120G (+1 위습)</span>
+        </button>
+        <button class="ctrl-btn" onclick="skipWaveTimer()">
+          <span>⚡ 다음 웨이브</span>
+          <span class="ctrl-sub">즉시 호출 (+30G)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 우측 조합/창고/도감/미션 패널 -->
+    <aside class="side-panel">
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="craft" onclick="switchTab('craft')">🔮 조합 [C] (<span id="ready-count">0</span>)</button>
+        <button class="tab-btn" data-tab="warehouse" onclick="switchTab('warehouse')">📦 창고 [V] (<span id="wh-total-count">0</span>)</button>
+        <button class="tab-btn" data-tab="hidden" onclick="switchTab('hidden')">㊙️ 히든 [B]</button>
+        <button class="tab-btn" data-tab="dex" onclick="switchTab('dex')">📖 도감 [D]</button>
+        <button class="tab-btn" data-tab="mission" onclick="switchTab('mission')">🏯 미션 [H]</button>
+      </nav>
+
+      <!-- 탭 1: 실시간 조합 도우미 -->
+      <div class="tab-content active" id="tab-craft">
+        <div class="section-title">
+          <span>필드 + 창고 보유 재료 통합 조합</span>
+          <span style="color:#4ade80;" id="field-count-label">필드: 0/36</span>
+        </div>
+        <div id="craftList"></div>
+      </div>
+
+      <!-- 탭 2: 중첩 창고 (보관함) -->
+      <div class="tab-content" id="tab-warehouse">
+        <div class="section-title">
+          <span>동일 캐릭터 자동 중첩 · 터치/클릭 시 필드로 꺼내기</span>
+          <button class="filter-chip" style="border-color:#2dd4bf;color:#2dd4bf;" onclick="storeAllNormals()">노말 일괄 넣기 [W]</button>
+        </div>
+        <div id="warehouseContainer"></div>
+      </div>
+
+      <!-- 탭 3: 히든 & 인주력 원클릭 소환 -->
+      <div class="tab-content" id="tab-hidden">
+        <div class="section-title">
+          <span>커맨드 없이 원클릭 소환 (히든 12종 & 1~7미)</span>
+        </div>
+        <div id="hiddenList"></div>
+      </div>
+
+      <!-- 탭 4: 전체 조합 도감 (역추적 지원) -->
+      <div class="tab-content" id="tab-dex">
+        <div class="filter-bar" id="gradeFilters"></div>
+        <div class="tracker-box" id="trackerBox" style="display:none;"></div>
+        <div id="dexList"></div>
+      </div>
+
+      <!-- 탭 5: 호카게 집무실 랭크 미션 -->
+      <div class="tab-content" id="tab-mission">
+        <div class="section-title">
+          <span>보스 토벌 미션 (단축키 [1]~[4] 즉시 소환)</span>
+        </div>
+        <div id="missionList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 게임 시작 난이도 선택 모달 -->
+  <div class="modal-backdrop open" id="startModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:4px;">🍥</div>
+        <h2 style="margin:0;color:var(--accent);font-size:21px;">나루토 랜덤 디펜스 8.x</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin:6px 0 2px;">플레이할 난이도를 선택하면 즉시 1라운드가 시작됩니다.</p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card" style="border-color:#4ade80;" onclick="selectDifficulty('easy')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#4ade80;font-size:16px;">🌱 EASY</strong>
+            <span style="font-size:11px;color:#4ade80;font-weight:700;">입문 · 조합 연습</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>0.65배</strong> / 방어력 -3<br>
+            • 시작 자원: <strong>250G · 위습 7개</strong><br>
+            • 처치 골드 보상 +20%
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#38bdf8;" onclick="selectDifficulty('normal')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#38bdf8;font-size:16px;">⚔️ NORMAL</strong>
+            <span style="font-size:11px;color:#38bdf8;font-weight:700;">표준 밸런스</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>1.0배</strong> / 기본 방어력<br>
+            • 시작 자원: <strong>150G · 위습 5개</strong><br>
+            • 원작 기준 정통 난이도
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#fb923c;" onclick="selectDifficulty('hard')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#fb923c;font-size:16px;">🔥 HARD</strong>
+            <span style="font-size:11px;color:#fb923c;font-weight:700;">숙련자 추천</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>1.55배</strong> / 방어력 +4<br>
+            • 시작 자원: <strong>120G · 위습 4개</strong><br>
+            • 엘리트·인피니티 조합 필수
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#f43f5e;" onclick="selectDifficulty('hell')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#f43f5e;font-size:16px;">💀 HELL</strong>
+            <span style="font-size:11px;color:#f43f5e;font-weight:700;">극한 · 무한 츠쿠요미</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>2.4배</strong> / 방어력 +9 · 이속↑<br>
+            • 시작 자원: <strong>100G · 위습 4개</strong><br>
+            • 방깎·이감·파멸/창조 총동원
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 도박장 모달 -->
+  <div class="modal-backdrop" id="gambleModal" onclick="if(event.target===this) closeGambleModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;color:var(--gold);font-size:17px;">🎰 나뭇잎 마을 지하 도박장</h3>
+        <button class="hud-btn" onclick="closeGambleModal()">닫기 [ESC]</button>
+      </div>
+      <div class="gamble-result-banner" id="gambleResultBanner">원하는 도박 방식을 선택해 운을 시험하세요!</div>
+
+      <div class="gamble-option">
+        <div>
+          <div style="font-weight:800;font-size:14px;">① 일반 골드 도박 (150G) [1]</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">노말 45% · 매직 35% · 레어 15% · 유니크 5%</div>
+        </div>
+        <button class="craft-btn" style="background:var(--gold);color:#000;" onclick="playGamble('gold')">150G 뽑기</button>
+      </div>
+
+      <div class="gamble-option">
+        <div>
+          <div style="font-weight:800;font-size:14px;">② 하이리스크 목재 도박 (🪵 1개) [2]</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">위로금 200G (45%) · 목재 2~3개 (20%) · 전설/히든 (25%) · 엘리트 (10%)</div>
+        </div>
+        <button class="craft-btn" style="background:var(--wood);color:#000;" onclick="playGamble('wood')">🪵 1개 베팅</button>
+      </div>
+
+      <div class="gamble-option">
+        <div>
+          <div style="font-weight:800;font-size:14px;">③ 위습 3배수 확정 뽑기 (🐾 3개) [3]</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">노말 제외! 매직 65% · 레어 28% · 유니크 7%</div>
+        </div>
+        <button class="craft-btn" style="background:var(--wisp);color:#000;" onclick="playGamble('wisp')">🐾 3개 소환</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 오버 / 클리어 모달 -->
+  <div class="modal-backdrop" id="endModal">
+    <div class="modal-box" style="text-align:center;">
+      <h2 id="endTitle" style="margin:0;font-size:22px;">게임 종료</h2>
+      <p id="endDesc" style="color:var(--text-muted);font-size:14px;margin:4px 0 12px;"></p>
+      <button class="ctrl-btn primary" style="width:100%;" onclick="location.reload()">🔄 다시 시작하기</button>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. 사운드 엔진 (Web Audio API)
+// ============================================================================
+let soundEnabled = true;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, type, duration, vol = 0.08, delay = 0) {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + delay);
+  osc.stop(audioCtx.currentTime + delay + duration);
+}
+
+const SFX = {
+  summon: () => { playTone(440, 'triangle', 0.12); playTone(660, 'sine', 0.15, 0.08, 0.06); },
+  craft: () => { playTone(523, 'sine', 0.12); playTone(659, 'sine', 0.12, 0.09, 0.08); playTone(1046, 'triangle', 0.25, 0.1, 0.16); },
+  store: () => { playTone(360, 'sine', 0.08, 0.07); playTone(540, 'sine', 0.1, 0.07, 0.05); },
+  gambleSpin: () => { playTone(300 + Math.random()*400, 'square', 0.05, 0.04); },
+  jackpot: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.11, i * 0.07)); },
+  fail: () => { playTone(220, 'sawtooth', 0.18, 0.07); playTone(175, 'sawtooth', 0.25, 0.07, 0.12); },
+  hit: () => { playTone(180, 'sine', 0.04, 0.02); }
+};
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+// ============================================================================
+// 2. 나랜디 8.x 등급 및 캐릭터 / 조합 데이터베이스
+// ============================================================================
+const GRADES = {
+  normal:    { label: '노말',   color: '#9ca3af', order: 1 },
+  magic:     { label: '매직',   color: '#38bdf8', order: 2 },
+  rare:      { label: '레어',   color: '#818cf8', order: 3 },
+  unique:    { label: '유니크', color: '#c084fc', order: 4 },
+  hidden:    { label: '히든',   color: '#f472b6', order: 5 },
+  jinchuriki:{ label: '인주력', color: '#fb7185', order: 5 },
+  legend:    { label: '전설',   color: '#facc15', order: 6 },
+  elite:     { label: '엘리트', color: '#fb923c', order: 7 },
+  epic:      { label: '에픽',   color: '#f87171', order: 8 },
+  infinity:  { label: '인피니티', color: '#2dd4bf', order: 9 },
+  ruin:      { label: '파멸',   color: '#e879f9', order: 10 },
+  creation:  { label: '창조',   color: '#fde047', order: 10 }
+};
+
+const UNITS = {
+  // [노말 9종]
+  naruto:   { name: '나루토',   grade: 'normal', atk: 24,  spd: 1.1, range: 115, skill: 'single', desc: '그림자 분신 타격', icon: '🍥' },
+  sasuke:   { name: '사스케',   grade: 'normal', atk: 27,  spd: 1.15,range: 120, skill: 'single', desc: '화둔 호화구의 술', icon: '🔥' },
+  sakura:   { name: '사쿠라',   grade: 'normal', atk: 20,  spd: 1.0, range: 110, skill: 'stun',   desc: '괴력 펀치 (단일 기절)', icon: '🌸' },
+  kabuto:   { name: '카부토',   grade: 'normal', atk: 21,  spd: 1.05,range: 125, skill: 'armor',  desc: '차크라 메스 (방깎 -3)', icon: '👓' },
+  karin:    { name: '카린',     grade: 'normal', atk: 18,  spd: 1.0, range: 130, skill: 'buff',   desc: '신락심안 (주변 공속 +10%)', icon: '🧬' },
+  anbu:     { name: '암부',     grade: 'normal', atk: 25,  spd: 1.25,range: 115, skill: 'single', desc: '암살 검술', icon: '🎭' },
+  sasori_n: { name: '사소리(히루코)', grade: 'normal', atk: 23, spd: 1.0, range: 135, skill: 'dot', desc: '독침 난사 (지속피해)', icon: '🦂' },
+  sai:      { name: '사이',     grade: 'normal', atk: 22,  spd: 1.1, range: 130, skill: 'slow',   desc: '초수위화 (이감 -15%)', icon: '🖌️' },
+  yamato:   { name: '야마토',   grade: 'normal', atk: 22,  spd: 1.0, range: 120, skill: 'stun',   desc: '목둔 사주뢰 (속박 기절)', icon: '🌲' },
+
+  // [매직]
+  naruto_rasen: { name: '나루토(나선환)', grade: 'magic', atk: 68, spd: 1.15, range: 125, skill: 'aoe', desc: '나선환 광역 폭발', icon: '🌀', recipe: { naruto: 2 } },
+  sasuke_cs1:   { name: '사스케(주인1)', grade: 'magic', atk: 74, spd: 1.25, range: 130, skill: 'single', desc: '치도리 돌진', icon: '⚡', recipe: { sasuke: 2 } },
+  sakura_med:   { name: '사쿠라(의료닌자)', grade: 'magic', atk: 55, spd: 1.1, range: 120, skill: 'buff', desc: '차크라 활성화 (주변 공속 +15%)', icon: '💚', recipe: { sakura: 1, karin: 1 } },
+  kakashi_base: { name: '카카시', grade: 'magic', atk: 72, spd: 1.2, range: 135, skill: 'armor', desc: '뇌절 관통 (방깎 -6)', icon: '📘', recipe: { anbu: 1, sasuke: 1 } },
+  lee_base:     { name: '록리', grade: 'magic', atk: 78, spd: 1.45, range: 110, skill: 'single', desc: '나뭇잎 선풍', icon: '🥋', recipe: { naruto: 1, sakura: 1 } },
+  gaara_base:   { name: '가아라', grade: 'magic', atk: 64, spd: 1.0, range: 140, skill: 'slow', desc: '사박궤 (광역 이감 -20%)', icon: '🏜️', recipe: { kabuto: 1, sai: 1 } },
+  neji_base:    { name: '네지', grade: 'magic', atk: 70, spd: 1.3, range: 115, skill: 'armor', desc: '팔괘 64장 (방깎 -6)', icon: '☯️', recipe: { anbu: 1, yamato: 1 } },
+  shikamaru:    { name: '시카마루', grade: 'magic', atk: 58, spd: 1.05, range: 140, skill: 'stun', desc: '그림자 흉내술 (광역 기절)', icon: '♟️', recipe: { sai: 1, yamato: 1 } },
+  deidara_m:    { name: '데이다라(예술가)', grade: 'magic', atk: 75, spd: 1.05, range: 145, skill: 'aoe', desc: '기폭점토 C1', icon: '💥', recipe: { sasori_n: 2 } },
+
+  // [레어]
+  naruto_shuri: { name: '나루토(나선수리검)', grade: 'rare', atk: 195, spd: 1.2, range: 135, skill: 'aoe', desc: '풍둔 나선수리검 (대폭발)', icon: '💠', recipe: { naruto_rasen: 1, kakashi_base: 1 } },
+  sasuke_cs2:   { name: '사스케(주인2)', grade: 'rare', atk: 215, spd: 1.3, range: 135, skill: 'single', desc: '검은 치도리', icon: '🦇', recipe: { sasuke_cs1: 1, kabuto: 1, karin: 1 } },
+  itachi_anbu:  { name: '이타치(암부)', grade: 'rare', atk: 210, spd: 1.35, range: 140, skill: 'dot', desc: '만화경 환술 & 화둔', icon: '🐦‍⬛', recipe: { kakashi_base: 1, anbu: 2 } },
+  lee_lotus:    { name: '록리(연화)', grade: 'rare', atk: 225, spd: 1.6, range: 115, skill: 'stun', desc: '표연화 강타 (기절)', icon: '🌪️', recipe: { lee_base: 1, sakura_med: 1 } },
+  gaara_half:   { name: '가아라(반수화)', grade: 'rare', atk: 185, spd: 1.1, range: 145, skill: 'slow', desc: '모래 수리검 & 이감 -25%', icon: '👹', recipe: { gaara_base: 1, naruto: 2 } },
+  deidara_aka:  { name: '데이다라(아카츠키)', grade: 'rare', atk: 220, spd: 1.15, range: 155, skill: 'aoe', desc: 'C3 18번 폭격', icon: '💣', recipe: { deidara_m: 1, gaara_base: 1 } },
+  hinata_rare:  { name: '히나타(수호팔괘)', grade: 'rare', atk: 180, spd: 1.25, range: 125, skill: 'buff', desc: '백안 서포트 (공속 +20%)', icon: '🔮', recipe: { neji_base: 1, naruto: 1 } },
+
+  // [유니크]
+  naruto_4tail: { name: '나루토(꼬리 4개)', grade: 'unique', atk: 540, spd: 1.3, range: 145, skill: 'aoe', desc: '미수옥 포격 (초광역)', icon: '🦊', recipe: { naruto_shuri: 1, gaara_half: 1 } },
+  sasuke_2yr:   { name: '사스케(2년 후)', grade: 'unique', atk: 580, spd: 1.4, range: 145, skill: 'armor', desc: '기린 전조 & 치도리류 (방깎 -12)', icon: '🐍', recipe: { sasuke_cs2: 1, neji_base: 1, yamato: 1 } },
+  itachi_aka:   { name: '이타치(아카츠키)', grade: 'unique', atk: 560, spd: 1.4, range: 150, skill: 'dot', desc: '아마테라스 흑염 (강력 지속피해)', icon: '👁️', recipe: { itachi_anbu: 1, shikamaru: 1 } },
+  jiraiya_u:    { name: '지라이야(선인)', grade: 'unique', atk: 520, spd: 1.2, range: 150, skill: 'aoe', desc: '선법 오우거 나선환', icon: '🐸', recipe: { naruto_shuri: 1, sakura_med: 1 } },
+  tsunade_u:    { name: '츠나데(백호)', grade: 'unique', atk: 500, spd: 1.15, range: 130, skill: 'buff', desc: '창조재생 오라 (공속 +25%)', icon: '🍶', recipe: { sakura_med: 2, shikamaru: 1 } },
+  orochimaru_u: { name: '오로치마루', grade: 'unique', atk: 530, spd: 1.25, range: 145, skill: 'armor', desc: '예토전생의 주술 (방깎 -14)', icon: '🐍', recipe: { sasuke_cs2: 1, kabuto: 2 } },
+  lee_6gate:    { name: '록리(6문 경문)', grade: 'unique', atk: 610, spd: 1.85, range: 120, skill: 'aoe', desc: '아침 공작 화염 연타', icon: '🔥', recipe: { lee_lotus: 1, hinata_rare: 1 } },
+
+  // [히든 12종]
+  h_kirin:     { name: '히든: 기린 사스케', grade: 'hidden', isSpecialTab: true, atk: 720, spd: 1.35, range: 165, skill: 'stun', desc: '자연의 번개 기린 (광역 기절)', icon: '⚡', recipe: { sasuke_cs2: 1, kakashi_base: 1 } },
+  h_danzo:     { name: '히든: 단조(이자나기)', grade: 'hidden', isSpecialTab: true, atk: 660, spd: 1.3, range: 145, skill: 'armor', desc: '풍둔 진공대옥 (방깎 -15)', icon: '🩹', recipe: { anbu: 3, sai: 1 } },
+  h_mangetsu:  { name: '히든: 호즈키 만게츠', grade: 'hidden', isSpecialTab: true, atk: 680, spd: 1.45, range: 135, skill: 'slow', desc: '닌자도 7인방 수화술 (이감 -30%)', icon: '🗡️', recipe: { kakashi_base: 1, yamato: 1, anbu: 1 } },
+  h_sasori:    { name: '히든: 사소리(백기조연)', grade: 'hidden', isSpecialTab: true, atk: 700, spd: 1.35, range: 155, skill: 'dot', desc: '적비기 백기조연 (맹독 지대)', icon: '🎎', recipe: { deidara_aka: 1, sasori_n: 2 } },
+  h_anko:      { name: '히든: 앙코(쌍사상살)', grade: 'hidden', isSpecialTab: true, atk: 640, spd: 1.4, range: 135, skill: 'dot', desc: '잠영다사수 독격', icon: '🍡', recipe: { kabuto: 2, karin: 2 } },
+  h_jugo:      { name: '히든: 쥬고(주인화)', grade: 'hidden', isSpecialTab: true, atk: 710, spd: 1.25, range: 130, skill: 'stun', desc: '다련부스터 강타 (기절)', icon: '🦾', recipe: { sasuke_cs1: 1, karin: 2 } },
+  h_choji:     { name: '히든: 쵸지(나비모드)', grade: 'hidden', isSpecialTab: true, atk: 730, spd: 1.2, range: 135, skill: 'aoe', desc: '초배화 육탄전차', icon: '🦋', recipe: { shikamaru: 1, sakura_med: 1, naruto: 1 } },
+  h_kurotsuchi:{ name: '히든: 쿠로츠치', grade: 'hidden', isSpecialTab: true, atk: 650, spd: 1.25, range: 145, skill: 'slow', desc: '용둔 석회응의 술 (강력 이감 -35%)', icon: '🌋', recipe: { gaara_base: 1, deidara_m: 1 } },
+  h_kisame:    { name: '히든: 호시가키 키사메', grade: 'hidden', isSpecialTab: true, atk: 740, spd: 1.3, range: 145, skill: 'aoe', desc: '수둔 대폭수충파', icon: '🦈', recipe: { itachi_anbu: 1, yamato: 2 } },
+  h_temari:    { name: '히든: 테마리(대족제비)', grade: 'hidden', isSpecialTab: true, atk: 670, spd: 1.35, range: 160, skill: 'armor', desc: '풍둔 참참무 (광역 방깎 -15)', icon: '🪭', recipe: { gaara_half: 1, shikamaru: 1 } },
+  h_tobirama:  { name: '히든: 센쥬 토비라마', grade: 'hidden', isSpecialTab: true, atk: 780, spd: 1.5, range: 150, skill: 'armor', desc: '비뢰신 베기 & 수단파 (방깎 -18)', icon: '🌊', recipe: { anbu: 2, kakashi_base: 1, yamato: 1 } },
+  h_hashirama: { name: '히든: 센쥬 하시라마', grade: 'hidden', isSpecialTab: true, atk: 810, spd: 1.3, range: 155, skill: 'stun', desc: '목둔 화수계강림 (광역 속박)', icon: '🌳', recipe: { yamato: 3, naruto_rasen: 1 } },
+
+  // [인주력 1~7미]
+  j_1tail: { name: '1미 인주력 가아라', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.2, range: 155, skill: 'slow', desc: '수학의 모래폭풍 (이감 -35%)', icon: '🦝', recipe: { gaara_half: 1, shikamaru: 1 } },
+  j_2tail: { name: '2미 인주력 유기타', grade: 'jinchuriki', isSpecialTab: true, atk: 730, spd: 1.55, range: 140, skill: 'dot', desc: '서화옥 화염 난무', icon: '🐱', recipe: { sasuke_cs1: 1, sakura_med: 1 } },
+  j_3tail: { name: '3미 인주력 야구라', grade: 'jinchuriki', isSpecialTab: true, atk: 720, spd: 1.3, range: 145, skill: 'stun', desc: '산호장 속박', icon: '🐢', recipe: { yamato: 2, sai: 1 } },
+  j_4tail: { name: '4미 인주력 로우시', grade: 'jinchuriki', isSpecialTab: true, atk: 760, spd: 1.25, range: 150, skill: 'aoe', desc: '용둔 작하류암의 술', icon: '🦍', recipe: { naruto_rasen: 1, deidara_m: 1 } },
+  j_5tail: { name: '5미 인주력 한', grade: 'jinchuriki', isSpecialTab: true, atk: 770, spd: 1.45, range: 135, skill: 'armor', desc: '비둔 교왕각 (방깎 -16)', icon: '🐎', recipe: { lee_lotus: 1, kabuto: 1 } },
+  j_6tail: { name: '6미 인주력 우타카타', grade: 'jinchuriki', isSpecialTab: true, atk: 740, spd: 1.35, range: 155, skill: 'slow', desc: '비눗방울 산성 폭발 (이감 -30%)', icon: '🫧', recipe: { sai: 2, karin: 1 } },
+  j_7tail: { name: '7미 인주력 후우', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.5, range: 150, skill: 'buff', desc: '인분 은신술 (주변 공속 +25%)', icon: '🪲', recipe: { hinata_rare: 1, anbu: 1 } },
+
+  // [전설] - 고유 패시브 및 2중 효과 시작
+  naruto_6tail:  { name: '나루토(꼬리 6개)', grade: 'legend', atk: 1450, spd: 1.45, range: 185, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit'], desc: '미수옥 난사 · 폭주 치명타(2.2배)', icon: '🦊', recipe: { naruto_4tail: 1, jiraiya_u: 1 } },
+  sasuke_susano: { name: '사스케(스사노오)', grade: 'legend', atk: 1550, spd: 1.4, range: 195, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot'], desc: '스사노오 화살 · 방깎(-25) & 아마테라스', icon: '🟣', recipe: { sasuke_2yr: 1, itachi_aka: 1 } },
+  minato_l:      { name: '나미카제 미나토', grade: 'legend', atk: 1500, spd: 1.9, range: 190, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'chain'], desc: '비뢰신 2단 · 연쇄 공간이동(3명 동시)', icon: '⚡', recipe: { jiraiya_u: 1, kakashi_base: 2 } },
+  nagato_l:      { name: '나가토(페인 육도)', grade: 'legend', atk: 1480, spd: 1.35, range: 205, skill: 'stun', fx: 'gravity', passives: ['stun', 'aoe', 'slow'], desc: '지폭천성 · 광역 속박 & 중력 이감(-35%)', icon: '🌀', recipe: { itachi_aka: 1, jiraiya_u: 1 } },
+  tobi_l:        { name: '토비(가면남)', grade: 'legend', atk: 1420, spd: 1.4, range: 185, skill: 'slow', fx: 'gravity', passives: ['slow', 'armor'], desc: '카무이 왜곡 · 이감(-40%) & 방깎(-20)', icon: '🎭', recipe: { deidara_aka: 1, orochimaru_u: 1 } },
+  sannin_trio:   { name: '전설의 3닌자 집결', grade: 'legend', atk: 1600, spd: 1.35, range: 200, skill: 'buff', fx: 'nature', passives: ['buff', 'aoe'], desc: '삼위일체 · 주변 공속(+35%) & 광역 소환', icon: '👑', recipe: { jiraiya_u: 1, tsunade_u: 1, orochimaru_u: 1 } },
+
+  // [엘리트] - 3중 복합 특수능력
+  naruto_sage:   { name: '선인모드 나루토', grade: 'elite', atk: 3400, spd: 1.5, range: 225, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'stun', 'crit'], desc: '선법 초대옥 나선다련환 · 광역 기절 & 치명타', icon: '🟠', recipe: { naruto_6tail: 1, minato_l: 1 } },
+  sasuke_ems:    { name: '영원한 만화경 사스케', grade: 'elite', atk: 3600, spd: 1.55, range: 230, skill: 'dot', fx: 'amaterasu', passives: ['dot', 'armor', 'chain'], desc: '염둔 카구츠치 · 흑염 전이(3명) & 방깎(-32)', icon: '🔮', recipe: { sasuke_susano: 1, h_kirin: 1 } },
+  madara_edo:    { name: '예토전생 마다라', grade: 'elite', atk: 3800, spd: 1.45, range: 245, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'stun', 'armor'], desc: '천애진성 운석 · 광역 기절 & 방깎(-35)', icon: '☄️', recipe: { tobi_l: 1, h_hashirama: 1 } },
+  itachi_edo:    { name: '예토전생 이타치', grade: 'elite', atk: 3500, spd: 1.55, range: 230, skill: 'stun', fx: 'amaterasu', passives: ['stun', 'dot', 'slow'], desc: '이자나미 & 토츠카의 검 · 장시간 기절/흑염', icon: '🪶', recipe: { itachi_aka: 1, nagato_l: 1 } },
+  guy_7gate:     { name: '마이트 가이(7문)', grade: 'elite', atk: 3900, spd: 1.95, range: 195, skill: 'armor', fx: 'dragon', passives: ['armor', 'stun', 'crit'], desc: '점심 호랑이 · 방깎(-38) & 폭압 기절/치명타', icon: '🐯', recipe: { lee_6gate: 1, sannin_trio: 1 } },
+
+  // [에픽] - 원작 각성 오라 & 광역 지배력
+  naruto_kcm:    { name: '나루토(구미 링크 모드)', grade: 'epic', atk: 7800, spd: 1.65, range: 275, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'buff', 'chain'], desc: '행성 나선환 · 연쇄 폭격(4명) & 차크라 공속(+35%)', icon: '🌟', recipe: { naruto_sage: 1, minato_l: 1 } },
+  sasuke_rinne:  { name: '윤회안 사스케', grade: 'epic', atk: 8200, spd: 1.65, range: 280, skill: 'armor', fx: 'lightning', passives: ['armor', 'stun', 'chain'], desc: '천수력 & 지폭천성 · 방깎(-48) & 전격 연쇄', icon: '👁️‍🗨️', recipe: { sasuke_ems: 1, nagato_l: 1 } },
+  obito_10tail:  { name: '십미 인주력 오비토', grade: 'epic', atk: 8000, spd: 1.5, range: 285, skill: 'dot', fx: 'gravity', passives: ['dot', 'slow', 'armor'], desc: '구도옥 · 절대 이감(-50%) & 방깎(-45) & 소멸독', icon: '⚪', recipe: { tobi_l: 1, j_1tail: 1, j_4tail: 1 } },
+  hashirama_sage:{ name: '선인 하시라마(진수천수)', grade: 'epic', atk: 8500, spd: 1.5, range: 290, skill: 'stun', fx: 'nature', passives: ['stun', 'aoe', 'buff'], desc: '선법 목둔 진수천수 · 광역 속박 & 선술 공속(+40%)', icon: '🗿', recipe: { h_hashirama: 1, h_tobirama: 1, sannin_trio: 1 } },
+
+  // [인피니티] - 전장 절반 이상 커버하는 초장거리 사거리(380~420) + 4중 특수능력
+  inf_naruto:  { name: '인피니티 나루토(육도)', grade: 'infinity', atk: 19500, spd: 1.8, range: 400, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit', 'buff', 'chain'], desc: '육도 초대옥 나선수리검 · 5연쇄 폭격 & 선술 오라', icon: '☀️', woodCost: 2, recipe: { naruto_kcm: 1, obito_10tail: 1 } },
+  inf_sasuke:  { name: '인피니티 사스케', grade: 'infinity', atk: 20500, spd: 1.8, range: 410, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot', 'stun', 'crit'], desc: '완전체 스사노오 뇌절 · 방깎(-65) & 흑염/기절', icon: '🌙', woodCost: 2, recipe: { sasuke_rinne: 1, itachi_edo: 1 } },
+  inf_madara:  { name: '인피니티 육도 마다라', grade: 'infinity', atk: 21500, spd: 1.7, range: 420, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'slow', 'stun', 'armor'], desc: '무한 츠쿠요미 · 전체급 환술 이감(-55%) & 운석', icon: '🩸', woodCost: 2, recipe: { madara_edo: 1, obito_10tail: 1 } },
+  inf_guy:     { name: '인피니티 밤가이(8문)', grade: 'infinity', atk: 24000, spd: 2.1, range: 360, skill: 'stun', fx: 'dragon', passives: ['stun', 'armor', 'crit', 'aoe'], desc: '사문 개방 · 밤가이 혈룡 공간 왜곡 & 즉사급 치명타', icon: '🐉', woodCost: 2, recipe: { guy_7gate: 1, hashirama_sage: 1 } },
+
+  // [파멸 & 창조] - 사거리 999(맵 전체 전 구간 타격) + 원작 최강 신화 패시브 총집합
+  ruin_indra_sasuke: { name: '파멸: 인드라 스사노오', grade: 'ruin', atk: 52000, spd: 1.95, range: 999, skill: 'aoe', fx: 'indra', passives: ['global', 'aoe', 'armor', 'stun', 'crit'], desc: '인드라의 화살 · [맵 전체 사거리] 방깎(-80) & 번개 섬멸', icon: '🏹', woodCost: 3, recipe: { inf_sasuke: 1, inf_madara: 1 } },
+  creation_ashura:   { name: '창조: 아수라 육도나루토', grade: 'creation', atk: 55000, spd: 2.0, range: 999, skill: 'buff', fx: 'ashura', passives: ['global', 'aoe', 'buff', 'chain', 'crit'], desc: '육도·초대옥 나선수리검 · [맵 전체 사거리] 전 아군 공속+50%', icon: '🔱', woodCost: 3, recipe: { inf_naruto: 1, hashirama_sage: 1 } },
+  creation_majestic: { name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } }
+};
+
+const NORMAL_POOL = ['naruto', 'sasuke', 'sakura', 'kabuto', 'karin', 'anbu', 'sasori_n', 'sai', 'yamato'];
+
+// ============================================================================
+// 3. 게임 상태 및 전장 좌표 설정
+// ============================================================================
+const GRID_COLS = 6;
+const GRID_ROWS = 6;
+const CELL_SIZE = 56;
+const GRID_OFFSET_X = 262;
+const GRID_OFFSET_Y = 132;
+
+const TRACK_POINTS = [
+  { x: 180, y: 80 },
+  { x: 680, y: 80 },
+  { x: 680, y: 520 },
+  { x: 180, y: 520 }
+];
+
+const state = {
+  gold: 150,
+  wood: 0,
+  wisp: 5,
+  wave: 1,
+  maxWave: 85,
+  waveTimer: 30,
+  waveActive: false,
+  enemiesToSpawn: 0,
+  spawnCooldown: 0,
+  atkLevel: 0,
+  speedMult: 1,
+  units: [],
+  warehouse: {},
+  enemies: [],
+  effects: [],
+  particles: [],
+  screenShake: 0,
+  selectedUnitId: null,
+  draggingUnit: null,
+  hoverCell: null,
+  currentTab: 'craft',
+  dexFilter: 'all',
+  trackedUnitKey: null,
+  gameStarted: false,
+  difficulty: 'normal',
+  isGameOver: false,
+  missionCooldowns: { c: 0, b: 0, a: 0, s: 0 }
+};
+
+const DIFFICULTIES = {
+  easy:   { label: 'EASY',   color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2, startGold: 250, startWisp: 7 },
+  normal: { label: 'NORMAL', color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0, startGold: 150, startWisp: 5 },
+  hard:   { label: 'HARD',   color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0, startGold: 120, startWisp: 4 },
+  hell:   { label: 'HELL',   color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4 }
+};
+
+let uidCounter = 1;
+
+// ============================================================================
+// 4. 유닛 배치, 중첩 창고, 소환, 조합, 판매 로직
+// ============================================================================
+function findEmptySlot() {
+  for (let r = 0; r < GRID_ROWS; r++) {
+    for (let c = 0; c < GRID_COLS; c++) {
+      if (!state.units.some(u => u.col === c && u.row === r)) {
+        return { col: c, row: r };
+      }
+    }
+  }
+  return null;
+}
+
+function getSlotCenter(col, row) {
+  return {
+    x: GRID_OFFSET_X + col * CELL_SIZE + CELL_SIZE / 2,
+    y: GRID_OFFSET_Y + row * CELL_SIZE + CELL_SIZE / 2
+  };
+}
+
+function spawnUnit(key, preferredSlot = null, fallbackToWarehouse = true) {
+  const slot = preferredSlot || findEmptySlot();
+  if (!slot) {
+    if (fallbackToWarehouse) {
+      state.warehouse[key] = (state.warehouse[key] || 0) + 1;
+      addFloatingText(430, 290, `📦 필드 만석 → ${UNITS[key].name} 창고 자동 보관!`, '#2dd4bf');
+      updateUI();
+      return true;
+    }
+    addFloatingText(430, 300, '필드가 가득 찼습니다! (최대 36기)', '#f87171');
+    return false;
+  }
+  const pos = getSlotCenter(slot.col, slot.row);
+  state.units.push({
+    id: uidCounter++,
+    key,
+    col: slot.col,
+    row: slot.row,
+    x: pos.x,
+    y: pos.y,
+    cd: 0,
+    buffMult: 1
+  });
+  updateUI();
+  return true;
+}
+
+function summonWispUnit() {
+  if (state.isGameOver) return;
+  if (state.wisp <= 0) {
+    addFloatingText(430, 280, '위습이 부족합니다!', '#f87171');
+    return;
+  }
+  state.wisp--;
+  const randKey = NORMAL_POOL[Math.floor(Math.random() * NORMAL_POOL.length)];
+  const emptyBefore = findEmptySlot();
+  spawnUnit(randKey, null, true);
+  SFX.summon();
+  if (emptyBefore) {
+    const pos = getSlotCenter(emptyBefore.col, emptyBefore.row);
+    addFloatingText(pos.x, pos.y - 16, `+ ${UNITS[randKey].name}`, '#38bdf8');
+  }
+  updateUI();
+}
+
+function storeSelectedUnit() {
+  if (!state.selectedUnitId) return;
+  const idx = state.units.findIndex(u => u.id === state.selectedUnitId);
+  if (idx === -1) return;
+  const u = state.units[idx];
+  state.warehouse[u.key] = (state.warehouse[u.key] || 0) + 1;
+  addFloatingText(u.x, u.y - 12, `📦 ${UNITS[u.key].name} 창고 보관`, '#2dd4bf');
+  state.units.splice(idx, 1);
+  clearSelection();
+  SFX.store();
+  updateUI();
+}
+
+function storeAllNormals() {
+  let movedCount = 0;
+  for (let i = state.units.length - 1; i >= 0; i--) {
+    const u = state.units[i];
+    if (UNITS[u.key].grade === 'normal') {
+      state.warehouse[u.key] = (state.warehouse[u.key] || 0) + 1;
+      if (state.selectedUnitId === u.id) clearSelection();
+      state.units.splice(i, 1);
+      movedCount++;
+    }
+  }
+  if (movedCount > 0) {
+    SFX.store();
+    addFloatingText(430, 280, `📦 노말 닌자 ${movedCount}기 창고 일괄 보관 완료!`, '#2dd4bf');
+    updateUI();
+  } else {
+    addFloatingText(430, 280, '필드에 보관할 노말 닌자가 없습니다.', '#94a3b8');
+  }
+}
+
+function withdrawFromWarehouse(key) {
+  if (!state.warehouse[key] || state.warehouse[key] <= 0) return;
+  const slot = findEmptySlot();
+  if (!slot) {
+    addFloatingText(430, 280, '필드가 가득 차서 꺼낼 수 없습니다! (최대 36기)', '#f87171');
+    return;
+  }
+  state.warehouse[key]--;
+  if (state.warehouse[key] <= 0) delete state.warehouse[key];
+  spawnUnit(key, slot, false);
+  SFX.summon();
+  const pos = getSlotCenter(slot.col, slot.row);
+  addFloatingText(pos.x, pos.y - 16, `⬆️ ${UNITS[key].name} 배치`, '#4ade80');
+  updateUI();
+}
+
+function buyWisp() {
+  if (state.gold < 120) {
+    addFloatingText(430, 280, '골드가 부족합니다 (120G 필요)', '#f87171');
+    return;
+  }
+  state.gold -= 120;
+  state.wisp++;
+  SFX.summon();
+  updateUI();
+}
+
+function upgradeAttack() {
+  const cost = 100 + state.atkLevel * 60;
+  if (state.gold < cost) {
+    addFloatingText(430, 280, `골드 부족 (${cost}G 필요)`, '#f87171');
+    return;
+  }
+  state.gold -= cost;
+  state.atkLevel++;
+  SFX.craft();
+  addFloatingText(430, 260, `공격력 강화 Lv.${state.atkLevel}!`, '#facc15');
+  updateUI();
+}
+
+function getOwnedCounts() {
+  const counts = {};
+  for (const u of state.units) {
+    counts[u.key] = (counts[u.key] || 0) + 1;
+  }
+  for (const [k, cnt] of Object.entries(state.warehouse)) {
+    counts[k] = (counts[k] || 0) + cnt;
+  }
+  return counts;
+}
+
+function canCraft(targetKey) {
+  const def = UNITS[targetKey];
+  if (!def || !def.recipe) return false;
+  if (def.woodCost && state.wood < def.woodCost) return false;
+  const owned = getOwnedCounts();
+  for (const [matKey, reqCount] of Object.entries(def.recipe)) {
+    if ((owned[matKey] || 0) < reqCount) return false;
+  }
+  return true;
+}
+
+function craftUnit(targetKey) {
+  if (!canCraft(targetKey)) return;
+  const def = UNITS[targetKey];
+
+  let spawnSlot = null;
+  for (const [matKey, reqCount] of Object.entries(def.recipe)) {
+    let remaining = reqCount;
+
+    if (state.warehouse[matKey] && state.warehouse[matKey] > 0) {
+      const takeFromWh = Math.min(state.warehouse[matKey], remaining);
+      state.warehouse[matKey] -= takeFromWh;
+      if (state.warehouse[matKey] <= 0) delete state.warehouse[matKey];
+      remaining -= takeFromWh;
+    }
+
+    for (let i = state.units.length - 1; i >= 0 && remaining > 0; i--) {
+      if (state.units[i].key === matKey) {
+        if (!spawnSlot) spawnSlot = { col: state.units[i].col, row: state.units[i].row };
+        if (state.selectedUnitId === state.units[i].id) clearSelection();
+        state.units.splice(i, 1);
+        remaining--;
+      }
+    }
+  }
+
+  if (def.woodCost) state.wood -= def.woodCost;
+
+  const finalSlot = spawnSlot || findEmptySlot();
+  spawnUnit(targetKey, finalSlot, true);
+  SFX.craft();
+  if (finalSlot) {
+    const pos = getSlotCenter(finalSlot.col, finalSlot.row);
+    addFloatingText(pos.x, pos.y - 22, `✨ ${def.name} 완성!`, GRADES[def.grade].color);
+    spawnBurstParticles(pos.x, pos.y, GRADES[def.grade].color, 26, 130);
+    state.effects.push({ type: 'shockwave', x: pos.x, y: pos.y, radius: 10, maxRadius: 85, color: GRADES[def.grade].color, life: 0.45, maxLife: 0.45 });
+    if (GRADES[def.grade].order >= 7) triggerShake(8);
+  }
+  updateUI();
+}
+
+// ============================================================================
+// 5. 도박장 시스템 (Gamble)
+// ============================================================================
+function openGambleModal() {
+  document.getElementById('gambleModal').classList.add('open');
+}
+function closeGambleModal() {
+  document.getElementById('gambleModal').classList.remove('open');
+}
+
+function getKeysByGrade(grade) {
+  return Object.keys(UNITS).filter(k => UNITS[k].grade === grade);
+}
+
+let isGambling = false;
+function playGamble(type) {
+  if (isGambling) return;
+  const banner = document.getElementById('gambleResultBanner');
+
+  if (type === 'gold') {
+    if (state.gold < 150) { banner.textContent = '❌ 골드가 부족합니다 (150G 필요)'; return; }
+    state.gold -= 150;
+  } else if (type === 'wood') {
+    if (state.wood < 1) { banner.textContent = '❌ 목재(🪵)가 부족합니다!'; return; }
+    state.wood -= 1;
+  } else if (type === 'wisp') {
+    if (state.wisp < 3) { banner.textContent = '❌ 위습이 부족합니다 (3개 필요)'; return; }
+    state.wisp -= 3;
+  }
+
+  updateUI();
+  isGambling = true;
+  let ticks = 0;
+  const spinIcons = ['🍥', '⚡', '🦊', '👁️', '👑', '🪵', '💰'];
+
+  const timer = setInterval(() => {
+    SFX.gambleSpin();
+    banner.textContent = `🎲 봉인 해제 중... ${spinIcons[ticks % spinIcons.length]}`;
+    ticks++;
+    if (ticks >= 10) {
+      clearInterval(timer);
+      isGambling = false;
+      resolveGambleResult(type, banner);
+    }
+  }, 60);
+}
+
+function resolveGambleResult(type, banner) {
+  const r = Math.random() * 100;
+  if (type === 'gold') {
+    let grade = 'normal';
+    if (r < 5) grade = 'unique';
+    else if (r < 20) grade = 'rare';
+    else if (r < 55) grade = 'magic';
+    const pool = getKeysByGrade(grade);
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    spawnUnit(picked, null, true);
+    if (grade === 'unique' || grade === 'rare') SFX.jackpot(); else SFX.summon();
+    banner.innerHTML = `🎉 [${GRADES[grade].label}] <span style="color:${GRADES[grade].color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 획득!`;
+  } else if (type === 'wood') {
+    if (r < 45) {
+      state.gold += 200;
+      SFX.fail();
+      banner.textContent = '💦 꽝! 위로금 +200G 환급되었습니다.';
+    } else if (r < 65) {
+      const gain = Math.random() < 0.7 ? 2 : 3;
+      state.wood += gain;
+      SFX.jackpot();
+      banner.textContent = `🪵 대박! 목재 +${gain}개 획득!`;
+    } else if (r < 90) {
+      const pool = [...getKeysByGrade('legend'), ...getKeysByGrade('hidden'), ...getKeysByGrade('jinchuriki')];
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      spawnUnit(picked, null, true);
+      SFX.jackpot();
+      banner.innerHTML = `🔥 [${GRADES[UNITS[picked].grade].label}] <span style="color:${GRADES[UNITS[picked].grade].color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 소환!`;
+    } else {
+      const pool = getKeysByGrade('elite');
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      spawnUnit(picked, null, true);
+      SFX.jackpot();
+      banner.innerHTML = `👑 초대박!! [엘리트] <span style="color:${GRADES.elite.color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span> 강림!`;
+    }
+  } else if (type === 'wisp') {
+    let grade = 'magic';
+    if (r < 7) grade = 'unique';
+    else if (r < 35) grade = 'rare';
+    const pool = getKeysByGrade(grade);
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    spawnUnit(picked, null, true);
+    if (grade === 'unique') SFX.jackpot(); else SFX.summon();
+    banner.innerHTML = `✨ 확정 소환! [${GRADES[grade].label}] <span style="color:${GRADES[grade].color};margin-left:5px;">${UNITS[picked].icon} ${UNITS[picked].name}</span>!`;
+  }
+  updateUI();
+}
+
+// ============================================================================
+// 6. 웨이브 및 호카게 집무실 미션 보스
+// ============================================================================
+const MISSIONS = [
+  { id: 'c', keyNum: '1', rank: 'C랭크', name: '자부자 & 하쿠 토벌', hp: 3200, armor: 5, gold: 180, wood: 0, cd: 35, color: '#38bdf8' },
+  { id: 'b', keyNum: '2', rank: 'B랭크', name: '카쿠즈 & 히단 불사콤비', hp: 14000, armor: 12, gold: 350, wood: 1, cd: 55, color: '#c084fc' },
+  { id: 'a', keyNum: '3', rank: 'A랭크', name: '페인 천도 침공', hp: 58000, armor: 22, gold: 700, wood: 2, cd: 75, color: '#fb923c' },
+  { id: 's', keyNum: '4', rank: 'S랭크', name: '십미 & 카구야 강림', hp: 240000, armor: 35, gold: 1500, wood: 3, cd: 95, color: '#f43f5e' }
+];
+
+function summonMissionBoss(mId) {
+  if (!state.gameStarted) return;
+  const m = MISSIONS.find(x => x.id === mId);
+  if (!m || state.missionCooldowns[mId] > 0) return;
+  const diff = DIFFICULTIES[state.difficulty];
+  const scaledHp = Math.floor(m.hp * diff.hpMult);
+  const scaledArmor = Math.max(0, m.armor + diff.armorAdd);
+  state.missionCooldowns[mId] = m.cd;
+  state.enemies.push({
+    id: uidCounter++,
+    name: `[미션] ${m.name}`,
+    hp: scaledHp,
+    maxHp: scaledHp,
+    baseArmor: scaledArmor,
+    armorDebuff: 0,
+    slowDebuff: 0,
+    stunTimer: 0,
+    dotTimer: 0,
+    dotDmg: 0,
+    speed: Math.round(62 * diff.speedMult),
+    wpIdx: 1,
+    x: TRACK_POINTS[0].x,
+    y: TRACK_POINTS[0].y,
+    reward: Math.round(m.gold * diff.goldMult),
+    woodReward: m.wood,
+    isBoss: true,
+    color: m.color,
+    radius: 19
+  });
+  SFX.craft();
+  addFloatingText(240, 95, `⚠️ ${m.rank} 미션 보스 출현!`, m.color);
+  updateUI();
+}
+
+function startWave(waveNum) {
+  state.wave = waveNum;
+  state.wisp += 2;
+  const isBossWave = (waveNum % 5 === 0);
+  state.enemiesToSpawn = isBossWave ? 1 : 12;
+  state.spawnCooldown = 0.2;
+  state.waveActive = true;
+  state.waveTimer = 32;
+  updateUI();
+}
+
+function skipWaveTimer() {
+  if (state.isGameOver) return;
+  if (state.wave >= state.maxWave) return;
+  state.gold += 30;
+  startWave(state.wave + 1);
+}
+
+function spawnWaveEnemy() {
+  const w = state.wave;
+  const diff = DIFFICULTIES[state.difficulty];
+  const isBoss = (w % 5 === 0);
+  const rawHp = 110 * Math.pow(1.135, w - 1) * (isBoss ? 14 : 1);
+  const baseHp = Math.max(20, Math.floor(rawHp * diff.hpMult));
+  const armor = Math.max(0, Math.floor(w * 0.65) + (isBoss ? 8 : 0) + diff.armorAdd);
+  const baseSpd = (isBoss ? 68 : 88) * diff.speedMult;
+  const baseReward = isBoss ? 120 + w * 4 : 9 + Math.floor(w * 0.4);
+
+  state.enemies.push({
+    id: uidCounter++,
+    name: isBoss ? `R${w} 보스` : `R${w} 닌자`,
+    hp: baseHp,
+    maxHp: baseHp,
+    baseArmor: armor,
+    armorDebuff: 0,
+    slowDebuff: 0,
+    stunTimer: 0,
+    dotTimer: 0,
+    dotDmg: 0,
+    speed: baseSpd,
+    wpIdx: 1,
+    x: TRACK_POINTS[0].x,
+    y: TRACK_POINTS[0].y,
+    reward: Math.max(1, Math.round(baseReward * diff.goldMult)),
+    woodReward: (isBoss && w % 10 === 0) ? 1 : 0,
+    isBoss,
+    color: isBoss ? '#ef4444' : '#cbd5e1',
+    radius: isBoss ? 17 : 10
+  });
+}
+
+// ============================================================================
+// 7. 캔버스 터치 & 마우스 드래그 앤 드롭 (Drag & Drop)
+// ============================================================================
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = (e.touches && e.touches.length > 0) ? e.touches[0].clientX : e.clientX;
+  const clientY = (e.touches && e.touches.length > 0) ? e.touches[0].clientY : e.clientY;
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
+  };
+}
+
+function getGridCellFromPoint(pt) {
+  const col = Math.floor((pt.x - GRID_OFFSET_X) / CELL_SIZE);
+  const row = Math.floor((pt.y - GRID_OFFSET_Y) / CELL_SIZE);
+  if (col >= 0 && col < GRID_COLS && row >= 0 && row < GRID_ROWS) {
+    return { col, row };
+  }
+  return null;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (state.isGameOver) return;
+  canvas.setPointerCapture(e.pointerId);
+  const pt = getCanvasCoords(e);
+  const cell = getGridCellFromPoint(pt);
+
+  if (cell) {
+    const clickedUnit = state.units.find(u => u.col === cell.col && u.row === cell.row);
+    if (clickedUnit) {
+      selectUnit(clickedUnit.id);
+      state.draggingUnit = {
+        unit: clickedUnit,
+        curX: pt.x,
+        curY: pt.y,
+        startCol: clickedUnit.col,
+        startRow: clickedUnit.row,
+        moved: false
+      };
+      state.hoverCell = cell;
+      return;
+    }
+  }
+  clearSelection();
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!state.draggingUnit) return;
+  const pt = getCanvasCoords(e);
+  const dist = Math.hypot(pt.x - state.draggingUnit.curX, pt.y - state.draggingUnit.curY);
+  if (dist > 3) state.draggingUnit.moved = true;
+  state.draggingUnit.curX = pt.x;
+  state.draggingUnit.curY = pt.y;
+  state.hoverCell = getGridCellFromPoint(pt);
+});
+
+function finishDrag(e) {
+  if (!state.draggingUnit) return;
+  const drag = state.draggingUnit;
+  const u = drag.unit;
+  const targetCell = state.hoverCell;
+
+  if (drag.moved && targetCell) {
+    const occupant = state.units.find(other => other.col === targetCell.col && other.row === targetCell.row && other.id !== u.id);
+    if (occupant) {
+      occupant.col = drag.startCol;
+      occupant.row = drag.startRow;
+      const occPos = getSlotCenter(occupant.col, occupant.row);
+      occupant.x = occPos.x;
+      occupant.y = occPos.y;
+    }
+    u.col = targetCell.col;
+    u.row = targetCell.row;
+    const newPos = getSlotCenter(u.col, u.row);
+    u.x = newPos.x;
+    u.y = newPos.y;
+  } else {
+    const origPos = getSlotCenter(drag.startCol, drag.startRow);
+    u.x = origPos.x;
+    u.y = origPos.y;
+  }
+
+  state.draggingUnit = null;
+  state.hoverCell = null;
+}
+
+canvas.addEventListener('pointerup', finishDrag);
+canvas.addEventListener('pointercancel', finishDrag);
+
+function selectUnit(id) {
+  state.selectedUnitId = id;
+  const u = state.units.find(x => x.id === id);
+  if (!u) return;
+  const def = UNITS[u.key];
+  const bar = document.getElementById('unitActionBar');
+  document.getElementById('selUnitLabel').innerHTML =
+    `<span style="color:${GRADES[def.grade].color}">${def.icon} ${def.name}</span>`;
+  bar.classList.add('visible');
+}
+
+function clearSelection() {
+  state.selectedUnitId = null;
+  document.getElementById('unitActionBar').classList.remove('visible');
+}
+
+function sellSelectedUnit() {
+  if (!state.selectedUnitId) return;
+  const idx = state.units.findIndex(u => u.id === state.selectedUnitId);
+  if (idx === -1) return;
+  const u = state.units[idx];
+  const order = GRADES[UNITS[u.key].grade].order;
+  const refund = order * 35;
+  state.gold += refund;
+  addFloatingText(u.x, u.y - 12, `+${refund}G 귀환`, '#facc15');
+  state.units.splice(idx, 1);
+  clearSelection();
+  updateUI();
+}
+
+// ============================================================================
+// 8. 전투 & 메인 루프 업데이트
+// ============================================================================
+function triggerShake(amount) {
+  state.screenShake = Math.max(state.screenShake, amount);
+}
+
+function spawnBurstParticles(x, y, color, count = 14, speed = 95) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = (0.3 + Math.random() * 0.8) * speed;
+    state.particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      size: 2 + Math.random() * 3.5,
+      color,
+      life: 0.35 + Math.random() * 0.35,
+      maxLife: 0.7
+    });
+  }
+}
+
+function addFloatingText(x, y, text, color = '#fff') {
+  state.effects.push({ type: 'text', x, y, text, color, life: 1.0 });
+}
+
+function getFxStyle(unitDef) {
+  if (unitDef.fx) return unitDef.fx;
+  if (unitDef.skill === 'aoe') return 'rasengan';
+  if (unitDef.skill === 'armor') return 'lightning';
+  if (unitDef.skill === 'dot') return 'amaterasu';
+  if (unitDef.skill === 'stun') return 'gravity';
+  if (unitDef.skill === 'slow') return 'water';
+  return 'normal';
+}
+
+function spawnSkillVisual(u, target, unitDef, isCrit = false) {
+  const color = GRADES[unitDef.grade].color;
+  const order = GRADES[unitDef.grade].order;
+  const fx = getFxStyle(unitDef);
+
+  // 투사체/번개/빔 연출
+  state.effects.push({
+    type: 'skill_proj',
+    fx,
+    x1: u.x, y1: u.y,
+    x2: target.x, y2: target.y,
+    color,
+    order,
+    life: 0.26,
+    maxLife: 0.26
+  });
+
+  // 착탄 폭발 & 충격파
+  const blastRadius = (fx === 'indra' || fx === 'majestic' || fx === 'ashura') ? 135 :
+                      (order >= 7 ? 95 : (unitDef.skill === 'aoe' ? 75 : 38));
+
+  state.effects.push({
+    type: 'shockwave',
+    fx,
+    x: target.x, y: target.y,
+    radius: 8,
+    maxRadius: blastRadius,
+    color,
+    life: 0.32,
+    maxLife: 0.32
+  });
+
+  const pCount = Math.min(32, 6 + order * 3 + (isCrit ? 8 : 0));
+  spawnBurstParticles(target.x, target.y, color, pCount, 60 + order * 12);
+
+  if (order >= 9) triggerShake(6);
+  else if (order >= 7 && isCrit) triggerShake(3.5);
+}
+
+function hasPassive(unitDef, pName) {
+  if (unitDef.passives && unitDef.passives.includes(pName)) return true;
+  return unitDef.skill === pName;
+}
+
+function dealDamage(enemy, rawAtk, unitDef, isCrit = false) {
+  const order = GRADES[unitDef.grade].order;
+  const effArmor = Math.max(-40, enemy.baseArmor - enemy.armorDebuff);
+  const mult = effArmor >= 0 ? (100 / (100 + effArmor * 4)) : (1 + Math.min(0.85, Math.abs(effArmor) * 0.02));
+  const finalDmg = Math.max(1, rawAtk * mult * (isCrit ? 2.2 : 1.0));
+  enemy.hp -= finalDmg;
+
+  if (isCrit && order >= 6) {
+    addFloatingText(enemy.x, enemy.y - 14, `💥 ${Math.floor(finalDmg).toLocaleString()}!`, '#fde047');
+  }
+
+  // 원작 고증 다중 특수능력 발동
+  if (hasPassive(unitDef, 'armor')) {
+    const debuffVal = order >= 10 ? 80 : (order >= 9 ? 65 : order * 5);
+    enemy.armorDebuff = Math.max(enemy.armorDebuff, debuffVal);
+  }
+  if (hasPassive(unitDef, 'slow')) {
+    const slowVal = Math.min(0.65, 0.15 + order * 0.045);
+    enemy.slowDebuff = Math.max(enemy.slowDebuff, slowVal);
+  }
+  if (hasPassive(unitDef, 'stun')) {
+    const stunChance = Math.min(0.45, 0.22 + order * 0.02);
+    if (Math.random() < stunChance) {
+      enemy.stunTimer = Math.max(enemy.stunTimer, order >= 8 ? 1.1 : 0.75);
+    }
+  }
+  if (hasPassive(unitDef, 'dot')) {
+    enemy.dotTimer = 3.5;
+    enemy.dotDmg = Math.max(enemy.dotDmg, rawAtk * (0.35 + order * 0.04));
+  }
+}
+
+function update(dt) {
+  if (!state.gameStarted || state.isGameOver) return;
+  dt *= state.speedMult;
+
+  for (const k of Object.keys(state.missionCooldowns)) {
+    if (state.missionCooldowns[k] > 0) state.missionCooldowns[k] = Math.max(0, state.missionCooldowns[k] - dt);
+  }
+
+  if (state.wave < state.maxWave) {
+    state.waveTimer -= dt;
+    if (state.waveTimer <= 0) startWave(state.wave + 1);
+  }
+
+  if (state.enemiesToSpawn > 0) {
+    state.spawnCooldown -= dt;
+    if (state.spawnCooldown <= 0) {
+      spawnWaveEnemy();
+      state.enemiesToSpawn--;
+      state.spawnCooldown = 0.65;
+    }
+  }
+
+  if (state.enemies.length > 40) {
+    state.isGameOver = true;
+    document.getElementById('endTitle').textContent = '💀 방어 실패 (적 40마리 초과)';
+    document.getElementById('endDesc').textContent = `[${DIFFICULTIES[state.difficulty].label}] 최종 도달 라운드: ${state.wave} / 85 Wave`;
+    document.getElementById('endModal').classList.add('open');
+    return;
+  }
+
+  if (state.wave === state.maxWave && state.enemiesToSpawn === 0 && state.enemies.length === 0) {
+    state.isGameOver = true;
+    document.getElementById('endTitle').textContent = '🏆 나랜디 85라운드 완전 클리어!';
+    document.getElementById('endDesc').textContent = `[${DIFFICULTIES[state.difficulty].label}] 난이도로 나뭇잎 마을을 완벽하게 수호했습니다!`;
+    document.getElementById('endModal').classList.add('open');
+    return;
+  }
+
+  for (const u of state.units) u.buffMult = 1.0;
+  for (const buffer of state.units) {
+    const bDef = UNITS[buffer.key];
+    if (hasPassive(bDef, 'buff')) {
+      const order = GRADES[bDef.grade].order;
+      const bonus = order >= 10 ? 0.50 : (0.12 + order * 0.035);
+      for (const target of state.units) {
+        if (bDef.range >= 900 || Math.hypot(buffer.x - target.x, buffer.y - target.y) <= bDef.range) {
+          target.buffMult = Math.max(target.buffMult, 1 + bonus);
+        }
+      }
+    }
+  }
+
+  for (let i = state.enemies.length - 1; i >= 0; i--) {
+    const e = state.enemies[i];
+    if (e.dotTimer > 0) {
+      e.dotTimer -= dt;
+      e.hp -= e.dotDmg * dt;
+    }
+    if (e.hp <= 0) {
+      state.gold += e.reward;
+      if (e.woodReward > 0) {
+        state.wood += e.woodReward;
+        addFloatingText(e.x, e.y - 18, `+${e.reward}G  🪵+${e.woodReward}`, '#34d399');
+      } else {
+        addFloatingText(e.x, e.y - 10, `+${e.reward}G`, '#facc15');
+      }
+      state.enemies.splice(i, 1);
+      continue;
+    }
+    if (e.stunTimer > 0) {
+      e.stunTimer -= dt;
+      continue;
+    }
+
+    const targetWp = TRACK_POINTS[e.wpIdx];
+    const dx = targetWp.x - e.x;
+    const dy = targetWp.y - e.y;
+    const dist = Math.hypot(dx, dy);
+    const moveSpd = e.speed * (1 - e.slowDebuff);
+
+    if (dist < moveSpd * dt) {
+      e.x = targetWp.x;
+      e.y = targetWp.y;
+      e.wpIdx = (e.wpIdx + 1) % TRACK_POINTS.length;
+    } else {
+      e.x += (dx / dist) * moveSpd * dt;
+      e.y += (dy / dist) * moveSpd * dt;
+    }
+  }
+
+  const globalAtkMult = 1 + state.atkLevel * 0.15;
+  for (const u of state.units) {
+    const def = UNITS[u.key];
+    u.cd -= dt * def.spd * u.buffMult;
+    if (u.cd > 0) continue;
+
+    let target = null;
+    let minDist = def.range;
+    for (const e of state.enemies) {
+      const d = Math.hypot(e.x - u.x, e.y - u.y);
+      if (d <= minDist) {
+        minDist = d;
+        target = e;
+      }
+    }
+
+    if (target) {
+      u.cd = 1.0;
+      const order = GRADES[def.grade].order;
+      const dmg = def.atk * globalAtkMult;
+      const isCrit = hasPassive(def, 'crit') && (Math.random() < (0.25 + order * 0.02));
+
+      spawnSkillVisual(u, target, def, isCrit);
+
+      // 연쇄 타격 (chain) 패시브 처리
+      const targets = [target];
+      if (hasPassive(def, 'chain')) {
+        const chainCount = order >= 9 ? 4 : 2;
+        for (const e of state.enemies) {
+          if (e !== target && targets.length <= chainCount && Math.hypot(e.x - target.x, e.y - target.y) <= 220) {
+            targets.push(e);
+            state.effects.push({
+              type: 'skill_proj', fx: 'lightning',
+              x1: target.x, y1: target.y, x2: e.x, y2: e.y,
+              color: GRADES[def.grade].color, order, life: 0.22, maxLife: 0.22
+            });
+          }
+        }
+      }
+
+      const aoeRadius = order >= 10 ? 150 : (order >= 9 ? 115 : 82);
+      for (const mainT of targets) {
+        if (hasPassive(def, 'aoe')) {
+          for (const e of state.enemies) {
+            if (Math.hypot(e.x - mainT.x, e.y - mainT.y) <= aoeRadius) {
+              dealDamage(e, dmg, def, isCrit && e === mainT);
+            }
+          }
+        } else {
+          dealDamage(mainT, dmg, def, isCrit);
+        }
+      }
+      SFX.hit();
+    }
+  }
+
+  if (state.screenShake > 0) state.screenShake = Math.max(0, state.screenShake - 28 * dt);
+
+  for (let i = state.effects.length - 1; i >= 0; i--) {
+    const ef = state.effects[i];
+    ef.life -= dt;
+    if (ef.type === 'text') ef.y -= 26 * dt;
+    if (ef.type === 'shockwave') {
+      const progress = 1 - (ef.life / ef.maxLife);
+      ef.radius = 8 + (ef.maxRadius - 8) * progress;
+    }
+    if (ef.life <= 0) state.effects.splice(i, 1);
+  }
+
+  for (let i = state.particles.length - 1; i >= 0; i--) {
+    const p = state.particles[i];
+    p.life -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vx *= 0.94;
+    p.vy *= 0.94;
+    if (p.life <= 0) state.particles.splice(i, 1);
+  }
+}
+
+// ============================================================================
+// 9. 캔버스 렌더링
+// ============================================================================
+function drawUnitEntity(u, drawX, drawY, isGhost = false) {
+  const def = UNITS[u.key];
+  const gColor = GRADES[def.grade].color;
+
+  ctx.save();
+  if (isGhost) ctx.globalAlpha = 0.85;
+
+  ctx.beginPath();
+  ctx.arc(drawX, drawY, isGhost ? 24 : 21, 0, Math.PI * 2);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill();
+  ctx.strokeStyle = (u.id === state.selectedUnitId) ? '#ffffff' : gColor;
+  ctx.lineWidth = (u.id === state.selectedUnitId || isGhost) ? 3 : 2.2;
+  ctx.stroke();
+
+  ctx.font = isGhost ? '23px sans-serif' : '20px sans-serif';
+  ctx.fillText(def.icon, drawX, drawY - 2);
+
+  ctx.font = 'bold 9px sans-serif';
+  ctx.fillStyle = gColor;
+  const shortName = def.name.length > 6 ? def.name.slice(0, 6) : def.name;
+  ctx.fillText(shortName, drawX, drawY + 18);
+  ctx.restore();
+}
+
+function drawLightningBolt(x1, y1, x2, y2, color, width = 2.5) {
+  const segs = 7;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  for (let i = 1; i < segs; i++) {
+    const t = i / segs;
+    const jx = (Math.random() - 0.5) * 26;
+    const jy = (Math.random() - 0.5) * 26;
+    ctx.lineTo(x1 + (x2 - x1) * t + jx, y1 + (y2 - y1) * t + jy);
+  }
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function draw() {
+  ctx.save();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (state.screenShake > 0) {
+    const sx = (Math.random() - 0.5) * state.screenShake;
+    const sy = (Math.random() - 0.5) * state.screenShake;
+    ctx.translate(sx, sy);
+  }
+
+  ctx.fillStyle = '#0b1017';
+  ctx.fillRect(-10, -10, canvas.width + 20, canvas.height + 20);
+
+  // 순환 트랙 도로
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 44;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(TRACK_POINTS[0].x, TRACK_POINTS[0].y);
+  for (let i = 1; i < TRACK_POINTS.length; i++) ctx.lineTo(TRACK_POINTS[i].x, TRACK_POINTS[i].y);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 8]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 중앙 아군 배치 그리드 (6x6)
+  for (let r = 0; r < GRID_ROWS; r++) {
+    for (let c = 0; c < GRID_COLS; c++) {
+      const x = GRID_OFFSET_X + c * CELL_SIZE;
+      const y = GRID_OFFSET_Y + r * CELL_SIZE;
+      const isHover = state.draggingUnit && state.hoverCell && state.hoverCell.col === c && state.hoverCell.row === r;
+      ctx.fillStyle = isHover ? 'rgba(250, 204, 21, 0.25)' : ((r + c) % 2 === 0 ? '#111827' : '#0f172a');
+      ctx.fillRect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4);
+      ctx.strokeStyle = isHover ? '#facc15' : '#1f2937';
+      ctx.lineWidth = isHover ? 2 : 1;
+      ctx.strokeRect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4);
+    }
+  }
+
+  // 선택된 유닛 사거리 표시
+  if (state.selectedUnitId) {
+    const sel = state.units.find(u => u.id === state.selectedUnitId);
+    if (sel) {
+      const def = UNITS[sel.key];
+      const rx = (state.draggingUnit && state.draggingUnit.unit.id === sel.id) ? state.draggingUnit.curX : sel.x;
+      const ry = (state.draggingUnit && state.draggingUnit.unit.id === sel.id) ? state.draggingUnit.curY : sel.y;
+      const displayRange = def.range >= 900 ? 520 : def.range;
+      ctx.beginPath();
+      ctx.arc(rx, ry, displayRange, 0, Math.PI * 2);
+      ctx.fillStyle = def.range >= 900 ? 'rgba(232, 121, 249, 0.08)' : 'rgba(249, 115, 22, 0.1)';
+      ctx.fill();
+      ctx.strokeStyle = def.range >= 900 ? '#e879f9' : 'rgba(249, 115, 22, 0.7)';
+      ctx.lineWidth = def.range >= 900 ? 2.5 : 1.5;
+      ctx.stroke();
+      if (def.range >= 900) {
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillStyle = '#f0abfc';
+        ctx.fillText('🌐 맵 전체 사거리 (GLOBAL)', rx, ry - 32);
+      }
+    }
+  }
+
+  // 아군 유닛 그리기
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const u of state.units) {
+    if (state.draggingUnit && state.draggingUnit.unit.id === u.id && state.draggingUnit.moved) continue;
+    drawUnitEntity(u, u.x, u.y, false);
+  }
+
+  // 적 유닛 그리기
+  for (const e of state.enemies) {
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+    ctx.fillStyle = e.color;
+    ctx.fill();
+    ctx.strokeStyle = '#090c10';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    if (e.stunTimer > 0) {
+      ctx.font = '12px sans-serif';
+      ctx.fillText('💫', e.x, e.y - e.radius - 12);
+    }
+
+    const barW = e.isBoss ? 44 : 24;
+    const hpRatio = Math.max(0, e.hp / e.maxHp);
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 7, barW, 4);
+    ctx.fillStyle = e.isBoss ? '#f43f5e' : '#22c55e';
+    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 7, barW * hpRatio, 4);
+  }
+
+  // 파티클 렌더링 (불꽃, 차크라 파편, 번개 스파크)
+  for (const p of state.particles) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 고유 스킬 투사체 및 충격파 이펙트
+  for (const ef of state.effects) {
+    if (ef.type === 'skill_proj') {
+      const alpha = Math.max(0, ef.life / ef.maxLife);
+      const prog = 1 - alpha;
+      const curX = ef.x1 + (ef.x2 - ef.x1) * Math.min(1, prog * 1.6);
+      const curY = ef.y1 + (ef.y2 - ef.y1) * Math.min(1, prog * 1.6);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      if (ef.fx === 'lightning' || ef.fx === 'indra' || ef.fx === 'majestic') {
+        drawLightningBolt(ef.x1, ef.y1, ef.x2, ef.y2, ef.color, ef.order >= 9 ? 3.8 : 2.4);
+        if (ef.fx === 'indra' || ef.fx === 'majestic') {
+          // 하늘에서 내리꽂히는 인드라의 번개 화살 기둥
+          drawLightningBolt(ef.x2, ef.y2 - 190, ef.x2, ef.y2, '#ffffff', 4.5);
+          drawLightningBolt(ef.x2 - 12, ef.y2 - 180, ef.x2, ef.y2, '#e879f9', 3.0);
+        }
+      } else if (ef.fx === 'rasengan' || ef.fx === 'ashura' || ef.fx === 'bijuu') {
+        // 회전하는 나선환 / 미수옥 구체
+        const orbR = ef.fx === 'ashura' ? 22 : (ef.fx === 'bijuu' ? 16 : 11);
+        ctx.fillStyle = ef.color;
+        ctx.shadowColor = ef.color;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(curX, curY, orbR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 회전 칼날 고리
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(curX, curY, orbR + 6, prog * 12, prog * 12 + Math.PI * 1.3);
+        ctx.stroke();
+      } else if (ef.fx === 'meteor') {
+        // 천애진성 운석 낙하
+        const mY = ef.y2 - (1 - prog) * 160;
+        ctx.fillStyle = '#f97316';
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(ef.x2, mY, 20, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (ef.fx === 'dragon') {
+        // 밤가이 붉은 혈룡 돌진 궤적
+        ctx.strokeStyle = '#f43f5e';
+        ctx.shadowColor = '#f43f5e';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(ef.x1, ef.y1);
+        ctx.lineTo(curX, curY);
+        ctx.stroke();
+      } else {
+        // 기본 화려한 궤적
+        ctx.strokeStyle = ef.color;
+        ctx.shadowColor = ef.color;
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ef.x1, ef.y1);
+        ctx.lineTo(ef.x2, ef.y2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (ef.type === 'shockwave') {
+      const alpha = Math.max(0, ef.life / ef.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.strokeStyle = ef.color;
+      ctx.shadowColor = ef.color;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = ef.maxRadius > 100 ? 4 : 2.5;
+      ctx.beginPath();
+      ctx.arc(ef.x, ef.y, ef.radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (ef.maxRadius > 90) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ef.x, ef.y, ef.radius * 0.65, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (ef.type === 'text') {
+      ctx.globalAlpha = Math.min(1, ef.life * 1.5);
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = ef.color;
+      ctx.fillText(ef.text, ef.x, ef.y);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // 드래그 중인 유닛 표시
+  if (state.draggingUnit && state.draggingUnit.moved) {
+    drawUnitEntity(state.draggingUnit.unit, state.draggingUnit.curX, state.draggingUnit.curY, true);
+  }
+  ctx.restore();
+}
+
+// ============================================================================
+// 10. UI 패널 렌더링 (조합 도우미, 중첩 창고, 히든, 도감, 미션)
+// ============================================================================
+function switchTab(tabName) {
+  state.currentTab = tabName;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${tabName}`));
+  renderSidePanels();
+}
+
+function toggleTab(tabName) {
+  if (state.currentTab === tabName && tabName !== 'craft') {
+    switchTab('craft');
+  } else {
+    switchTab(tabName);
+  }
+}
+
+function toggleSpeed() {
+  state.speedMult = state.speedMult === 1 ? 2 : (state.speedMult === 2 ? 3 : 1);
+  const btn = document.getElementById('btn-speed');
+  btn.textContent = `⏩ ${state.speedMult}x`;
+  btn.classList.toggle('active', state.speedMult > 1);
+}
+
+function formatRecipeHTML(def, owned) {
+  const parts = [];
+  for (const [mKey, req] of Object.entries(def.recipe)) {
+    const have = owned[mKey] || 0;
+    const ok = have >= req;
+    parts.push(`<span class="${ok ? 'mat-ok' : 'mat-no'}">${UNITS[mKey].name} (${have}/${req})</span>`);
+  }
+  if (def.woodCost) {
+    const okW = state.wood >= def.woodCost;
+    parts.push(`<span class="${okW ? 'mat-ok' : 'mat-no'}">🪵목재 (${state.wood}/${def.woodCost})</span>`);
+  }
+  return parts.join(' + ');
+}
+
+function getCompletionRatio(def, owned) {
+  let totalReq = def.woodCost || 0;
+  let totalHave = Math.min(state.wood, def.woodCost || 0);
+  for (const [mKey, req] of Object.entries(def.recipe)) {
+    totalReq += req;
+    totalHave += Math.min(owned[mKey] || 0, req);
+  }
+  return totalReq > 0 ? totalHave / totalReq : 0;
+}
+
+function renderSidePanels() {
+  const owned = getOwnedCounts();
+  const craftableKeys = Object.keys(UNITS).filter(k => UNITS[k].recipe);
+
+  const readyList = craftableKeys.filter(k => canCraft(k));
+  document.getElementById('ready-count').textContent = readyList.length;
+  document.getElementById('field-count-label').textContent = `필드: ${state.units.length}/36`;
+
+  const totalWhCount = Object.values(state.warehouse).reduce((a, b) => a + b, 0);
+  document.getElementById('wh-total-count').textContent = totalWhCount;
+
+  // 1) 조합 도우미 탭
+  if (state.currentTab === 'craft') {
+    const sorted = craftableKeys
+      .map(k => ({ key: k, ready: canCraft(k), ratio: getCompletionRatio(UNITS[k], owned) }))
+      .filter(item => item.ready || item.ratio >= 0.5)
+      .sort((a, b) => (b.ready - a.ready) || (b.ratio - a.ratio));
+
+    const container = document.getElementById('craftList');
+    if (sorted.length === 0) {
+      container.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:12px;text-align:center;">위습을 소환해 기본 닌자를 모으면 조합식이 자동으로 표시됩니다!</div>`;
+    } else {
+      container.innerHTML = sorted.map(item => {
+        const def = UNITS[item.key];
+        const g = GRADES[def.grade];
+        return `
+          <div class="recipe-card ${item.ready ? 'ready' : ''}">
+            <div class="recipe-info">
+              <div class="recipe-name">
+                <span class="grade-badge" style="background:${g.color};color:#000;">${g.label}</span>
+                <span>${def.icon} ${def.name}</span>
+              </div>
+              <div class="recipe-mats">${formatRecipeHTML(def, owned)}</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:2px;">⚔️ ${def.atk.toLocaleString()} · ${def.desc}</div>
+            </div>
+            <button class="craft-btn" ${item.ready ? '' : 'disabled'} onclick="craftUnit('${item.key}')">조합</button>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // 2) 중첩 창고 탭
+  if (state.currentTab === 'warehouse') {
+    const whKeys = Object.keys(state.warehouse).filter(k => state.warehouse[k] > 0);
+    const container = document.getElementById('warehouseContainer');
+    if (whKeys.length === 0) {
+      container.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:24px 12px;text-align:center;background:#0d1117;border-radius:8px;border:1px dashed #30363d;">
+        창고가 비어 있습니다.<br><br>
+        <span style="color:#2dd4bf;font-weight:700;">[W] 키</span> 또는 하단 <span style="color:#2dd4bf;font-weight:700;">[노말 일괄 보관]</span>을 누르면<br>
+        일반 닌자들이 이곳에 겹쳐서 보관되며, 창고 재료도 즉시 조합에 사용됩니다!
+      </div>`;
+    } else {
+      whKeys.sort((a, b) => GRADES[UNITS[a].grade].order - GRADES[UNITS[b].grade].order);
+      container.innerHTML = `<div class="warehouse-grid">` + whKeys.map(k => {
+        const def = UNITS[k];
+        const g = GRADES[def.grade];
+        const cnt = state.warehouse[k];
+        return `
+          <div class="wh-item" onclick="withdrawFromWarehouse('${k}')" title="클릭하여 필드로 배치">
+            <span class="wh-count-badge">×${cnt}</span>
+            <span class="grade-badge" style="background:${g.color};color:#000;">${g.label}</span>
+            <div style="font-size:24px;margin:2px 0;">${def.icon}</div>
+            <div style="font-size:12px;font-weight:800;color:${g.color};">${def.name}</div>
+            <div style="font-size:10px;color:#8b949e;">터치 시 배치</div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+  }
+
+  // 3) 히든 & 인주력 탭
+  if (state.currentTab === 'hidden') {
+    const specialKeys = Object.keys(UNITS).filter(k => UNITS[k].isSpecialTab);
+    document.getElementById('hiddenList').innerHTML = specialKeys.map(k => {
+      const def = UNITS[k];
+      const g = GRADES[def.grade];
+      const ready = canCraft(k);
+      return `
+        <div class="recipe-card ${ready ? 'ready' : ''}">
+          <div class="recipe-info">
+            <div class="recipe-name">
+              <span class="grade-badge" style="background:${g.color};color:#000;">${g.label}</span>
+              <span>${def.icon} ${def.name}</span>
+            </div>
+            <div class="recipe-mats">${formatRecipeHTML(def, owned)}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">⚔️ ${def.atk.toLocaleString()} · ${def.desc}</div>
+          </div>
+          <button class="craft-btn" ${ready ? '' : 'disabled'} onclick="craftUnit('${k}')">즉시 소환</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 4) 전체 도감 탭
+  if (state.currentTab === 'dex') {
+    const filterKeys = ['all', 'magic', 'rare', 'unique', 'hidden', 'jinchuriki', 'legend', 'elite', 'epic', 'infinity', 'ruin', 'creation'];
+    document.getElementById('gradeFilters').innerHTML = filterKeys.map(fk => {
+      const label = fk === 'all' ? '전체' : GRADES[fk].label;
+      return `<button class="filter-chip ${state.dexFilter === fk ? 'active' : ''}" onclick="setDexFilter('${fk}')">${label}</button>`;
+    }).join('');
+
+    const tracker = document.getElementById('trackerBox');
+    if (state.trackedUnitKey && UNITS[state.trackedUnitKey]) {
+      const tDef = UNITS[state.trackedUnitKey];
+      tracker.style.display = 'block';
+      tracker.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:#60a5fa;">🔍 목표 역추적: ${tDef.icon} ${tDef.name}</strong>
+          <button class="filter-chip" onclick="state.trackedUnitKey=null;renderSidePanels();">닫기</button>
+        </div>
+        <div style="line-height:1.6;">${buildTreeHTML(state.trackedUnitKey, owned, 0)}</div>
+      `;
+    } else {
+      tracker.style.display = 'none';
+    }
+
+    const listKeys = craftableKeys.filter(k => state.dexFilter === 'all' || UNITS[k].grade === state.dexFilter);
+    document.getElementById('dexList').innerHTML = listKeys.map(k => {
+      const def = UNITS[k];
+      const g = GRADES[def.grade];
+      const ready = canCraft(k);
+      return `
+        <div class="recipe-card ${ready ? 'ready' : ''}" style="cursor:pointer;" onclick="state.trackedUnitKey='${k}';renderSidePanels();">
+          <div class="recipe-info">
+            <div class="recipe-name">
+              <span class="grade-badge" style="background:${g.color};color:#000;">${g.label}</span>
+              <span>${def.icon} ${def.name}</span>
+            </div>
+            <div class="recipe-mats">${formatRecipeHTML(def, owned)}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">⚔️ ${def.atk.toLocaleString()} · ${def.desc}</div>
+          </div>
+          <button class="craft-btn" ${ready ? '' : 'disabled'} onclick="event.stopPropagation();craftUnit('${k}')">조합</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 5) 호카게 미션 탭
+  if (state.currentTab === 'mission') {
+    document.getElementById('missionList').innerHTML = MISSIONS.map(m => {
+      const cd = Math.ceil(state.missionCooldowns[m.id]);
+      return `
+        <div class="mission-card">
+          <div>
+            <div style="font-weight:800;font-size:14px;color:${m.color};">[${m.rank}] ${m.name} <span style="font-size:11px;color:#94a3b8;">[단축키 ${m.keyNum}]</span></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">체력: ${m.hp.toLocaleString()} · 방어력: ${m.armor}</div>
+            <div style="font-size:12px;color:#4ade80;margin-top:2px;">보상: 💰 +${m.gold}G ${m.wood > 0 ? `· 🪵 목재 +${m.wood}개` : ''}</div>
+          </div>
+          <button class="craft-btn" style="background:${cd > 0 ? '#21262d' : m.color};color:${cd > 0 ? '#6e7681' : '#000'};" ${cd > 0 ? 'disabled' : ''} onclick="summonMissionBoss('${m.id}')">
+            ${cd > 0 ? `${cd}초 대기` : `소환 [${m.keyNum}]`}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function setDexFilter(fk) {
+  state.dexFilter = fk;
+  renderSidePanels();
+}
+
+function buildTreeHTML(key, owned, depth) {
+  const def = UNITS[key];
+  const indent = '&nbsp;&nbsp;'.repeat(depth);
+  const have = owned[key] || 0;
+  let html = `${indent}└ <strong>${def.name}</strong> (보유: ${have})`;
+  if (def.woodCost) html += ` + <span style="color:var(--wood);">🪵목재 ${def.woodCost}개</span>`;
+  html += '<br>';
+  if (def.recipe) {
+    for (const [subKey, req] of Object.entries(def.recipe)) {
+      html += `${indent}&nbsp;&nbsp;• 필요 ${req}개 →<br>${buildTreeHTML(subKey, owned, depth + 2)}`;
+    }
+  }
+  return html;
+}
+
+function updateHUDOnly() {
+  document.getElementById('hud-wave').textContent = `${state.wave} / ${state.maxWave}`;
+  document.getElementById('hud-timer').textContent = state.wave < state.maxWave ? `(${Math.ceil(state.waveTimer)}s)` : '(최종)';
+  document.getElementById('hud-enemies').textContent = state.enemies.length;
+  document.getElementById('hud-wisp').textContent = state.wisp;
+  document.getElementById('hud-gold').textContent = state.gold.toLocaleString();
+  document.getElementById('hud-wood').textContent = state.wood;
+  document.getElementById('atk-lv').textContent = state.atkLevel;
+  document.getElementById('atk-cost').textContent = 100 + state.atkLevel * 60;
+}
+
+function updateUI() {
+  updateHUDOnly();
+  renderSidePanels();
+}
+
+// ============================================================================
+// 11. 키보드 단축키 및 게임 루프 시작
+// ============================================================================
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  const gambleModal = document.getElementById('gambleModal');
+  const isGambleOpen = gambleModal.classList.contains('open');
+
+  if (k === 's') summonWispUnit();
+  else if (k === 'w') storeAllNormals();
+  else if (k === 'e') storeSelectedUnit();
+  else if (k === 'q') sellSelectedUnit();
+  else if (k === 'g') {
+    isGambleOpen ? closeGambleModal() : openGambleModal();
+  } else if (k === 'h') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('mission');
+  } else if (k === 'c') {
+    if (isGambleOpen) closeGambleModal();
+    switchTab('craft');
+  } else if (k === 'v') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('warehouse');
+  } else if (k === 'b') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('hidden');
+  } else if (k === 'd') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('dex');
+  } else if (k === 'escape') {
+    closeGambleModal();
+    clearSelection();
+  } else if (['1', '2', '3', '4'].includes(k)) {
+    if (isGambleOpen) {
+      if (k === '1') playGamble('gold');
+      else if (k === '2') playGamble('wood');
+      else if (k === '3') playGamble('wisp');
+    } else if (state.currentTab === 'mission') {
+      const m = MISSIONS.find(x => x.keyNum === k);
+      if (m) summonMissionBoss(m.id);
+    }
+  }
+});
+
+let lastTime = performance.now();
+let uiSyncAccum = 0;
+
+function gameLoop(now) {
+  const dt = Math.min(0.1, (now - lastTime) / 1000);
+  lastTime = now;
+
+  update(dt);
+  draw();
+
+  uiSyncAccum += dt;
+  if (uiSyncAccum >= 0.25) {
+    uiSyncAccum = 0;
+    updateHUDOnly();
+    if (state.currentTab === 'mission') renderSidePanels();
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+function selectDifficulty(diffKey) {
+  const diff = DIFFICULTIES[diffKey] || DIFFICULTIES.normal;
+  state.difficulty = diffKey;
+  state.gold = diff.startGold;
+  state.wisp = diff.startWisp;
+  state.gameStarted = true;
+
+  const badge = document.getElementById('hud-diff-badge');
+  badge.textContent = diff.label;
+  badge.style.background = diff.color;
+
+  document.getElementById('startModal').classList.remove('open');
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  SFX.craft();
+  startWave(1);
+  addFloatingText(430, 260, `🔥 [${diff.label}] 모드 시작!`, diff.color);
+  updateUI();
+}
+
+updateUI();
+requestAnimationFrame(gameLoop);
+</script>
+</body>
+</html>
