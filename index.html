@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v5 - Difficulty Edition)</title>
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v6 - Boss Timer & Nightmare)</title>
 <style>
   :root {
     --bg-dark: #0d1117;
@@ -674,7 +674,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>0.65배</strong> / 방어력 -3<br>
             • 시작 자원: <strong>250G · 위습 7개</strong><br>
-            • 처치 골드 보상 +20%
+            • 보스 제한시간: <strong>90초</strong>
           </div>
         </div>
 
@@ -686,7 +686,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>1.0배</strong> / 기본 방어력<br>
             • 시작 자원: <strong>150G · 위습 5개</strong><br>
-            • 원작 기준 정통 난이도
+            • 보스 제한시간: <strong>75초</strong>
           </div>
         </div>
 
@@ -698,7 +698,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>1.55배</strong> / 방어력 +4<br>
             • 시작 자원: <strong>120G · 위습 4개</strong><br>
-            • 엘리트·인피니티 조합 필수
+            • 보스 제한시간: <strong>65초</strong>
           </div>
         </div>
 
@@ -710,7 +710,18 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>2.4배</strong> / 방어력 +9 · 이속↑<br>
             • 시작 자원: <strong>100G · 위습 4개</strong><br>
-            • 방깎·이감·파멸/창조 총동원
+            • 보스 제한시간: <strong>55초</strong>
+          </div>
+        </div>
+
+        <div class="diff-card" style="grid-column: span 2; border-color:#a855f7; background: linear-gradient(135deg, rgba(168,85,247,0.16), #0d1117);" onclick="selectDifficulty('nightmare')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#d8b4fe;font-size:17px;">👿 NIGHTMARE (나이트메어)</strong>
+            <span style="font-size:11px;color:#f0abfc;font-weight:800;">초월자 전용 · 극악 DPS 체크</span>
+          </div>
+          <div style="font-size:12px;color:#e2e8f0;line-height:1.45;">
+            • 적 체력 <strong>3.8배</strong> / 방어력 +16 · 이속 1.22배 · 보스 제한시간 <strong>45초</strong><br>
+            • 시작 자원: <strong>90G · 위습 4개</strong> · 방깎(-80) + 파멸/창조 등급 풀세팅 필수
           </div>
         </div>
       </div>
@@ -962,10 +973,11 @@ const state = {
 };
 
 const DIFFICULTIES = {
-  easy:   { label: 'EASY',   color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2, startGold: 250, startWisp: 7 },
-  normal: { label: 'NORMAL', color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0, startGold: 150, startWisp: 5 },
-  hard:   { label: 'HARD',   color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0, startGold: 120, startWisp: 4 },
-  hell:   { label: 'HELL',   color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4 }
+  easy:      { label: 'EASY',      color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2,  startGold: 250, startWisp: 7, bossTime: 90 },
+  normal:    { label: 'NORMAL',    color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0,  startGold: 150, startWisp: 5, bossTime: 75 },
+  hard:      { label: 'HARD',      color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0,  startGold: 120, startWisp: 4, bossTime: 65 },
+  hell:      { label: 'HELL',      color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4, bossTime: 55 },
+  nightmare: { label: 'NIGHTMARE', color: '#c084fc', hpMult: 3.80, armorAdd: 16, speedMult: 1.22, goldMult: 1.10, startGold: 90,  startWisp: 4, bossTime: 45 }
 };
 
 let uidCounter = 1;
@@ -1302,6 +1314,9 @@ function summonMissionBoss(mId) {
     reward: Math.round(m.gold * diff.goldMult),
     woodReward: m.wood,
     isBoss: true,
+    isMissionBoss: true,
+    timeLeft: diff.bossTime,
+    maxTime: diff.bossTime,
     color: m.color,
     radius: 19
   });
@@ -1356,6 +1371,9 @@ function spawnWaveEnemy() {
     reward: Math.max(1, Math.round(baseReward * diff.goldMult)),
     woodReward: (isBoss && w % 10 === 0) ? 1 : 0,
     isBoss,
+    isMissionBoss: false,
+    timeLeft: isBoss ? diff.bossTime : null,
+    maxTime: isBoss ? diff.bossTime : null,
     color: isBoss ? '#ef4444' : '#cbd5e1',
     radius: isBoss ? 17 : 10
   });
@@ -1653,6 +1671,20 @@ function update(dt) {
 
   for (let i = state.enemies.length - 1; i >= 0; i--) {
     const e = state.enemies[i];
+
+    // 보스 제한시간 카운트다운 (시간 초과 시 즉시 패배)
+    if (e.isBoss && e.timeLeft !== null) {
+      e.timeLeft -= dt;
+      if (e.timeLeft <= 0) {
+        state.isGameOver = true;
+        SFX.fail();
+        document.getElementById('endTitle').textContent = '⏰ 보스 토벌 시간 초과!';
+        document.getElementById('endDesc').textContent = `[${DIFFICULTIES[state.difficulty].label}] ${e.name} 처치 제한시간(${e.maxTime}초)을 초과하여 패배했습니다. (도달: ${state.wave} Wave)`;
+        document.getElementById('endModal').classList.add('open');
+        return;
+      }
+    }
+
     if (e.dotTimer > 0) {
       e.dotTimer -= dt;
       e.hp -= e.dotDmg * dt;
@@ -1906,12 +1938,46 @@ function draw() {
       ctx.fillText('💫', e.x, e.y - e.radius - 12);
     }
 
-    const barW = e.isBoss ? 44 : 24;
+    const barW = e.isBoss ? 48 : 24;
     const hpRatio = Math.max(0, e.hp / e.maxHp);
     ctx.fillStyle = '#111827';
-    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 7, barW, 4);
+    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW, 4);
     ctx.fillStyle = e.isBoss ? '#f43f5e' : '#22c55e';
-    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 7, barW * hpRatio, 4);
+    ctx.fillRect(e.x - barW / 2, e.y - e.radius - 8, barW * hpRatio, 4);
+
+    // 보스 제한시간 게이지 & 남은 초 표시
+    if (e.isBoss && e.timeLeft !== null) {
+      const tRatio = Math.max(0, e.timeLeft / e.maxTime);
+      ctx.fillStyle = '#090c10';
+      ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW, 3.5);
+      ctx.fillStyle = e.timeLeft <= 12 ? '#ef4444' : '#facc15';
+      ctx.fillRect(e.x - barW / 2, e.y - e.radius - 13, barW * tRatio, 3.5);
+
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillStyle = e.timeLeft <= 12 ? '#f87171' : '#fde047';
+      ctx.fillText(`⏳${Math.ceil(e.timeLeft)}s`, e.x, e.y - e.radius - 21);
+    }
+  }
+
+  // 전장에 보스가 존재할 경우 캔버스 상단 중앙에 경고 배너 표시
+  const activeBosses = state.enemies.filter(e => e.isBoss && e.timeLeft !== null);
+  if (activeBosses.length > 0) {
+    activeBosses.sort((a, b) => a.timeLeft - b.timeLeft);
+    const urgent = activeBosses[0];
+    const isUrgent = urgent.timeLeft <= 15;
+    ctx.save();
+    ctx.fillStyle = isUrgent ? 'rgba(185, 28, 28, 0.9)' : 'rgba(15, 23, 42, 0.88)';
+    ctx.strokeStyle = isUrgent ? '#fca5a5' : '#facc15';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(265, 10, 330, 28, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillStyle = isUrgent ? '#ffffff' : '#fde047';
+    ctx.fillText(`⚠️ ${urgent.name} 제한시간: ${urgent.timeLeft.toFixed(1)}초`, 430, 24);
+    ctx.restore();
   }
 
   // 파티클 렌더링 (불꽃, 차크라 파편, 번개 스파크)
