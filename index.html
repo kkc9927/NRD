@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v4 - FX & Passive Edition)</title>
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v5 - Difficulty Edition)</title>
 <style>
   :root {
     --bg-dark: #0d1117;
@@ -485,6 +485,32 @@
     color: var(--gold);
   }
 
+  /* 난이도 선택 카드 */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .diff-card {
+    background: #0d1117;
+    border: 2px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .diff-card:hover {
+    transform: translateY(-2px);
+    background: #131922;
+  }
+  .diff-card:active {
+    transform: scale(0.97);
+  }
+
   /* 모바일 반응형 */
   @media (max-width: 900px) {
     .main-container {
@@ -520,7 +546,7 @@
   <!-- 상단 HUD -->
   <header class="top-hud">
     <div class="hud-group">
-      <div class="title-badge">🍥 나랜디 8.x</div>
+      <div class="title-badge">🍥 나랜디 8.x <span id="hud-diff-badge" style="font-size:11px;padding:2px 6px;border-radius:4px;background:#38bdf8;color:#000;font-weight:900;">NORMAL</span></div>
       <div class="stat-pill">🌊 <span id="hud-wave">1 / 85</span> <span id="hud-timer" style="color:#94a3b8;font-size:11px;">(30s)</span></div>
       <div class="stat-pill stat-enemy">👾 <span id="hud-enemies">0</span>/40</div>
     </div>
@@ -629,6 +655,67 @@
       </div>
     </aside>
   </main>
+
+  <!-- 게임 시작 난이도 선택 모달 -->
+  <div class="modal-backdrop open" id="startModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="text-align:center;">
+        <div style="font-size:28px;margin-bottom:4px;">🍥</div>
+        <h2 style="margin:0;color:var(--accent);font-size:21px;">나루토 랜덤 디펜스 8.x</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin:6px 0 2px;">플레이할 난이도를 선택하면 즉시 1라운드가 시작됩니다.</p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card" style="border-color:#4ade80;" onclick="selectDifficulty('easy')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#4ade80;font-size:16px;">🌱 EASY</strong>
+            <span style="font-size:11px;color:#4ade80;font-weight:700;">입문 · 조합 연습</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>0.65배</strong> / 방어력 -3<br>
+            • 시작 자원: <strong>250G · 위습 7개</strong><br>
+            • 처치 골드 보상 +20%
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#38bdf8;" onclick="selectDifficulty('normal')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#38bdf8;font-size:16px;">⚔️ NORMAL</strong>
+            <span style="font-size:11px;color:#38bdf8;font-weight:700;">표준 밸런스</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>1.0배</strong> / 기본 방어력<br>
+            • 시작 자원: <strong>150G · 위습 5개</strong><br>
+            • 원작 기준 정통 난이도
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#fb923c;" onclick="selectDifficulty('hard')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#fb923c;font-size:16px;">🔥 HARD</strong>
+            <span style="font-size:11px;color:#fb923c;font-weight:700;">숙련자 추천</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>1.55배</strong> / 방어력 +4<br>
+            • 시작 자원: <strong>120G · 위습 4개</strong><br>
+            • 엘리트·인피니티 조합 필수
+          </div>
+        </div>
+
+        <div class="diff-card" style="border-color:#f43f5e;" onclick="selectDifficulty('hell')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#f43f5e;font-size:16px;">💀 HELL</strong>
+            <span style="font-size:11px;color:#f43f5e;font-weight:700;">극한 · 무한 츠쿠요미</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            • 적 체력 <strong>2.4배</strong> / 방어력 +9 · 이속↑<br>
+            • 시작 자원: <strong>100G · 위습 4개</strong><br>
+            • 방깎·이감·파멸/창조 총동원
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 도박장 모달 -->
   <div class="modal-backdrop" id="gambleModal" onclick="if(event.target===this) closeGambleModal()">
@@ -868,8 +955,17 @@ const state = {
   currentTab: 'craft',
   dexFilter: 'all',
   trackedUnitKey: null,
+  gameStarted: false,
+  difficulty: 'normal',
   isGameOver: false,
   missionCooldowns: { c: 0, b: 0, a: 0, s: 0 }
+};
+
+const DIFFICULTIES = {
+  easy:   { label: 'EASY',   color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2, startGold: 250, startWisp: 7 },
+  normal: { label: 'NORMAL', color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0, startGold: 150, startWisp: 5 },
+  hard:   { label: 'HARD',   color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0, startGold: 120, startWisp: 4 },
+  hell:   { label: 'HELL',   color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4 }
 };
 
 let uidCounter = 1;
@@ -1181,25 +1277,29 @@ const MISSIONS = [
 ];
 
 function summonMissionBoss(mId) {
+  if (!state.gameStarted) return;
   const m = MISSIONS.find(x => x.id === mId);
   if (!m || state.missionCooldowns[mId] > 0) return;
+  const diff = DIFFICULTIES[state.difficulty];
+  const scaledHp = Math.floor(m.hp * diff.hpMult);
+  const scaledArmor = Math.max(0, m.armor + diff.armorAdd);
   state.missionCooldowns[mId] = m.cd;
   state.enemies.push({
     id: uidCounter++,
     name: `[미션] ${m.name}`,
-    hp: m.hp,
-    maxHp: m.hp,
-    baseArmor: m.armor,
+    hp: scaledHp,
+    maxHp: scaledHp,
+    baseArmor: scaledArmor,
     armorDebuff: 0,
     slowDebuff: 0,
     stunTimer: 0,
     dotTimer: 0,
     dotDmg: 0,
-    speed: 62,
+    speed: Math.round(62 * diff.speedMult),
     wpIdx: 1,
     x: TRACK_POINTS[0].x,
     y: TRACK_POINTS[0].y,
-    reward: m.gold,
+    reward: Math.round(m.gold * diff.goldMult),
     woodReward: m.wood,
     isBoss: true,
     color: m.color,
@@ -1230,9 +1330,13 @@ function skipWaveTimer() {
 
 function spawnWaveEnemy() {
   const w = state.wave;
+  const diff = DIFFICULTIES[state.difficulty];
   const isBoss = (w % 5 === 0);
-  const baseHp = Math.floor(110 * Math.pow(1.135, w - 1) * (isBoss ? 14 : 1));
-  const armor = Math.floor(w * 0.65) + (isBoss ? 8 : 0);
+  const rawHp = 110 * Math.pow(1.135, w - 1) * (isBoss ? 14 : 1);
+  const baseHp = Math.max(20, Math.floor(rawHp * diff.hpMult));
+  const armor = Math.max(0, Math.floor(w * 0.65) + (isBoss ? 8 : 0) + diff.armorAdd);
+  const baseSpd = (isBoss ? 68 : 88) * diff.speedMult;
+  const baseReward = isBoss ? 120 + w * 4 : 9 + Math.floor(w * 0.4);
 
   state.enemies.push({
     id: uidCounter++,
@@ -1245,11 +1349,11 @@ function spawnWaveEnemy() {
     stunTimer: 0,
     dotTimer: 0,
     dotDmg: 0,
-    speed: isBoss ? 68 : 88,
+    speed: baseSpd,
     wpIdx: 1,
     x: TRACK_POINTS[0].x,
     y: TRACK_POINTS[0].y,
-    reward: isBoss ? 120 + w * 4 : 9 + Math.floor(w * 0.4),
+    reward: Math.max(1, Math.round(baseReward * diff.goldMult)),
     woodReward: (isBoss && w % 10 === 0) ? 1 : 0,
     isBoss,
     color: isBoss ? '#ef4444' : '#cbd5e1',
@@ -1496,7 +1600,7 @@ function dealDamage(enemy, rawAtk, unitDef, isCrit = false) {
 }
 
 function update(dt) {
-  if (state.isGameOver) return;
+  if (!state.gameStarted || state.isGameOver) return;
   dt *= state.speedMult;
 
   for (const k of Object.keys(state.missionCooldowns)) {
@@ -1520,7 +1624,7 @@ function update(dt) {
   if (state.enemies.length > 40) {
     state.isGameOver = true;
     document.getElementById('endTitle').textContent = '💀 방어 실패 (적 40마리 초과)';
-    document.getElementById('endDesc').textContent = `최종 도달 라운드: ${state.wave} / 85 Wave`;
+    document.getElementById('endDesc').textContent = `[${DIFFICULTIES[state.difficulty].label}] 최종 도달 라운드: ${state.wave} / 85 Wave`;
     document.getElementById('endModal').classList.add('open');
     return;
   }
@@ -1528,7 +1632,7 @@ function update(dt) {
   if (state.wave === state.maxWave && state.enemiesToSpawn === 0 && state.enemies.length === 0) {
     state.isGameOver = true;
     document.getElementById('endTitle').textContent = '🏆 나랜디 85라운드 완전 클리어!';
-    document.getElementById('endDesc').textContent = '나뭇잎 마을을 완벽하게 수호했습니다!';
+    document.getElementById('endDesc').textContent = `[${DIFFICULTIES[state.difficulty].label}] 난이도로 나뭇잎 마을을 완벽하게 수호했습니다!`;
     document.getElementById('endModal').classList.add('open');
     return;
   }
@@ -2231,7 +2335,25 @@ function gameLoop(now) {
   requestAnimationFrame(gameLoop);
 }
 
-startWave(1);
+function selectDifficulty(diffKey) {
+  const diff = DIFFICULTIES[diffKey] || DIFFICULTIES.normal;
+  state.difficulty = diffKey;
+  state.gold = diff.startGold;
+  state.wisp = diff.startWisp;
+  state.gameStarted = true;
+
+  const badge = document.getElementById('hud-diff-badge');
+  badge.textContent = diff.label;
+  badge.style.background = diff.color;
+
+  document.getElementById('startModal').classList.remove('open');
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  SFX.craft();
+  startWave(1);
+  addFloatingText(430, 260, `🔥 [${diff.label}] 모드 시작!`, diff.color);
+  updateUI();
+}
+
 updateUI();
 requestAnimationFrame(gameLoop);
 </script>
