@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v2)</title>
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v3)</title>
 <style>
   :root {
     --bg-dark: #0d1117;
@@ -529,7 +529,7 @@
       <div class="stat-pill stat-gold">💰 <span id="hud-gold">150</span>G</div>
       <div class="stat-pill stat-wood">🪵 <span id="hud-wood">0</span></div>
       <button class="hud-btn gamble-btn" onclick="openGambleModal()">🎰 도박장 [G]</button>
-      <button class="hud-btn mission-btn" onclick="switchTab('mission')">🏯 미션 [H]</button>
+      <button class="hud-btn mission-btn" onclick="toggleTab('mission')">🏯 미션 [H]</button>
       <button class="hud-btn" id="btn-speed" onclick="toggleSpeed()">⏩ 1x</button>
       <button class="hud-btn" id="btn-sound" onclick="toggleSound()">🔊</button>
     </div>
@@ -580,10 +580,10 @@
     <!-- 우측 조합/창고/도감/미션 패널 -->
     <aside class="side-panel">
       <nav class="tab-nav">
-        <button class="tab-btn active" data-tab="craft" onclick="switchTab('craft')">🔮 조합 (<span id="ready-count">0</span>)</button>
-        <button class="tab-btn" data-tab="warehouse" onclick="switchTab('warehouse')">📦 창고 (<span id="wh-total-count">0</span>)</button>
-        <button class="tab-btn" data-tab="hidden" onclick="switchTab('hidden')">㊙️ 히든·인주력</button>
-        <button class="tab-btn" data-tab="dex" onclick="switchTab('dex')">📖 도감</button>
+        <button class="tab-btn active" data-tab="craft" onclick="switchTab('craft')">🔮 조합 [C] (<span id="ready-count">0</span>)</button>
+        <button class="tab-btn" data-tab="warehouse" onclick="switchTab('warehouse')">📦 창고 [V] (<span id="wh-total-count">0</span>)</button>
+        <button class="tab-btn" data-tab="hidden" onclick="switchTab('hidden')">㊙️ 히든 [B]</button>
+        <button class="tab-btn" data-tab="dex" onclick="switchTab('dex')">📖 도감 [D]</button>
         <button class="tab-btn" data-tab="mission" onclick="switchTab('mission')">🏯 미션 [H]</button>
       </nav>
 
@@ -1694,6 +1694,14 @@ function switchTab(tabName) {
   renderSidePanels();
 }
 
+function toggleTab(tabName) {
+  if (state.currentTab === tabName && tabName !== 'craft') {
+    switchTab('craft');
+  } else {
+    switchTab(tabName);
+  }
+}
+
 function toggleSpeed() {
   state.speedMult = state.speedMult === 1 ? 2 : (state.speedMult === 2 ? 3 : 1);
   const btn = document.getElementById('btn-speed');
@@ -1935,13 +1943,19 @@ window.addEventListener('keydown', (e) => {
     isGambleOpen ? closeGambleModal() : openGambleModal();
   } else if (k === 'h') {
     if (isGambleOpen) closeGambleModal();
-    switchTab('mission');
+    toggleTab('mission');
   } else if (k === 'c') {
     if (isGambleOpen) closeGambleModal();
     switchTab('craft');
   } else if (k === 'v') {
     if (isGambleOpen) closeGambleModal();
-    switchTab('warehouse');
+    toggleTab('warehouse');
+  } else if (k === 'b') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('hidden');
+  } else if (k === 'd') {
+    if (isGambleOpen) closeGambleModal();
+    toggleTab('dex');
   } else if (k === 'escape') {
     closeGambleModal();
     clearSelection();
