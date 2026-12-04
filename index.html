@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v6 - Boss Timer & Nightmare)</title>
+<title>나루토 랜덤 디펜스 8.x (NRD Web Edition v7 - Balanced Boss Timer)</title>
 <style>
   :root {
     --bg-dark: #0d1117;
@@ -674,7 +674,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>0.65배</strong> / 방어력 -3<br>
             • 시작 자원: <strong>250G · 위습 7개</strong><br>
-            • 보스 제한시간: <strong>90초</strong>
+            • 보스 제한시간: <strong>120초</strong>
           </div>
         </div>
 
@@ -686,7 +686,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>1.0배</strong> / 기본 방어력<br>
             • 시작 자원: <strong>150G · 위습 5개</strong><br>
-            • 보스 제한시간: <strong>75초</strong>
+            • 보스 제한시간: <strong>105초</strong>
           </div>
         </div>
 
@@ -698,7 +698,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>1.55배</strong> / 방어력 +4<br>
             • 시작 자원: <strong>120G · 위습 4개</strong><br>
-            • 보스 제한시간: <strong>65초</strong>
+            • 보스 제한시간: <strong>90초</strong>
           </div>
         </div>
 
@@ -710,7 +710,7 @@
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
             • 적 체력 <strong>2.4배</strong> / 방어력 +9 · 이속↑<br>
             • 시작 자원: <strong>100G · 위습 4개</strong><br>
-            • 보스 제한시간: <strong>55초</strong>
+            • 보스 제한시간: <strong>75초</strong>
           </div>
         </div>
 
@@ -720,7 +720,7 @@
             <span style="font-size:11px;color:#f0abfc;font-weight:800;">초월자 전용 · 극악 DPS 체크</span>
           </div>
           <div style="font-size:12px;color:#e2e8f0;line-height:1.45;">
-            • 적 체력 <strong>3.8배</strong> / 방어력 +16 · 이속 1.22배 · 보스 제한시간 <strong>45초</strong><br>
+            • 적 체력 <strong>3.8배</strong> / 방어력 +16 · 이속 1.22배 · 보스 제한시간 <strong>65초</strong><br>
             • 시작 자원: <strong>90G · 위습 4개</strong> · 방깎(-80) + 파멸/창조 등급 풀세팅 필수
           </div>
         </div>
@@ -973,11 +973,11 @@ const state = {
 };
 
 const DIFFICULTIES = {
-  easy:      { label: 'EASY',      color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2,  startGold: 250, startWisp: 7, bossTime: 90 },
-  normal:    { label: 'NORMAL',    color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0,  startGold: 150, startWisp: 5, bossTime: 75 },
-  hard:      { label: 'HARD',      color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0,  startGold: 120, startWisp: 4, bossTime: 65 },
-  hell:      { label: 'HELL',      color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4, bossTime: 55 },
-  nightmare: { label: 'NIGHTMARE', color: '#c084fc', hpMult: 3.80, armorAdd: 16, speedMult: 1.22, goldMult: 1.10, startGold: 90,  startWisp: 4, bossTime: 45 }
+  easy:      { label: 'EASY',      color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2,  startGold: 250, startWisp: 7, bossTime: 120 },
+  normal:    { label: 'NORMAL',    color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0,  startGold: 150, startWisp: 5, bossTime: 105 },
+  hard:      { label: 'HARD',      color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0,  startGold: 120, startWisp: 4, bossTime: 90 },
+  hell:      { label: 'HELL',      color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4, bossTime: 75 },
+  nightmare: { label: 'NIGHTMARE', color: '#c084fc', hpMult: 3.80, armorAdd: 16, speedMult: 1.22, goldMult: 1.10, startGold: 90,  startWisp: 4, bossTime: 65 }
 };
 
 let uidCounter = 1;
