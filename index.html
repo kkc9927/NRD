@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x — Shadow-Free Ultra-Light 60fps Edition (v36)</title>
+<title>나루토 랜덤 디펜스 8.x — Shippuden Complete Roster (Hell Armor +12 / Nightmare +24) v38</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
@@ -654,7 +654,7 @@
       <!-- 탭 3: 히든 & 인주력 원클릭 소환 -->
       <div class="tab-content" id="tab-hidden">
         <div class="section-title">
-          <span>커맨드 없이 원클릭 소환 (히든 12종 & 1~7미)</span>
+          <span>커맨드 없이 원클릭 소환 (히든 14종 & 1~9미)</span>
         </div>
         <div id="hiddenList"></div>
       </div>
@@ -728,7 +728,7 @@
             <span style="font-size:11px;color:#f43f5e;font-weight:700;">극한 · 무한 츠쿠요미</span>
           </div>
           <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
-            • 적 체력 <strong>2.4배</strong> / 방어력 +9 · 이속↑<br>
+            • 적 체력 <strong>2.4배</strong> / 방어력 +12 · 이속↑<br>
             • 시작 자원: <strong>100G · 위습 4개</strong><br>
             • 보스 제한시간: <strong>75초</strong>
           </div>
@@ -740,7 +740,7 @@
             <span style="font-size:11px;color:#f0abfc;font-weight:800;">초월자 전용 · 극악 DPS 체크</span>
           </div>
           <div style="font-size:12px;color:#e2e8f0;line-height:1.45;">
-            • 적 체력 <strong>3.8배</strong> / 방어력 +16 · 이속 1.22배 · 보스 제한시간 <strong>65초</strong><br>
+            • 적 체력 <strong>3.8배</strong> / 방어력 +24 · 이속 1.22배 · 보스 제한시간 <strong>65초</strong><br>
             • 시작 자원: <strong>90G · 위습 4개</strong> · 방깎(-80) + 파멸/창조 등급 풀세팅 필수
           </div>
         </div>
@@ -909,6 +909,8 @@ const UNITS = {
   h_temari:    { projType: 'wind_scythe', name: '히든: 테마리(대족제비)', grade: 'hidden', isSpecialTab: true, atk: 670, spd: 1.35, range: 160, skill: 'armor', desc: '풍둔 참참무 (광역 방깎 -15)', icon: '🪭', recipe: { gaara_half: 1, shikamaru: 1 } },
   h_tobirama:  { projType: 'water_sever', name: '히든: 센쥬 토비라마', grade: 'hidden', isSpecialTab: true, atk: 780, spd: 1.5, range: 150, skill: 'armor', desc: '비뢰신 베기 & 수단파 (방깎 -18)', icon: '🌊', recipe: { anbu: 2, kakashi_base: 1, yamato: 1 } },
   h_hashirama: { projType: 'wood_dragon', name: '히든: 센쥬 하시라마', grade: 'hidden', isSpecialTab: true, atk: 810, spd: 1.3, range: 155, skill: 'stun', desc: '목둔 화수계강림 (광역 속박)', icon: '🌳', recipe: { yamato: 3, naruto_rasen: 1 } },
+  h_konan:     { projType: 'paper_shuriken', name: '히든: 코난(신의 사자)', grade: 'hidden', isSpecialTab: true, atk: 745, spd: 1.45, range: 160, skill: 'aoe', desc: '식지춤 & 6천억 기폭찰 폭격', icon: '🕊️', recipe: { deidara_aka: 1, sai: 2 } },
+  h_hiruzen:   { projType: 'five_elements', name: '히든: 3대 호카게 히루젠', grade: 'hidden', isSpecialTab: true, atk: 790, spd: 1.35, range: 155, skill: 'armor', desc: '오대 속성 인술 & 금강여의봉 (방깎 -18)', icon: '🐵', recipe: { kakashi_base: 1, yamato: 1, sakura_med: 1 } },
 
   // [인주력 1~7미]
   j_1tail: { projType: 'sand_tsunami', name: '1미 인주력 가아라', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.2, range: 155, skill: 'slow', desc: '수학의 모래폭풍 (이감 -35%)', icon: '🦝', recipe: { gaara_half: 1, shikamaru: 1 } },
@@ -918,6 +920,8 @@ const UNITS = {
   j_5tail: { projType: 'steam_horn', name: '5미 인주력 한', grade: 'jinchuriki', isSpecialTab: true, atk: 770, spd: 1.45, range: 135, skill: 'armor', desc: '비둔 교왕각 (방깎 -16)', icon: '🐎', recipe: { lee_lotus: 1, kabuto: 1 } },
   j_6tail: { projType: 'acid_bubbles', name: '6미 인주력 우타카타', grade: 'jinchuriki', isSpecialTab: true, atk: 740, spd: 1.35, range: 155, skill: 'slow', desc: '비눗방울 산성 폭발 (이감 -30%)', icon: '🫧', recipe: { sai: 2, karin: 1 } },
   j_7tail: { projType: 'scale_powder', name: '7미 인주력 후우', grade: 'jinchuriki', isSpecialTab: true, atk: 750, spd: 1.5, range: 150, skill: 'buff', desc: '인분 은신술 (주변 공속 +25%)', icon: '🪲', recipe: { hinata_rare: 1, anbu: 1 } },
+  j_8tail: { projType: 'octopus_ink', name: '8미 인주력 킬러비', grade: 'jinchuriki', isSpecialTab: true, atk: 840, spd: 1.65, range: 145, skill: 'armor', desc: '규키 완전 미수화 & 팔미 잉크/뇌절 (방깎 -20)', icon: '🐙', recipe: { lee_lotus: 1, sasuke_cs1: 1 } },
+  j_9tail: { projType: 'bijuu_bomb', name: '9미 미수 구라마', grade: 'jinchuriki', isSpecialTab: true, atk: 980, spd: 1.45, range: 175, skill: 'aoe', desc: '구라마 미수옥 포격 (초광역 폭발)', icon: '🦊', recipe: { naruto_4tail: 1, naruto_rasen: 1 } },
 
   // [전설]
   naruto_6tail:  { projType: 'bijuu_barrage', name: '나루토(꼬리 6개)', grade: 'legend', atk: 1450, spd: 1.45, range: 185, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit'], desc: '미수옥 난사 · 폭주 치명타(2.2배)', icon: '🦊', recipe: { naruto_4tail: 1, jiraiya_u: 1 } },
@@ -926,6 +930,8 @@ const UNITS = {
   nagato_l:      { projType: 'chibaku_tensei', name: '나가토(페인 육도)', grade: 'legend', atk: 1480, spd: 1.35, range: 205, skill: 'stun', fx: 'gravity', passives: ['stun', 'aoe', 'slow'], desc: '지폭천성 · 광역 속박 & 중력 이감(-35%)', icon: '🌀', recipe: { itachi_aka: 1, jiraiya_u: 1 } },
   tobi_l:        { projType: 'kamui_vortex', name: '토비(가면남)', grade: 'legend', atk: 1420, spd: 1.4, range: 185, skill: 'slow', fx: 'gravity', passives: ['slow', 'armor'], desc: '카무이 왜곡 · 이감(-40%) & 방깎(-20)', icon: '🎭', recipe: { deidara_aka: 1, orochimaru_u: 1 } },
   sannin_trio:   { projType: 'toad_snake_slug', name: '전설의 3닌자 집결', grade: 'legend', atk: 1600, spd: 1.35, range: 200, skill: 'buff', fx: 'nature', passives: ['buff', 'aoe'], desc: '삼위일체 · 주변 공속(+35%) & 광역 소환', icon: '👑', recipe: { jiraiya_u: 1, tsunade_u: 1, orochimaru_u: 1 } },
+  shisui_l:      { projType: 'kotoamatsukami', name: '우치하 시스이', grade: 'legend', atk: 1580, spd: 1.85, range: 195, skill: 'stun', fx: 'susanoo', passives: ['stun', 'crit', 'aoe'], desc: '순신의 시스이 · 코토아마츠카미 환술 기절 & 치명타', icon: '🟢', recipe: { itachi_anbu: 1, anbu: 2 } },
+  pain_tendo_l:  { projType: 'shinra_tensei', name: '페인 천도(신라천정)', grade: 'legend', atk: 1620, spd: 1.4, range: 210, skill: 'aoe', fx: 'gravity', passives: ['aoe', 'stun', 'armor'], desc: '신라천정 & 만상천인 · 전방위 충격파 & 방깎(-25)', icon: '🌑', recipe: { nagato_l: 1, h_konan: 1 } },
 
   // [엘리트]
   naruto_sage:   { projType: 'sage_rasenshuriken', name: '선인모드 나루토', grade: 'elite', atk: 3400, spd: 1.5, range: 225, skill: 'aoe', fx: 'rasengan', passives: ['aoe', 'stun', 'crit'], desc: '선법 초대옥 나선다련환 · 광역 기절 & 치명타', icon: '🟠', recipe: { naruto_6tail: 1, minato_l: 1 } },
@@ -939,17 +945,22 @@ const UNITS = {
   sasuke_rinne:  { projType: 'amenotejikara_meteor', name: '윤회안 사스케', grade: 'epic', atk: 8200, spd: 1.65, range: 280, skill: 'armor', fx: 'lightning', passives: ['armor', 'stun', 'chain'], desc: '천수력 & 지폭천성 · 방깎(-48) & 전격 연쇄', icon: '👁️‍🗨️', recipe: { sasuke_ems: 1, nagato_l: 1 } },
   obito_10tail:  { projType: 'truth_seeker_orb', name: '십미 인주력 오비토', grade: 'epic', atk: 8000, spd: 1.5, range: 285, skill: 'dot', fx: 'gravity', passives: ['dot', 'slow', 'armor'], desc: '구도옥 · 절대 이감(-50%) & 방깎(-45) & 소멸독', icon: '⚪', recipe: { tobi_l: 1, j_1tail: 1, j_4tail: 1 } },
   hashirama_sage:{ projType: 'shinsu_senju', name: '선인 하시라마(진수천수)', grade: 'epic', atk: 8500, spd: 1.5, range: 290, skill: 'stun', fx: 'nature', passives: ['stun', 'aoe', 'buff'], desc: '선법 목둔 진수천수 · 광역 속박 & 선술 공속(+40%)', icon: '🗿', recipe: { h_hashirama: 1, h_tobirama: 1, sannin_trio: 1 } },
+  raikage_ay:    { projType: 'liger_bomb', name: '4대 라이카게 에이', grade: 'epic', atk: 8400, spd: 2.05, range: 245, skill: 'armor', fx: 'lightning', passives: ['armor', 'stun', 'crit'], desc: '뇌둔 차크라 모드 · 뇌아폭탄 방깎(-48) & 초고속 연타', icon: '⚡', recipe: { j_8tail: 1, guy_7gate: 1 } },
 
   // [인피니티]
   inf_naruto:  { projType: 'six_paths_bijuu_shuriken', name: '인피니티 나루토(육도)', grade: 'infinity', atk: 19500, spd: 1.8, range: 400, skill: 'aoe', fx: 'bijuu', passives: ['aoe', 'crit', 'buff', 'chain'], desc: '육도 초대옥 나선수리검 · 5연쇄 폭격 & 선술 오라', icon: '☀️', woodCost: 2, recipe: { naruto_kcm: 1, obito_10tail: 1 } },
   inf_sasuke:  { projType: 'indra_susanoo_blade', name: '인피니티 사스케', grade: 'infinity', atk: 20500, spd: 1.8, range: 410, skill: 'armor', fx: 'susanoo', passives: ['armor', 'dot', 'stun', 'crit'], desc: '완전체 스사노오 뇌절 · 방깎(-65) & 흑염/기절', icon: '🌙', woodCost: 2, recipe: { sasuke_rinne: 1, itachi_edo: 1 } },
   inf_madara:  { projType: 'infinite_tsukuyomi', name: '인피니티 육도 마다라', grade: 'infinity', atk: 21500, spd: 1.7, range: 420, skill: 'aoe', fx: 'meteor', passives: ['aoe', 'slow', 'stun', 'armor'], desc: '무한 츠쿠요미 · 전체급 환술 이감(-55%) & 운석', icon: '🩸', woodCost: 2, recipe: { madara_edo: 1, obito_10tail: 1 } },
   inf_guy:     { projType: 'night_guy_dragon', name: '인피니티 밤가이(8문)', grade: 'infinity', atk: 24000, spd: 2.1, range: 360, skill: 'stun', fx: 'dragon', passives: ['stun', 'armor', 'crit', 'aoe'], desc: '사문 개방 · 밤가이 혈룡 공간 왜곡 & 즉사급 치명타', icon: '🐉', woodCost: 2, recipe: { guy_7gate: 1, hashirama_sage: 1 } },
+  inf_kakashi: { projType: 'kamui_raikiri', name: '인피니티 카카시(양눈)', grade: 'infinity', atk: 22500, spd: 1.9, range: 430, skill: 'armor', fx: 'susanoo', passives: ['armor', 'aoe', 'crit', 'chain'], desc: '카무이 뇌절 & 완전체 스사노오 · 방깎(-70) & 공간 절단', icon: '👁️', woodCost: 2, recipe: { shisui_l: 1, obito_10tail: 1 } },
 
   // [파멸 & 창조]
   ruin_indra_sasuke: { projType: 'indra_arrow_ultimate', name: '파멸: 인드라 스사노오', grade: 'ruin', atk: 52000, spd: 1.95, range: 999, skill: 'aoe', fx: 'indra', passives: ['global', 'aoe', 'armor', 'stun', 'crit'], desc: '인드라의 화살 · [맵 전체 사거리] 방깎(-80) & 번개 섬멸', icon: '🏹', woodCost: 3, recipe: { inf_sasuke: 1, inf_madara: 1 } },
   creation_ashura:   { projType: 'ashura_rasenshuriken', name: '창조: 아수라 육도나루토', grade: 'creation', atk: 55000, spd: 2.0, range: 999, skill: 'buff', fx: 'ashura', passives: ['global', 'aoe', 'buff', 'chain', 'crit'], desc: '육도·초대옥 나선수리검 · [맵 전체 사거리] 전 아군 공속+50%', icon: '🔱', woodCost: 3, recipe: { inf_naruto: 1, hashirama_sage: 1 } },
-  creation_majestic: { projType: 'majestic_bijuu_sword', name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } }
+  creation_majestic: { projType: 'majestic_bijuu_sword', name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } },
+  ruin_juubi:        { projType: 'ten_tails_cataclysm', name: '파멸: 십미 (1~9미 집결)', grade: 'ruin', atk: 68000, spd: 1.85, range: 999, skill: 'aoe', fx: 'bijuu', passives: ['global', 'aoe', 'armor', 'slow', 'stun', 'crit'], desc: '미수 1~9미 완전 부활 · [맵 전체 사거리] 천변지이 & 미수옥 연사', icon: '👁️‍🗨️', woodCost: 3, recipe: { j_1tail: 1, j_2tail: 1, j_3tail: 1, j_4tail: 1, j_5tail: 1, j_6tail: 1, j_7tail: 1, j_8tail: 1, j_9tail: 1 } },
+  ruin_juubidara:    { projType: 'limbo_tsukuyomi', name: '파멸: 육도 마다라(윤회안)', grade: 'ruin', atk: 62000, spd: 2.0, range: 999, skill: 'stun', fx: 'meteor', passives: ['global', 'aoe', 'armor', 'stun', 'slow', 'crit'], desc: '무한 츠쿠요미 & 윤묘 변옥 · [맵 전체 사거리] 절대 속박 & 운석 섬멸', icon: '🌕', woodCost: 3, recipe: { inf_madara: 1, pain_tendo_l: 1 } },
+  creation_kaguya:   { projType: 'all_killing_ash_bones', name: '창조: 오오츠츠키 카구야', grade: 'creation', atk: 96000, spd: 2.15, range: 999, skill: 'aoe', fx: 'gravity', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'slow'], desc: '차크라의 시조 · [맵 전체 사거리] 공살의 회골 & 팽창 구도옥', icon: '🐇', woodCost: 4, recipe: { ruin_juubi: 1, inf_kakashi: 1 } }
 };
 
 const NORMAL_POOL = ['naruto', 'sasuke', 'sakura', 'kabuto', 'karin', 'anbu', 'sasori_n', 'sai', 'yamato'];
@@ -1019,8 +1030,8 @@ const DIFFICULTIES = {
   easy:      { label: 'EASY',      color: '#4ade80', hpMult: 0.65, armorAdd: -3, speedMult: 0.92, goldMult: 1.2,  startGold: 250, startWisp: 7, bossTime: 120 },
   normal:    { label: 'NORMAL',    color: '#38bdf8', hpMult: 1.00, armorAdd: 0,  speedMult: 1.00, goldMult: 1.0,  startGold: 150, startWisp: 5, bossTime: 105 },
   hard:      { label: 'HARD',      color: '#fb923c', hpMult: 1.55, armorAdd: 4,  speedMult: 1.06, goldMult: 1.0,  startGold: 120, startWisp: 4, bossTime: 90 },
-  hell:      { label: 'HELL',      color: '#f43f5e', hpMult: 2.40, armorAdd: 9,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4, bossTime: 75 },
-  nightmare: { label: 'NIGHTMARE', color: '#c084fc', hpMult: 3.80, armorAdd: 16, speedMult: 1.22, goldMult: 1.10, startGold: 90,  startWisp: 4, bossTime: 65 }
+  hell:      { label: 'HELL',      color: '#f43f5e', hpMult: 2.40, armorAdd: 12,  speedMult: 1.14, goldMult: 1.05, startGold: 100, startWisp: 4, bossTime: 75 },
+  nightmare: { label: 'NIGHTMARE', color: '#c084fc', hpMult: 3.80, armorAdd: 24, speedMult: 1.22, goldMult: 1.10, startGold: 90,  startWisp: 4, bossTime: 65 }
 };
 
 let uidCounter = 1;
@@ -2280,16 +2291,16 @@ function getHero3DProfile(key, def) {
     return Object.assign(p, { hairCol: '#1e1b4b', hairType: 'long_wild', bangStyle: 'center', outfitCol: '#991b1b', trimCol: '#4ade80', headbandStyle: 'leaf_red', cloakType: 'armor', backProp: 'mokuton', auraColor: '#4ade80', auraStyle: 'flame' });
   }
 
-  // [인주력 1~7미]
+  // [인주력 & 미수 1~9미]
   if (k.startsWith('j_') && k.includes('tail')) {
     const tNum = parseInt(k.split('_')[1]) || 1;
-    const jColors = ['#f59e0b', '#38bdf8', '#2dd4bf', '#ef4444', '#f8fafc', '#67e8f9', '#4ade80'];
+    const jColors = ['#f59e0b', '#38bdf8', '#2dd4bf', '#ef4444', '#f8fafc', '#67e8f9', '#4ade80', '#a855f7', '#fb923c'];
     p.tails = tNum;
     p.hasChakraShroud = true;
-    p.gateColor = jColors[(tNum - 1) % 7];
+    p.gateColor = jColors[(tNum - 1) % 9];
     p.trimCol = p.gateColor;
     p.auraColor = p.gateColor;
-    p.auraStyle = 'flame';
+    p.auraStyle = tNum >= 8 ? 'divine' : 'flame';
     if (tNum === 1) Object.assign(p, { hairCol: '#991b1b', hairType: 'short', skinCol: '#fde68a', outfitCol: '#7f1d1d', eyeCol: '#2dd4bf', faceExtra: 'gaara_ai', headbandStyle: 'none', backProp: 'gourd' });
     else if (tNum === 2) Object.assign(p, { isFemale: true, hairCol: '#fde047', hairType: 'ponytail', outfitCol: '#1e3a8a', eyeCol: '#38bdf8', headbandStyle: 'cloud' });
     else if (tNum === 3) Object.assign(p, { hairCol: '#cbd5e1', hairType: 'bob', outfitCol: '#15803d', eyeCol: '#f472b6', headbandStyle: 'mist', handProp: 'hook', armPose: 'staff' });
@@ -2297,6 +2308,8 @@ function getHero3DProfile(key, def) {
     else if (tNum === 5) Object.assign(p, { chestScale: 1.18, hairCol: '#f8fafc', outfitCol: '#b91c1c', faceExtra: 'han_mask', headbandStyle: 'none' });
     else if (tNum === 6) Object.assign(p, { hairCol: '#090d16', hairType: 'long', bangStyle: 'side', outfitCol: '#38bdf8', headbandStyle: 'none', cloakType: 'rikudo', handProp: 'pipe' });
     else if (tNum === 7) Object.assign(p, { isFemale: true, hairCol: '#34d399', hairType: 'bob', outfitCol: '#f8fafc', eyeCol: '#f97316', headbandStyle: 'none', backProp: 'insect_wings' });
+    else if (tNum === 8) Object.assign(p, { chestScale: 1.25, hairCol: '#fef9c3', hairType: 'spiky', skinCol: '#92400e', outfitCol: '#f8fafc', trimCol: '#a855f7', faceExtra: 'glasses', headbandStyle: 'cloud', handProp: 'dual_swords', armPose: 'sword' });
+    else if (tNum === 9) Object.assign(p, { chestScale: 1.32, hairCol: '#f97316', hairType: 'naruto_spiky', bangStyle: 'naruto', skinCol: '#ea580c', outfitCol: '#f59e0b', pantsCol: '#ea580c', eyeCol: '#ef4444', eyeType: 'kyuubi', faceExtra: 'whiskers', headbandStyle: 'none', armPose: 'fist' });
     return p;
   }
 
@@ -2482,6 +2495,96 @@ function getHero3DProfile(key, def) {
       cloakType: 'kcm', backProp: 'majestic_wings', handProp: 'majestic_swords', armPose: 'sword',
       hasSusanoo: true, susanooCol: '#a855f7', tails: 9, hasChakraShroud: true, hasGudodama: true,
       auraColor: '#e879f9', auraStyle: 'divine'
+    });
+  }
+  if (k === 'h_konan') {
+    // 코난(신의 사자): 남색 보브컷 + 종이 꽃 머리장식 + 아카츠키 망토 + 순백의 천사 종이 날개
+    return Object.assign(p, {
+      isFemale: true,
+      hairCol: '#312e81', hairType: 'bob', bangStyle: 'center',
+      outfitCol: '#0f172a', pantsCol: '#090d16', trimCol: '#f8fafc',
+      eyeCol: '#f59e0b', headbandStyle: 'none',
+      cloakType: 'akatsuki', backProp: 'majestic_wings', auraColor: '#f8fafc', auraStyle: 'flame'
+    });
+  }
+  if (k === 'h_hiruzen') {
+    // 3대 호카게 히루젠: 호카게 망토 + 검은 전투복 + 거대 금강여의봉
+    return Object.assign(p, {
+      hairCol: '#cbd5e1', hairType: 'short', bangStyle: 'center',
+      outfitCol: '#f8fafc', pantsCol: '#111827', trimCol: '#ef4444',
+      eyeCol: '#0f172a', headbandStyle: 'leaf_red',
+      cloakType: 'hokage', handProp: 'staff', armPose: 'staff', auraColor: '#f97316', auraStyle: 'flame'
+    });
+  }
+  if (k === 'shisui_l') {
+    // 우치하 시스이: 곱슬 흑발 + 우치하 하이칼라 의상 + 만화경 사륜안 + 에메랄드 초록 스사노오 + 닌자도
+    return Object.assign(p, {
+      hairCol: '#090d16', hairType: 'tobi_spiky', bangStyle: 'naruto',
+      outfitCol: '#1e293b', pantsCol: '#111827', trimCol: '#22c55e',
+      eyeCol: '#ef4444', eyeType: 'sharingan', headbandStyle: 'leaf_blue',
+      cloakType: 'uchiha', hasSusanoo: true, susanooCol: '#22c55e', handProp: 'sword', armPose: 'sword',
+      auraColor: '#22c55e', auraStyle: 'flame'
+    });
+  }
+  if (k === 'pain_tendo_l') {
+    // 페인 천도: 주황색 삐침머리 + 윤회안 + 피어싱 + 아카츠키 망토
+    return Object.assign(p, {
+      hairCol: '#f97316', hairType: 'naruto_spiky', bangStyle: 'naruto',
+      skinCol: '#fed7aa', outfitCol: '#0f172a', pantsCol: '#090d16', trimCol: '#c084fc',
+      eyeCol: '#c084fc', eyeType: 'rinnegan', headbandStyle: 'rogue',
+      cloakType: 'akatsuki', armPose: 'kabuki', auraColor: '#c084fc', auraStyle: 'flame'
+    });
+  }
+  if (k === 'raikage_ay') {
+    // 4대 라이카게 에이: 근육질 체형 + 금발 올백 + 황금 벨트 + 눈부신 뇌둔 차크라 오라
+    return Object.assign(p, {
+      chestScale: 1.38,
+      hairCol: '#fef08a', hairType: 'spiky', bangStyle: 'none',
+      skinCol: '#b45309', outfitCol: '#1e293b', pantsCol: '#1e293b', trimCol: '#38bdf8',
+      eyeCol: '#38bdf8', headbandStyle: 'none',
+      armPose: 'fist', auraColor: '#38bdf8', auraStyle: 'divine'
+    });
+  }
+  if (k === 'inf_kakashi') {
+    // 인피니티 양눈 만화경 카카시: 은발 + 상급닌자 조끼 + 하늘빛 완전체 스사노오 + 카무이 뇌절
+    return Object.assign(p, {
+      hairCol: '#f8fafc', hairType: 'kakashi_tilt', bangStyle: 'kakashi',
+      outfitCol: '#1e293b', pantsCol: '#1e293b', trimCol: '#38bdf8',
+      eyeCol: '#ef4444', eyeType: 'sharingan', faceExtra: 'mask', headbandStyle: 'none',
+      cloakType: 'vest', hasSusanoo: true, susanooCol: '#38bdf8', handProp: 'sword', armPose: 'sword',
+      auraColor: '#38bdf8', auraStyle: 'divine'
+    });
+  }
+  if (k === 'ruin_juubi') {
+    // 파멸: 십미 (1~9미 집결): 거대 괴수 체격 + 윤회사륜안 + 9개 이상의 웅장한 차크라 꼬리 + 구도옥
+    return Object.assign(p, {
+      chestScale: 1.48,
+      hairCol: '#78350f', hairType: 'long_wild', bangStyle: 'none',
+      skinCol: '#a8a29e', outfitCol: '#57534e', pantsCol: '#44403c', trimCol: '#e879f9',
+      eyeCol: '#ef4444', eyeType: 'rinnegan', headbandStyle: 'none',
+      tails: 9, gateColor: '#e879f9', hasChakraShroud: true, hasGudodama: true,
+      armPose: 'fist', auraColor: '#e879f9', auraStyle: 'divine'
+    });
+  }
+  if (k === 'ruin_juubidara') {
+    // 파멸: 육도 마다라(윤회안): 백발 + 육도 흰 로브 + 구도옥 5연성 + 검정 석장 + 자줏빛 윤묘 오라
+    return Object.assign(p, {
+      hairCol: '#f8fafc', hairType: 'long_wild', bangStyle: 'sasuke',
+      skinCol: '#f1f5f9', outfitCol: '#f8fafc', pantsCol: '#090d16', trimCol: '#a855f7',
+      eyeCol: '#c084fc', eyeType: 'rinnegan', headbandStyle: 'none',
+      cloakType: 'rikudo', hasGudodama: true, handProp: 'staff', armPose: 'staff',
+      auraColor: '#a855f7', auraStyle: 'divine'
+    });
+  }
+  if (k === 'creation_kaguya') {
+    // 창조: 오오츠츠키 카구야: 초장발 백발 + 토끼 뿔 + 백안 & 이마 윤회사륜안 + 순백의 십미 로브 + 구도옥
+    return Object.assign(p, {
+      isFemale: true,
+      hairCol: '#f8fafc', hairType: 'long', bangStyle: 'hime',
+      skinCol: '#ffffff', outfitCol: '#f8fafc', pantsCol: '#f1f5f9', trimCol: '#fde047',
+      eyeCol: '#f3e8ff', eyeType: 'byakugan', headbandStyle: 'none',
+      cloakType: 'rikudo', hasGudodama: true, backProp: 'majestic_wings',
+      armPose: 'kabuki', auraColor: '#fde047', auraStyle: 'divine'
     });
   }
 
@@ -4029,7 +4132,7 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
   }
 
   // [B] 치도리 / 뇌절 / 윤회안 전격: 시전자 손끝에서 적까지 얇게 지지직거리며 뻗는 직격 전격 체인!
-  if (pType.includes('chidori') || pType.includes('raikiri') || pType.includes('lightning')) {
+  if (pType.includes('chidori') || pType.includes('raikiri') || pType.includes('lightning') || pType.includes('liger_bomb')) {
     const lCol = pType.includes('dark') ? 0xc084fc : 0x38bdf8;
     const bolt1 = createJaggedLightningBolt(startPos, endPos, lCol, 0.85 * tierScale, 12, 3);
     const bolt2 = createJaggedLightningBolt(startPos, endPos, 0xffffff, 0.45 * tierScale, 16, 1);
@@ -4102,7 +4205,7 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
   let spinY = 0;
   let spinZ = 0;
 
-  if (pType.includes('rasenshuriken') || pType.includes('ashura') || pType.includes('bijuu_shuriken')) {
+  if (pType.includes('rasenshuriken') || pType.includes('ashura') || pType.includes('bijuu_shuriken') || pType.includes('paper_shuriken')) {
     // 풍둔 나선수리검 / 아수라 구도옥 수리검: 중앙 나선 구체 + 4방향 면도날 풍둔 날개 (초고속 회전)
     jutsuColor = new THREE.Color(pType.includes('ashura') ? 0xfde047 : 0x38bdf8);
     impactStyle = 'vortex';
@@ -4138,7 +4241,7 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
       orbit.rotation.set(r * 1.05, r * 0.8, 0);
       projGroup.add(orbit);
     }
-  } else if (pType.includes('fire') || pType.includes('flame') || pType.includes('lava') || pType.includes('asakujaku') || pType.includes('c3') || pType.includes('clay')) {
+  } else if (pType.includes('fire') || pType.includes('flame') || pType.includes('lava') || pType.includes('asakujaku') || pType.includes('c3') || pType.includes('clay') || pType.includes('five_elements')) {
     // 화둔 호화구 / 용둔 / 아침 공작: 불꽃 나선 리본과 뾰족한 화염 유선형
     jutsuColor = new THREE.Color(pType.includes('blue') ? 0x38bdf8 : 0xf97316);
     impactStyle = 'fire';
@@ -4157,7 +4260,7 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
     const slashInner = createCrescentSlashMesh(10.5 * tierScale, 1.5, 0xffffff);
     slashInner.position.z = 1.5;
     projGroup.add(slashOuter, slashInner);
-  } else if (pType.includes('arrow') || pType.includes('spear') || pType.includes('needles') || pType.includes('kunai')) {
+  } else if (pType.includes('arrow') || pType.includes('spear') || pType.includes('needles') || pType.includes('kunai') || pType.includes('ash_bones')) {
     // 스사노오 화살 / 모래 창 / 비뢰신 쿠나이 / 독침: 길고 날카로운 직선 투창
     jutsuColor = new THREE.Color(pType.includes('susanoo') || pType.includes('kagutsuchi') ? 0xa855f7 : (pType.includes('sand') ? 0xd97706 : 0xfacc15));
     impactStyle = 'pierce';
@@ -4180,7 +4283,7 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
     spike2.rotation.z = Math.PI / 3;
     const rim = new THREE.Mesh(new THREE.OctahedronGeometry(8.2 * tierScale, 0), new THREE.MeshBasicMaterial({ color: 0xdc2626, wireframe: true }));
     projGroup.add(spike1, spike2, rim);
-  } else if (pType.includes('bijuu') || pType.includes('truth_seeker') || pType.includes('chibaku') || pType.includes('kamui')) {
+  } else if (pType.includes('bijuu') || pType.includes('truth_seeker') || pType.includes('chibaku') || pType.includes('kamui') || pType.includes('shinra_tensei') || pType.includes('ten_tails') || pType.includes('kotoamatsukami')) {
     // 미수옥 / 구도옥 / 지폭천성 / 카무이: 압축된 고밀도 흑구 + 뒤틀리는 시공간 링
     jutsuColor = new THREE.Color(pType.includes('bijuu') ? 0xf97316 : 0xa855f7);
     impactStyle = 'gravity';
