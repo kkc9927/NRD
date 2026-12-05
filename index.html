@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>나루토 랜덤 디펜스 8.x — Jinchuriki & Tailed Beasts 1~9 + Samehada Kisame (v39)</title>
+<title>나루토 랜덤 디펜스 8.x — Full Bijuu Monster Motion & 93-Unit Canonical Edition (v46)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
@@ -972,7 +972,7 @@ const UNITS = {
   creation_majestic: { projType: 'majestic_bijuu_sword', name: '창조: 위장 스사노오', grade: 'creation', atk: 88000, spd: 2.2, range: 999, skill: 'aoe', fx: 'majestic', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'buff'], desc: '나루토×사스케 궁극 합체 · [맵 전체] 모든 특수능력 발동', icon: '👑', woodCost: 4, recipe: { inf_naruto: 1, inf_sasuke: 1 } },
   ruin_juubi:        { projType: 'ten_tails_cataclysm', name: '파멸: 십미 (1~9미 집결)', grade: 'ruin', atk: 74000, spd: 1.9, range: 999, skill: 'aoe', fx: 'bijuu', passives: ['global', 'aoe', 'armor', 'slow', 'stun', 'crit'], desc: '1미 수학~9미 구라마 완전 집결 · [맵 전체 사거리] 천변지이 & 미수옥 연사', icon: '👁️‍🗨️', woodCost: 3, recipe: { b_1tail: 1, b_2tail: 1, b_3tail: 1, b_4tail: 1, b_5tail: 1, b_6tail: 1, b_7tail: 1, b_8tail: 1, b_9tail: 1 } },
   ruin_juubidara:    { projType: 'limbo_tsukuyomi', name: '파멸: 육도 마다라(윤회안)', grade: 'ruin', atk: 62000, spd: 2.0, range: 999, skill: 'stun', fx: 'meteor', passives: ['global', 'aoe', 'armor', 'stun', 'slow', 'crit'], desc: '무한 츠쿠요미 & 윤묘 변옥 · [맵 전체 사거리] 절대 속박 & 운석 섬멸', icon: '🌕', woodCost: 3, recipe: { inf_madara: 1, pain_tendo_l: 1 } },
-  creation_kaguya:   { projType: 'all_killing_ash_bones', name: '창조: 오오츠츠키 카구야', grade: 'creation', atk: 96000, spd: 2.15, range: 999, skill: 'aoe', fx: 'gravity', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'slow'], desc: '차크라의 시조 · [맵 전체 사거리] 공살의 회골 & 팽창 구도옥', icon: '🐇', woodCost: 4, recipe: { ruin_juubi: 1, inf_kakashi: 1 } }
+  creation_kaguya:   { projType: 'all_killing_ash_bones', name: '창조: 오오츠츠키 카구야', grade: 'creation', atk: 115000, spd: 2.15, range: 999, skill: 'aoe', fx: 'gravity', passives: ['global', 'aoe', 'armor', 'dot', 'stun', 'crit', 'slow'], desc: '차크라의 시조 · [맵 전체 사거리] 공살의 회골 & 팽창 구도옥', icon: '🐇', woodCost: 4, recipe: { ruin_juubi: 1, inf_kakashi: 1 } }
 };
 
 const NORMAL_POOL = ['naruto', 'sasuke', 'sakura', 'kabuto', 'karin', 'anbu', 'sasori_n', 'sai', 'yamato'];
@@ -2393,7 +2393,7 @@ function getHero3DProfile(key, def) {
     return Object.assign(p, {
       hairCol: '#dc2626', hairType: 'long_wild', bangStyle: 'side',
       skinCol: '#e2e8f0', outfitCol: '#0f172a', pantsCol: '#090d16', trimCol: '#c084fc',
-      eyeCol: '#c084fc', eyeType: 'rinnegan', headbandStyle: 'rogue',
+      eyeCol: '#c084fc', eyeType: 'rinnegan', faceExtra: 'pain_piercings', headbandStyle: 'rogue',
       cloakType: 'akatsuki', handProp: 'staff', armPose: 'staff', auraColor: '#c084fc', auraStyle: 'flame'
     });
   }
@@ -2402,7 +2402,17 @@ function getHero3DProfile(key, def) {
       hairCol: '#090d16', hairType: 'tobi_spiky', bangStyle: 'none',
       outfitCol: '#090d16', pantsCol: '#090d16', trimCol: '#ef4444',
       eyeCol: '#ef4444', eyeType: 'sharingan', faceExtra: 'tobi_mask', headbandStyle: 'none',
-      cloakType: 'akatsuki', armPose: 'kabuki', auraColor: '#ef4444', auraStyle: 'flame'
+      cloakType: 'akatsuki', handProp: 'gunbai', armPose: 'staff', auraColor: '#ef4444', auraStyle: 'flame'
+    });
+  }
+  if (k === 'sannin_trio') {
+    return Object.assign(p, {
+      chestScale: 1.22,
+      hairCol: '#f8fafc', hairType: 'jiraiya_mane', bangStyle: 'jiraiya',
+      outfitCol: '#991b1b', pantsCol: '#1e1b4b', trimCol: '#facc15',
+      eyeCol: '#eab308', faceExtra: 'jiraiya_lines', headbandStyle: 'horn',
+      cloakType: 'jiraiya_haori', backProp: 'sannin_orbs', handProp: 'rasengan', armPose: 'kabuki',
+      auraColor: '#facc15', auraStyle: 'divine'
     });
   }
   if (k === 'naruto_sage') {
@@ -2410,7 +2420,7 @@ function getHero3DProfile(key, def) {
     return Object.assign(p, {
       hairCol: '#facc15', hairType: 'naruto_spiky', bangStyle: 'naruto',
       outfitCol: '#991b1b', pantsCol: '#ea580c', trimCol: '#090d16',
-      eyeCol: '#eab308', eyeType: 'sage', faceExtra: 'whiskers', headbandStyle: 'leaf_blue',
+      eyeCol: '#eab308', eyeType: 'sage', faceExtra: 'sage_eyes', headbandStyle: 'leaf_blue',
       cloakType: 'sage_coat', backProp: 'scroll', handProp: 'rasenshuriken', armPose: 'ready',
       auraColor: '#fb923c', auraStyle: 'flame'
     });
@@ -2466,6 +2476,16 @@ function getHero3DProfile(key, def) {
       outfitCol: '#312e81', pantsCol: '#1e1b4b', trimCol: '#c084fc',
       eyeCol: '#c084fc', eyeType: 'rinnegan', headbandStyle: 'none',
       cloakType: 'taka_robe', hasSusanoo: true, susanooCol: '#a855f7', handProp: 'sword', armPose: 'sword',
+      auraColor: '#c084fc', auraStyle: 'divine'
+    });
+  }
+  if (k === 'obito_10tail') {
+    // 십미 인주력 오비토: 백발 삐침머리 + 육도 흰 로브 + 구도옥 5연성 + 눈부신 보라·백색 선술 오라 + 누노보코의 검
+    return Object.assign(p, {
+      hairCol: '#f8fafc', hairType: 'tobi_spiky', bangStyle: 'none',
+      skinCol: '#f1f5f9', outfitCol: '#f8fafc', pantsCol: '#090d16', trimCol: '#a855f7',
+      eyeCol: '#c084fc', eyeType: 'rinnegan', faceExtra: 'cursed_mark', headbandStyle: 'none',
+      cloakType: 'rikudo', hasGudodama: true, handProp: 'sword', armPose: 'sword',
       auraColor: '#c084fc', auraStyle: 'divine'
     });
   }
@@ -2577,7 +2597,7 @@ function getHero3DProfile(key, def) {
     return Object.assign(p, {
       hairCol: '#f97316', hairType: 'naruto_spiky', bangStyle: 'naruto',
       skinCol: '#fed7aa', outfitCol: '#0f172a', pantsCol: '#090d16', trimCol: '#c084fc',
-      eyeCol: '#c084fc', eyeType: 'rinnegan', headbandStyle: 'rogue',
+      eyeCol: '#c084fc', eyeType: 'rinnegan', faceExtra: 'pain_piercings', headbandStyle: 'rogue',
       cloakType: 'akatsuki', armPose: 'kabuki', auraColor: '#c084fc', auraStyle: 'flame'
     });
   }
@@ -2775,29 +2795,804 @@ function buildDetailedWing3D(side, style, colorHex) {
   return wingGroup;
 }
 
+function monsterBaseScaleOf(key) {
+  return key === 'ruin_juubi' ? 1.58 : 1.38;
+}
+function createBijuuMonster3DMesh(u) {
+  const k = u.key.toLowerCase();
+  const def = UNITS[u.key];
+  const gCol = GRADES[def.grade].color;
+  const order = GRADES[def.grade].order;
+  const root = new THREE.Group();
+
+  // 1) 거대 괴수용 웅장한 봉인 마법진 좌대
+  const pedGeo = new THREE.CylinderGeometry(22.5, 25.5, 4.8, 36);
+  const pedMat = new THREE.MeshStandardMaterial({
+    color: 0x090d16,
+    emissive: hexToThreeColor(gCol),
+    emissiveIntensity: 0.55,
+    roughness: 0.25,
+    metalness: 0.8
+  });
+  const ped = new THREE.Mesh(pedGeo, pedMat);
+  ped.position.y = 2.4;
+  root.add(ped);
+
+  const rimGeo = new THREE.TorusGeometry(23.8, 0.9, 10, 48);
+  rimGeo.rotateX(Math.PI / 2);
+  const rimMesh = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: hexToThreeColor(gCol) }));
+  rimMesh.position.y = 4.9;
+  root.add(rimMesh);
+
+  const holoRingGeo = new THREE.TorusGeometry(27.5, 0.95, 10, 48);
+  holoRingGeo.rotateX(Math.PI / 2);
+  const holoRing = new THREE.Mesh(holoRingGeo, new THREE.MeshBasicMaterial({ color: hexToThreeColor(gCol), transparent: true, opacity: 0.85 }));
+  holoRing.position.y = 6.2;
+  root.add(holoRing);
+
+  // 2) 거대 괴수 본체 그룹 (일반 닌자보다 1.38배 ~ 1.65배 압도적 체격!)
+  const isJuubi = (k === 'ruin_juubi');
+  const monsterScale = isJuubi ? 1.58 : 1.38;
+  const bodyGroup = new THREE.Group();
+  bodyGroup.position.y = 5.0;
+  bodyGroup.scale.set(monsterScale, monsterScale, monsterScale);
+  root.add(bodyGroup);
+
+  // 애니메이션용 더미 우완 피벗 (draw 루프 호환)
+  const rightArmPivot = new THREE.Group();
+  rightArmPivot.position.set(10, 20, 2);
+  bodyGroup.add(rightArmPivot);
+
+  const flowingTails = [];
+  const darkMat = makeAnimeToonMat(0x0f172a);
+  const whiteMat = makeAnimeToonMat(0xf8fafc);
+
+  // 꼬리 추가 헬퍼
+  function attachMonsterTails(count, length, thickness, colorHex, yPos = 12, zPos = -7) {
+    const tCol = hexToThreeColor(colorHex);
+    const anchor = new THREE.Group();
+    anchor.position.set(0, yPos, zPos);
+    bodyGroup.add(anchor);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(thickness * 1.1, 12, 12), new THREE.MeshBasicMaterial({ color: tCol }));
+    anchor.add(core);
+    for (let t = 0; t < count; t++) {
+      const spread = count === 1 ? 0 : (t - (count - 1) / 2) / ((count - 1) / 2);
+      const tObj = buildVolumetricChakraTail3D(length, thickness, tCol, t * 0.6, spread);
+      tObj.pivot.rotation.x = -0.62 - Math.abs(spread) * 0.1;
+      tObj.pivot.rotation.z = -spread * 0.98;
+      anchor.add(tObj.pivot);
+      flowingTails.push(tObj);
+    }
+  }
+
+  // 송곳니 & 발톱 헬퍼
+  function addFangsAndEyes(headGroup, eyeColHex, eyeType = 'beast', fangScale = 1.0, zOffset = 6.2, yOffset = 0) {
+    const eyeMat = new THREE.MeshBasicMaterial({ color: hexToThreeColor(eyeColHex) });
+    for (let side of [-1, 1]) {
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 12), new THREE.MeshBasicMaterial({ color: eyeType === 'black_gold' ? 0x090d16 : 0xffffff }));
+      sclera.scale.set(1.3, 0.85, 0.6);
+      sclera.position.set(side * 2.5, yOffset + 1.0, zOffset);
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.85, 10, 10), eyeMat);
+      pupil.scale.set(eyeType === 'slit' ? 0.35 : 1.0, 1.1, 0.7);
+      pupil.position.set(side * 2.5, yOffset + 1.0, zOffset + 0.55);
+      headGroup.add(sclera, pupil);
+
+      // 날카로운 송곳니
+      const fang = new THREE.Mesh(new THREE.ConeGeometry(0.65 * fangScale, 2.4 * fangScale, 6), whiteMat);
+      fang.rotation.x = Math.PI;
+      fang.position.set(side * 1.8, yOffset - 2.2, zOffset + 0.4);
+      headGroup.add(fang);
+    }
+  }
+
+  if (k === 'b_1tail') {
+    // [1미 수학 (이치비)] - 통통한 황토색 모래 너구리 괴수 + 전신 주인 문양 + 거대 1개 모래 꼬리!
+    const sandMat = makeAnimeToonMat(0xd97706);
+    const bellyMat = makeAnimeToonMat(0xfde68a);
+    const sealMat = new THREE.MeshBasicMaterial({ color: 0x312e81 });
+
+    // 거대 둥근 몸통 & 배
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(11.5, 22, 20), sandMat);
+    belly.scale.set(1.15, 1.18, 1.05);
+    belly.position.y = 14;
+    addToonOutline(belly, 1.05);
+    const frontBelly = new THREE.Mesh(new THREE.SphereGeometry(9.2, 18, 18), bellyMat);
+    frontBelly.position.set(0, 13.5, 3.8);
+    bodyGroup.add(belly, frontBelly);
+
+    // 몸통 주인(저주) 문양 띠
+    for (let r = 0; r < 2; r++) {
+      const mark = new THREE.Mesh(new THREE.TorusGeometry(11.4, 0.7, 8, 24), sealMat);
+      mark.rotation.x = Math.PI / 2;
+      mark.position.y = 11 + r * 6;
+      bodyGroup.add(mark);
+    }
+
+    // 굵은 너구리 팔다리
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 2.6, 11, 14), sandMat);
+      arm.position.set(side * 11.5, 17, 3);
+      arm.rotation.z = side * 0.55;
+      arm.rotation.x = -0.4;
+      addToonOutline(arm, 1.06);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.2, 8, 14), sandMat);
+      leg.position.set(side * 6.5, 4, 2);
+      addToonOutline(leg, 1.06);
+      bodyGroup.add(arm, leg);
+    }
+
+    // 너구리 머리 + 뾰족한 귀 + 주둥이
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 27.5, 2.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(7.2, 20, 20), sandMat);
+    head.scale.set(1.12, 0.95, 1.05);
+    addToonOutline(head, 1.05);
+    const snout = new THREE.Mesh(new THREE.ConeGeometry(3.6, 6.0, 12), bellyMat);
+    snout.rotation.x = Math.PI / 2;
+    snout.position.set(0, -1.2, 7.2);
+    headGrp.add(head, snout);
+    for (let side of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(2.4, 5.5, 8), sandMat);
+      ear.position.set(side * 5.2, 6.5, 0);
+      ear.rotation.z = -side * 0.45;
+      addToonOutline(ear, 1.06);
+      headGrp.add(ear);
+    }
+    addFangsAndEyes(headGrp, '#facc15', 'black_gold', 1.2, 6.8, 0.5);
+    bodyGroup.add(headGrp);
+
+    // 거대 1미 모래 꼬리
+    attachMonsterTails(1, 42, 6.2, '#f59e0b', 11, -9);
+
+  } else if (k === 'b_2tail') {
+    // [2미 마타타비 (니비)] - 날렵한 검은색·푸른 영혼 불꽃 쌍꼬리 고양이 괴수!
+    const catBodyMat = makeAnimeToonMat(0x090d16, 0x0284c7, 0.55);
+    const blueFlameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+
+    // 날렵한 표범/고양이 상체 + 4족/반직립 근육질 체형
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 5.5, 18, 18), catBodyMat);
+    torso.position.set(0, 15, 0);
+    torso.rotation.x = 0.22;
+    addToonOutline(torso, 1.05);
+    bodyGroup.add(torso);
+
+    // 몸 전체에서 타오르는 푸른 영혼 불꽃 갈기
+    for (let f = 0; f < 6; f++) {
+      const ang = (f / 6) * Math.PI * 2;
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(2.6, 11, 8), blueFlameMat);
+      flame.position.set(Math.cos(ang) * 6.5, 19, Math.sin(ang) * 5.5);
+      flame.rotation.z = -Math.cos(ang) * 0.4;
+      bodyGroup.add(flame);
+    }
+
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 1.7, 13, 12), catBodyMat);
+      arm.position.set(side * 7.8, 16, 4.5);
+      arm.rotation.x = -0.65;
+      addToonOutline(arm, 1.06);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 1.9, 10, 12), catBodyMat);
+      leg.position.set(side * 5.2, 5, -1);
+      addToonOutline(leg, 1.06);
+      bodyGroup.add(arm, leg);
+    }
+
+    // 날카로운 고양이 머리 + 큰 쫑긋 귀 + 오드아이(황금/에메랄드)
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 26.5, 4.2);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(6.0, 20, 20), catBodyMat);
+    head.scale.set(1.12, 0.92, 1.08);
+    addToonOutline(head, 1.05);
+    headGrp.add(head);
+    for (let side of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(2.4, 7.2, 6), catBodyMat);
+      ear.position.set(side * 4.5, 6.4, -0.5);
+      ear.rotation.z = -side * 0.25;
+      addToonOutline(ear, 1.06);
+      headGrp.add(ear);
+    }
+    addFangsAndEyes(headGrp, '#facc15', 'slit', 1.35, 5.6, 0);
+    bodyGroup.add(headGrp);
+
+    // 푸른 불꽃 쌍꼬리 2개
+    attachMonsterTails(2, 40, 4.6, '#38bdf8', 11, -7);
+
+  } else if (k === 'b_3tail') {
+    // [3미 이소부 (산비)] - 거대한 가시 등껍질 바다거북 괴수 + 산호 뿔 + 3개의 새우/거북 꼬리!
+    const shellMat = makeAnimeToonMat(0x134e4a);
+    const skinMat = makeAnimeToonMat(0x5eead4);
+    const spikeMat = makeAnimeToonMat(0xf8fafc);
+
+    // 거대 돔형 등껍질
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(13.5, 22, 18), shellMat);
+    shell.scale.set(1.15, 0.85, 1.25);
+    shell.position.set(0, 14, -1);
+    addToonOutline(shell, 1.05);
+    bodyGroup.add(shell);
+
+    // 등껍질 위 솟아난 거대 흰색 가시 돌기들
+    for (let r = 0; r < 2; r++) {
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const rad = r === 0 ? 5.5 : 10.5;
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(1.8, 7.5, 7), spikeMat);
+        sp.position.set(Math.cos(ang) * rad, 22 - r * 3, Math.sin(ang) * rad - 1);
+        sp.rotation.z = -Math.cos(ang) * 0.35;
+        sp.rotation.x = Math.sin(ang) * 0.35;
+        addToonOutline(sp, 1.06);
+        bodyGroup.add(sp);
+      }
+    }
+
+    // 4개의 두꺼운 거북 지느러미 다리
+    for (let sx of [-1, 1]) {
+      for (let sz of [-1, 1]) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 8.5), skinMat);
+        fin.position.set(sx * 12, 4.5, sz * 7);
+        fin.rotation.y = sx * sz * 0.4;
+        addToonOutline(fin, 1.06);
+        bodyGroup.add(fin);
+      }
+    }
+
+    // 갑각류 머리 + 산호 뿔
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 14, 15.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(5.8, 18, 18), skinMat);
+    head.scale.set(1.1, 0.85, 1.2);
+    addToonOutline(head, 1.05);
+    headGrp.add(head);
+    for (let side of [-1, 1]) {
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(1.5, 6.5, 6), spikeMat);
+      horn.position.set(side * 3.5, 4.5, 1);
+      horn.rotation.x = 0.5;
+      headGrp.add(horn);
+    }
+    addFangsAndEyes(headGrp, '#ef4444', 'beast', 1.1, 5.8, 0);
+    bodyGroup.add(headGrp);
+
+    attachMonsterTails(3, 38, 4.4, '#2dd4bf', 11, -14);
+
+  } else if (k === 'b_4tail') {
+    // [4미 손오공 (욘비)] - 근육질 진홍빛 화염 고릴라 대왕 + 황금 왕관 뿔 + 4개의 용암 꼬리!
+    const apeFurMat = makeAnimeToonMat(0xb91c1c);
+    const apeSkinMat = makeAnimeToonMat(0x451a03);
+    const goldHornMat = makeAnimeToonMat(0xfacc15);
+
+    // 거대 역삼각형 고릴라 흉곽
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(11.5, 22, 18), apeFurMat);
+    chest.scale.set(1.22, 1.05, 0.95);
+    chest.position.set(0, 18, 0);
+    addToonOutline(chest, 1.05);
+    bodyGroup.add(chest);
+
+    // 땅을 짚는 거대한 고릴라 양팔(너클 워킹 포즈) & 짧은 다리
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.4, 17, 14), apeFurMat);
+      arm.position.set(side * 12.5, 11, 3.5);
+      arm.rotation.z = side * 0.25;
+      arm.rotation.x = -0.35;
+      addToonOutline(arm, 1.05);
+      const fist = new THREE.Mesh(new THREE.SphereGeometry(4.6, 14, 14), apeSkinMat);
+      fist.position.set(side * 13.5, 3.5, 6.5);
+      addToonOutline(fist, 1.06);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.2, 9, 12), apeFurMat);
+      leg.position.set(side * 6.5, 4.5, -2);
+      addToonOutline(leg, 1.06);
+      bodyGroup.add(arm, fist, leg);
+    }
+
+    // 원숭이 왕 머리 + 양옆으로 휘어진 거대 황금 뿔 2개 + 수염
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 28.5, 4.0);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(6.4, 20, 20), apeFurMat);
+    addToonOutline(head, 1.05);
+    const face = new THREE.Mesh(new THREE.SphereGeometry(4.8, 16, 16), apeSkinMat);
+    face.position.set(0, -0.5, 2.5);
+    headGrp.add(head, face);
+    for (let side of [-1, 1]) {
+      const horn = createSculptedHairLock([[side * 4.5, 3, 1], [side * 8.5, 6, 3], [side * 7.5, 10, 6]], 1.6, goldHornMat, true, 0.8);
+      headGrp.add(horn);
+    }
+    addFangsAndEyes(headGrp, '#facc15', 'beast', 1.4, 6.4, 0);
+    bodyGroup.add(headGrp);
+
+    attachMonsterTails(4, 38, 4.2, '#ef4444', 11, -8);
+
+  } else if (k === 'b_5tail') {
+    // [5미 코쿠오 (고비)] - 순백의 근육질 백마·돌고래 하이브리드 괴수 + 5개의 백색 증기 꼬리!
+    const whiteBodyMat = makeAnimeToonMat(0xf8fafc);
+    const hoofMat = makeAnimeToonMat(0x334155);
+
+    // 4족 보행 말 몸통
+    const horseBody = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 6.8, 22, 18), whiteBodyMat);
+    horseBody.rotation.x = Math.PI / 2;
+    horseBody.position.set(0, 14, 0);
+    addToonOutline(horseBody, 1.05);
+    bodyGroup.add(horseBody);
+
+    // 4개의 긴 말 다리 + 발굽
+    for (let sx of [-1, 1]) {
+      for (let sz of [-1, 1]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 1.5, 13, 12), whiteBodyMat);
+        leg.position.set(sx * 4.8, 6.5, sz * 7.5);
+        addToonOutline(leg, 1.06);
+        const hoof = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 2.2, 10), hoofMat);
+        hoof.position.set(sx * 4.8, 1.1, sz * 7.5);
+        bodyGroup.add(leg, hoof);
+      }
+    }
+
+    // 길게 뻗은 백마의 목 + 돌고래형 유선형 머리 + 5개의 뿔
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 6.2, 13, 16), whiteBodyMat);
+    neck.position.set(0, 22, 9.5);
+    neck.rotation.x = 0.45;
+    addToonOutline(neck, 1.05);
+    bodyGroup.add(neck);
+
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 28, 13.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(5.0, 18, 18), whiteBodyMat);
+    head.scale.set(0.85, 0.95, 1.65);
+    addToonOutline(head, 1.05);
+    headGrp.add(head);
+    for (let h = -2; h <= 2; h++) {
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.9, 6.5, 8), whiteBodyMat);
+      horn.position.set(h * 1.4, 4.5, -1);
+      horn.rotation.x = -0.3;
+      horn.rotation.z = -h * 0.22;
+      addToonOutline(horn, 1.06);
+      headGrp.add(horn);
+    }
+    addFangsAndEyes(headGrp, '#2dd4bf', 'beast', 0.8, 7.2, 0);
+    bodyGroup.add(headGrp);
+
+    attachMonsterTails(5, 36, 3.8, '#e2e8f0', 15, -11);
+
+  } else if (k === 'b_6tail') {
+    // [6미 사이켄 (로쿠비)] - 통통하고 반투명한 하늘빛 민달팽이 괴수 + 더듬이 눈 + 6개의 점액 꼬리!
+    const slugMat = makeAnimeToonMat(0x67e8f9, 0x06b6d4, 0.35);
+    const bellyMat = makeAnimeToonMat(0xecfeff);
+
+    // 거대 직립 민달팽이 몸통
+    const slugBody = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 10.5, 24, 20), slugMat);
+    slugBody.position.set(0, 13, 0);
+    addToonOutline(slugBody, 1.05);
+    const slugHead = new THREE.Mesh(new THREE.SphereGeometry(7.6, 20, 20), slugMat);
+    slugHead.position.set(0, 25, 0.5);
+    addToonOutline(slugHead, 1.05);
+    bodyGroup.add(slugBody, slugHead);
+
+    // 짧은 팔 & 민달팽이 더듬이 2쌍
+    for (let side of [-1, 1]) {
+      const stubArm = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 12), bellyMat);
+      stubArm.scale.set(1.4, 0.8, 0.8);
+      stubArm.position.set(side * 8.5, 17, 2);
+      const stalk = createSculptedHairLock([[side * 2.5, 31, 1], [side * 4.5, 37, 3], [side * 5.2, 41, 5]], 1.2, slugMat, true, 0.9);
+      const eyeTip = new THREE.Mesh(new THREE.SphereGeometry(1.5, 10, 10), new THREE.MeshBasicMaterial({ color: 0x0e7490 }));
+      eyeTip.position.set(side * 5.2, 41.2, 5.2);
+      bodyGroup.add(stubArm, stalk, eyeTip);
+    }
+
+    attachMonsterTails(6, 36, 3.8, '#22d3ee', 10, -8);
+
+  } else if (k === 'b_7tail') {
+    // [7미 쵸메이 (나나비)] - 푸른 갑옷 장수풍뎅이 괴수 + 거대 투명 잠자리/풍뎅이 날개 6장 + 1개 꼬리!
+    const beetleMat = makeAnimeToonMat(0x1d4ed8);
+    const armorMat = makeAnimeToonMat(0x1e3a8a);
+
+    const thorax = new THREE.Mesh(new THREE.SphereGeometry(8.5, 20, 18), beetleMat);
+    thorax.scale.set(1.0, 1.25, 0.95);
+    thorax.position.set(0, 17, 0);
+    addToonOutline(thorax, 1.05);
+    const abdomen = new THREE.Mesh(new THREE.SphereGeometry(7.2, 18, 16), armorMat);
+    abdomen.scale.set(0.95, 1.3, 0.95);
+    abdomen.position.set(0, 8, -2);
+    addToonOutline(abdomen, 1.05);
+    bodyGroup.add(thorax, abdomen);
+
+    // 장수풍뎅이 머리 + 거대 두갈래 뿔
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 28, 1.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(5.5, 18, 18), armorMat);
+    addToonOutline(head, 1.05);
+    const bigHorn = createSculptedHairLock([[0, 3, 2], [0, 9, 5], [0, 14, 3]], 1.6, beetleMat, true, 0.7);
+    headGrp.add(head, bigHorn);
+    addFangsAndEyes(headGrp, '#f97316', 'beast', 0.9, 5.2, 0);
+    bodyGroup.add(headGrp);
+
+    // 6장의 웅장한 곤충 날개 + 1개의 중앙 꼬리 (합쳐서 7미!)
+    for (let side of [-1, 1]) {
+      const wMesh = buildDetailedWing3D(side, 'majestic_wings', '#4ade80');
+      wMesh.position.set(0, 22, -4);
+      wMesh.scale.set(1.25, 1.25, 1.25);
+      bodyGroup.add(wMesh);
+    }
+    attachMonsterTails(1, 36, 4.2, '#4ade80', 8, -7);
+
+  } else if (k === 'b_8tail') {
+    // [8미 규키 (하치비)] - 근육질 적갈색 거대 황소 상체 + 부러진 뿔 + 8개의 거대 문어 다리 꼬리!
+    const bullMat = makeAnimeToonMat(0x991b1b);
+    const hornMat = makeAnimeToonMat(0xfef3c7);
+
+    // 우람한 황소 상체
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 8.2, 19, 20), bullMat);
+    torso.position.set(0, 17, 0);
+    addToonOutline(torso, 1.05);
+    bodyGroup.add(torso);
+
+    // 거대한 근육질 양팔
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.0, 15, 14), bullMat);
+      arm.position.set(side * 12.2, 16, 2);
+      arm.rotation.z = side * 0.35;
+      addToonOutline(arm, 1.06);
+      bodyGroup.add(arm);
+    }
+
+    // 황소 머리 + 양옆으로 뻗은 거대 쇠뿔 (오른쪽 뿔은 원작 고증대로 잘린 형태!)
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 29, 2.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(6.8, 20, 20), bullMat);
+    head.scale.set(1.15, 0.95, 1.15);
+    addToonOutline(head, 1.05);
+    headGrp.add(head);
+
+    const leftHorn = createSculptedHairLock([[-5.5, 2, 0], [-10.5, 4, 2], [-12.5, 9, 4]], 1.9, hornMat, true, 0.85);
+    const rightHorn = createSculptedHairLock([[5.5, 2, 0], [8.8, 3.2, 1.5]], 1.9, hornMat, true, 0.85, true);
+    headGrp.add(leftHorn, rightHorn);
+    addFangsAndEyes(headGrp, '#facc15', 'beast', 1.3, 6.8, 0);
+    bodyGroup.add(headGrp);
+
+    // 8개의 굵은 문어 촉수 꼬리!
+    attachMonsterTails(8, 38, 3.6, '#a855f7', 9, -6);
+
+  } else if (k === 'b_9tail') {
+    // [9미 구라마 (큐비)] - 압도적인 주황빛 구미호 괴수 + 뾰족한 여우 귀 + 9개의 거대 화염 꼬리!
+    const foxMat = makeAnimeToonMat(0xf97316, 0xea580c, 0.35);
+    const darkFurMat = makeAnimeToonMat(0x1e1b18);
+
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 7.2, 20, 20), foxMat);
+    torso.position.set(0, 17, 0);
+    addToonOutline(torso, 1.05);
+    bodyGroup.add(torso);
+
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 2.3, 15, 14), foxMat);
+      arm.position.set(side * 10.8, 16, 3);
+      arm.rotation.z = side * 0.32;
+      arm.rotation.x = -0.35;
+      addToonOutline(arm, 1.06);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.6, 10, 12), foxMat);
+      leg.position.set(side * 5.8, 5, 0);
+      addToonOutline(leg, 1.06);
+      bodyGroup.add(arm, leg);
+    }
+
+    // 날카로운 구미호 머리 + 거대한 여우 귀 2개 + 긴 주둥이
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 29.5, 2.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(6.8, 22, 20), foxMat);
+    head.scale.set(1.12, 0.92, 1.15);
+    addToonOutline(head, 1.05);
+    const snout = new THREE.Mesh(new THREE.ConeGeometry(3.5, 7.5, 12), foxMat);
+    snout.rotation.x = Math.PI / 2;
+    snout.position.set(0, -1.2, 7.5);
+    addToonOutline(snout, 1.05);
+    headGrp.add(head, snout);
+    for (let side of [-1, 1]) {
+      const ear = createSculptedHairLock([[side * 3.8, 4.5, -1], [side * 6.5, 12, -3], [side * 8.2, 18, -5]], 2.4, foxMat, true, 0.45);
+      const cheekTuft = createSculptedHairLock([[side * 6.2, -1, 1], [side * 9.5, -2, -1]], 1.8, darkFurMat, true, 0.5);
+      headGrp.add(ear, cheekTuft);
+    }
+    addFangsAndEyes(headGrp, '#ef4444', 'slit', 1.45, 6.6, 0.4);
+    bodyGroup.add(headGrp);
+
+    // 9개의 거대 불꽃 여우꼬리
+    attachMonsterTails(9, 44, 3.9, '#fb923c', 12, -7);
+
+  } else {
+    // [파멸: 십미 (ruin_juubi)] - 기괴하고 압도적인 회갈색 재앙의 신수 + 외눈 윤회사륜안 + 구도옥 + 10개 뿔/촉수 꼬리!
+    const juubiMat = makeAnimeToonMat(0x78716c, 0x581c87, 0.25);
+    const woodSpikeMat = makeAnimeToonMat(0x44403c);
+
+    // 거대 비대칭 괴수 상체
+    const torso = new THREE.Mesh(new THREE.DodecahedronGeometry(12.5, 1), juubiMat);
+    torso.scale.set(1.25, 1.15, 0.95);
+    torso.position.set(0, 17, 0);
+    addToonOutline(torso, 1.05);
+    bodyGroup.add(torso);
+
+    // 등 뒤에서 솟구치는 거목 가지 뿔들
+    for (let s = -2; s <= 2; s++) {
+      const branch = createSculptedHairLock([[s * 3.2, 22, -4], [s * 6.5, 34, -8], [s * 8.2, 44, -10]], 2.1, woodSpikeMat, true, 0.75);
+      bodyGroup.add(branch);
+    }
+
+    // 거대한 팔다리
+    for (let side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 3.0, 18, 14), juubiMat);
+      arm.position.set(side * 13.5, 14, 3);
+      arm.rotation.z = side * 0.35;
+      addToonOutline(arm, 1.05);
+      bodyGroup.add(arm);
+    }
+
+    // 십미의 거대한 외눈(윤회사륜안) 머리!
+    const headGrp = new THREE.Group();
+    headGrp.position.set(0, 29, 3.5);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(7.8, 22, 20), juubiMat);
+    head.scale.set(1.18, 0.95, 1.05);
+    addToonOutline(head, 1.05);
+    // 중앙 거대 윤회사륜안
+    const bigEye = new THREE.Mesh(new THREE.SphereGeometry(3.4, 16, 16), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+    bigEye.scale.set(1.15, 0.85, 0.5);
+    bigEye.position.set(0, 0.8, 7.2);
+    const rinneRing = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.25, 8, 20), new THREE.MeshBasicMaterial({ color: 0x090d16 }));
+    rinneRing.position.set(0, 0.8, 8.85);
+    headGrp.add(head, bigEye, rinneRing);
+    bodyGroup.add(headGrp);
+
+    // 십미 구도옥 6연성
+    const gudodamaGroup = new THREE.Group();
+    gudodamaGroup.position.set(0, 32, -4);
+    const orbMat = new THREE.MeshStandardMaterial({ color: 0x090d16, emissive: 0xe879f9, emissiveIntensity: 0.7, roughness: 0.15, metalness: 0.9 });
+    for (let i = 0; i < 6; i++) {
+      const ang = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.7;
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 14), orbMat);
+      orb.position.set(Math.cos(ang) * 20, Math.sin(ang) * 20, 0);
+      gudodamaGroup.add(orb);
+    }
+    bodyGroup.add(gudodamaGroup);
+
+    attachMonsterTails(9, 46, 4.1, '#e879f9', 11, -8);
+    scene.add(root);
+    return { root, bodyGroup, rightArmPivot, holoRing, susanooGroup: null, flowingTails, gudodamaGroup, auraGroup: null };
+  }
+
+  scene.add(root);
+  return { root, bodyGroup, rightArmPivot, holoRing, susanooGroup: null, flowingTails, gudodamaGroup: null, auraGroup: null, isMonster: true };
+}
+
+function createKaguyaGoddess3DMesh(u) {
+  const root = new THREE.Group();
+  const goldCol = new THREE.Color(0xfde047);
+  const crimsonCol = new THREE.Color(0xf43f5e);
+  const boneWhite = makeAnimeToonMat(0xffffff);
+  const ivoryRobe = makeAnimeToonMat(0xf8fafc, 0xfef08a, 0.18);
+  const darkMat = makeAnimeToonMat(0x090d16);
+
+  // 1) 차크라의 시조 전용 3중 성좌 봉인진 좌대
+  const ped = new THREE.Mesh(
+    new THREE.CylinderGeometry(23.5, 27.0, 5.0, 40),
+    new THREE.MeshStandardMaterial({
+      color: 0x090d16,
+      emissive: 0xfacc15,
+      emissiveIntensity: 0.65,
+      roughness: 0.2,
+      metalness: 0.85
+    })
+  );
+  ped.position.y = 2.5;
+  root.add(ped);
+
+  const rim1 = new THREE.Mesh(
+    new THREE.TorusGeometry(24.8, 0.95, 10, 48).rotateX(Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xfde047 })
+  );
+  rim1.position.y = 5.1;
+
+  const holoRing = new THREE.Mesh(
+    new THREE.TorusGeometry(29.5, 1.0, 10, 48).rotateX(Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.9 })
+  );
+  holoRing.position.y = 6.4;
+  root.add(rim1, holoRing);
+
+  // 2) 공중에 부유하는 여신 본체 그룹 (일반 유닛보다 압도적으로 크고 우아한 체격)
+  const bodyGroup = new THREE.Group();
+  bodyGroup.position.y = 9.5;
+  bodyGroup.scale.set(1.42, 1.42, 1.42);
+  root.add(bodyGroup);
+
+  // 3) 웅장하게 펼쳐지는 순백의 십미 주니히토에(12겹) 여신 로브 & 황금 띠
+  const lowerRobe = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 14.5, 22, 28), ivoryRobe);
+  lowerRobe.position.y = 12;
+  addToonOutline(lowerRobe, 1.05);
+
+  const upperRobe = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 6.2, 11, 24), ivoryRobe);
+  upperRobe.scale.set(1.05, 1.0, 0.88);
+  upperRobe.position.y = 26.5;
+  addToonOutline(upperRobe, 1.05);
+
+  // 목둘레 6개의 검은 곡옥(마가타마) 문양
+  for (let m = -2.5; m <= 2.5; m += 1) {
+    const ang = m * 0.34;
+    const mag = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 10), darkMat);
+    mag.position.set(Math.sin(ang) * 6.8, 29.5, Math.cos(ang) * 5.8);
+    bodyGroup.add(mag);
+  }
+
+  // 거대하게 휘날리는 히메 소매(후리소데) 양팔
+  const rightArmPivot = new THREE.Group();
+  rightArmPivot.position.set(7.5, 29.0, 0);
+  bodyGroup.add(rightArmPivot);
+
+  for (let side of [-1, 1]) {
+    const armPivot = side === 1 ? rightArmPivot : new THREE.Group();
+    if (side === -1) {
+      armPivot.position.set(-7.5, 29.0, 0);
+      bodyGroup.add(armPivot);
+    }
+    const sleeve = new THREE.Mesh(new THREE.ConeGeometry(4.8, 16, 16), ivoryRobe);
+    sleeve.position.set(side * 2.2, -6.5, 1.2);
+    sleeve.rotation.z = side * 0.38;
+    sleeve.rotation.x = -0.35;
+    addToonOutline(sleeve, 1.06);
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 12), boneWhite);
+    hand.position.set(side * 3.8, -12.5, 3.2);
+    // 손끝에서 솟아나는 공살의 회골(뼈 창)!
+    const ashBone = new THREE.Mesh(new THREE.ConeGeometry(0.9, 13, 6), new THREE.MeshBasicMaterial({ color: 0xe2e8f0 }));
+    ashBone.rotation.x = Math.PI / 2;
+    ashBone.position.set(side * 3.8, -12.5, 9.5);
+
+    armPivot.add(sleeve, hand, ashBone);
+  }
+  bodyGroup.add(lowerRobe, upperRobe);
+
+  // 4) 순백의 여신 얼굴 + 백안(Byakugan) + 이마의 붉은 윤회사륜안(제3의 눈) + 토끼 뿔!
+  const head = new THREE.Mesh(new THREE.SphereGeometry(4.8, 28, 28), boneWhite);
+  head.scale.set(0.94, 1.06, 0.96);
+  head.position.y = 36.8;
+  addToonOutline(head, 1.055);
+  bodyGroup.add(head);
+
+  // 백안 & 다크 립스틱
+  for (let side of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.88, 12, 12), new THREE.MeshBasicMaterial({ color: 0xe9d5ff }));
+    eye.scale.set(1.3, 0.75, 0.5);
+    eye.position.set(side * 1.65, 36.6, 4.45);
+    const iris = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.52, 14), new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide }));
+    iris.position.set(side * 1.65, 36.6, 4.78);
+    bodyGroup.add(eye, iris);
+  }
+  const lips = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.42, 0.4), new THREE.MeshBasicMaterial({ color: 0xbe123c }));
+  lips.position.set(0, 34.6, 4.65);
+  bodyGroup.add(lips);
+
+  // 이마 정중앙의 붉은 윤회사륜안(제3의 눈)!
+  const thirdEye = new THREE.Mesh(new THREE.SphereGeometry(1.15, 14, 14), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+  thirdEye.scale.set(0.75, 1.25, 0.5);
+  thirdEye.position.set(0, 39.0, 4.55);
+  const thirdRing = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.12, 6, 16), new THREE.MeshBasicMaterial({ color: 0x090d16 }));
+  thirdRing.position.set(0, 39.0, 4.98);
+  bodyGroup.add(thirdEye, thirdRing);
+
+  // 오오츠츠키 시조의 거대 토끼 뿔 2개
+  for (let side of [-1, 1]) {
+    const horn = createSculptedHairLock([
+      [side * 2.8, 40.5, 0.5],
+      [side * 4.8, 46.5, 0.0],
+      [side * 4.2, 52.5, -1.0]
+    ], 1.55, boneWhite, true, 0.55);
+    bodyGroup.add(horn);
+  }
+
+  // 5) 땅까지 끌리며 물결치는 초장발 은백색 여신 머리카락 (7갈래 웅장한 레이어!)
+  const silverHairMat = makeAnimeToonMat(0xf1f5f9, 0x38bdf8, 0.15);
+  for (let s = -3; s <= 3; s++) {
+    const hairStrand = createSculptedHairLock([
+      [s * 1.4, 39.5, -2.5],
+      [s * 3.2, 22.0, -6.5],
+      [s * 4.5, 4.0, -8.5]
+    ], 2.5, silverHairMat, true, 0.45, true);
+    bodyGroup.add(hairStrand);
+  }
+  // 양볼 히메컷
+  for (let side of [-1, 1]) {
+    const hime = createSculptedHairLock([
+      [side * 3.8, 38.5, 2.2],
+      [side * 4.4, 32.0, 3.0],
+      [side * 3.8, 25.0, 3.2]
+    ], 1.35, silverHairMat, true, 0.5, true);
+    bodyGroup.add(hime);
+  }
+
+  // 6) 등 뒤 거대 금빛 천륜 후광(Divinity Halo) + 황금 차크라 깃털 날개
+  const haloRing = new THREE.Mesh(
+    new THREE.TorusGeometry(21, 0.9, 10, 48),
+    new THREE.MeshBasicMaterial({ color: 0xfde047 })
+  );
+  haloRing.position.set(0, 29, -5.5);
+  bodyGroup.add(haloRing);
+
+  for (let side of [-1, 1]) {
+    const wing = buildDetailedWing3D(side, 'majestic_wings', '#fde047');
+    wing.position.set(0, 27, -4.5);
+    wing.scale.set(1.35, 1.35, 1.35);
+    bodyGroup.add(wing);
+  }
+
+  // 7) 등 뒤 팽창 구도옥(거대 흑구) + 공전하는 6연성 구도옥!
+  const gudodamaGroup = new THREE.Group();
+  gudodamaGroup.position.set(0, 30, -5);
+  const orbMat = new THREE.MeshStandardMaterial({
+    color: 0x05070c,
+    emissive: 0xf43f5e,
+    emissiveIntensity: 0.75,
+    roughness: 0.1,
+    metalness: 0.95
+  });
+  for (let i = 0; i < 6; i++) {
+    const ang = (i / 6) * Math.PI * 2;
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(2.5, 14, 14), orbMat);
+    orb.position.set(Math.cos(ang) * 19, Math.sin(ang) * 19, 0);
+    gudodamaGroup.add(orb);
+  }
+  bodyGroup.add(gudodamaGroup);
+
+  // 8) 여신 주변을 휘감는 황금 & 진홍 신성 오오라 기둥
+  const auraGroup = new THREE.Group();
+  const baseAura = new THREE.Mesh(
+    new THREE.RingGeometry(18, 23, 36).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false })
+  );
+  baseAura.position.y = 5.4;
+  auraGroup.add(baseAura);
+
+  const flames = [];
+  for (let f = 0; f < 10; f++) {
+    const ang = (f / 10) * Math.PI * 2;
+    const fCol = f % 2 === 0 ? 0xfde047 : 0xf43f5e;
+    const fMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(2.4, 8, 8),
+      new THREE.MeshBasicMaterial({ color: fCol, transparent: true, opacity: 0.65, depthWrite: false })
+    );
+    fMesh.scale.set(0.7, 5.2, 0.7);
+    fMesh.position.set(Math.cos(ang) * 15, 22 + (f % 3) * 6, Math.sin(ang) * 15);
+    auraGroup.add(fMesh);
+    flames.push({ mesh: fMesh, baseY: fMesh.position.y, phase: f * 0.9 });
+  }
+  auraGroup.userData.flames = flames;
+  root.add(auraGroup);
+
+  scene.add(root);
+  return { root, bodyGroup, rightArmPivot, holoRing, susanooGroup: null, flowingTails: [], gudodamaGroup, auraGroup };
+}
+
 function createHero3DMesh(u) {
+  if (u.key === 'creation_kaguya') {
+    return createKaguyaGoddess3DMesh(u);
+  }
+
+  if ((u.key.startsWith('b_') && u.key.includes('tail')) || u.key === 'ruin_juubi') {
+    return createBijuuMonster3DMesh(u);
+  }
+
   const def = UNITS[u.key];
   const d = getHero3DProfile(u.key, def);
   const root = new THREE.Group();
-  const scale = 0.96 + d.order * 0.055;
+  const tierScaleMap = { 1: 0.95, 2: 1.02, 3: 1.09, 4: 1.16, 5: 1.23, 6: 1.31, 7: 1.39, 8: 1.48, 9: 1.56, 10: 1.65 };
+  const scale = tierScaleMap[d.order] || (0.96 + d.order * 0.065);
+  const pedRadius = 17.5 + d.order * 0.75;
 
-  // 1) 룬 마법진 좌대
-  const pedGeo = new THREE.CylinderGeometry(18.5, 21, 4.5, 36);
+  // 1) 등급별 차등 룬 마법진 좌대 (상위 등급일수록 더 넓고 찬란하게 발광)
+  const pedGeo = new THREE.CylinderGeometry(pedRadius, pedRadius + 2.6, 4.6, 36);
   const pedMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a,
+    color: 0x090d16,
     emissive: hexToThreeColor(d.gCol),
-    emissiveIntensity: 0.38 + d.order * 0.04,
-    roughness: 0.25,
-    metalness: 0.75
+    emissiveIntensity: 0.30 + d.order * 0.06,
+    roughness: 0.22,
+    metalness: 0.8
   });
   const ped = new THREE.Mesh(pedGeo, pedMat);
-  ped.position.y = 2.25;
+  ped.position.y = 2.3;
   root.add(ped);
 
-  const rimGeo = new THREE.TorusGeometry(19.5, 0.7, 10, 48);
+  const rimGeo = new THREE.TorusGeometry(pedRadius + 1.0, 0.65 + d.order * 0.04, 10, 48);
   rimGeo.rotateX(Math.PI / 2);
   const rimMesh = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: hexToThreeColor(d.gCol) }));
-  rimMesh.position.y = 4.6;
+  rimMesh.position.y = 4.7;
   const contactShadow = new THREE.Mesh(
     getCachedGeo('contact_disc', () => {
       const g = new THREE.CircleGeometry(13.5, 20);
@@ -3162,6 +3957,88 @@ function createHero3DMesh(u) {
         rim.position.set(side * 1.65, 37.0, 4.86);
         bodyGroup.add(rim);
       }
+    } else if (d.faceExtra === 'sage_eyes') {
+      // 선인모드 나루토: 눈 주위 주황색 선인 아이섀도우 + 개구리 가로 일자 동공!
+      const sageShadowMat = new THREE.MeshBasicMaterial({ color: 0xea580c });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+      for (let side of [-1, 1]) {
+        const shadow = new THREE.Mesh(new THREE.SphereGeometry(1.18, 12, 12), sageShadowMat);
+        shadow.scale.set(1.45, 0.92, 0.45);
+        shadow.position.set(side * 1.65, 37.0, 4.35);
+        const hPupil = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.24, 0.2), pupilMat);
+        hPupil.position.set(side * 1.65, 37.0, 4.86);
+        bodyGroup.add(shadow, hPupil);
+      }
+    } else if (d.faceExtra === 'gaara_ai') {
+      // 가아라: 눈 주위 짙은 다크서클 + 왼쪽 이마 붉은 '愛' 문신
+      const darkRim = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+      for (let side of [-1, 1]) {
+        const circle = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.22, 6, 16), darkRim);
+        circle.position.set(side * 1.65, 37.0, 4.55);
+        bodyGroup.add(circle);
+      }
+      const aiMark = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.3), new THREE.MeshBasicMaterial({ color: 0xdc2626 }));
+      aiMark.position.set(-1.6, 39.2, 4.45);
+      bodyGroup.add(aiMark);
+    } else if (d.faceExtra === 'orochimaru_mark') {
+      // 오로치마루: 보라색 뱀 눈화장 + 길게 내민 붉은 뱀 혀
+      const purpMat = new THREE.MeshBasicMaterial({ color: 0x7e22ce });
+      for (let side of [-1, 1]) {
+        const mark = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.8, 6), purpMat);
+        mark.rotation.x = Math.PI;
+        mark.position.set(side * 1.65, 36.1, 4.55);
+        bodyGroup.add(mark);
+      }
+      const tongue = createSculptedHairLock([[0, 34.8, 4.5], [0.4, 33.2, 5.8], [-0.3, 31.5, 6.2]], 0.35, new THREE.MeshBasicMaterial({ color: 0xef4444 }), false, 0.6);
+      bodyGroup.add(tongue);
+    } else if (d.faceExtra === 'cursed_mark' || d.faceExtra === 'cs2_cross') {
+      // 사스케 주인 반점 / 주인2 십자 문양
+      const cmMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+      if (d.faceExtra === 'cs2_cross') {
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.45, 0.4), cmMat);
+        cross.position.set(0, 36.5, 4.82);
+        bodyGroup.add(cross);
+      } else {
+        for (let m = 0; m < 4; m++) {
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), cmMat);
+          dot.position.set(-2.3 - (m % 2) * 0.6, 36.0 + m * 0.7, 4.2);
+          bodyGroup.add(dot);
+        }
+      }
+    } else if (d.faceExtra === 'gills') {
+      // 키사메: 양볼의 상어 아가미 3줄
+      const gillMat = new THREE.MeshBasicMaterial({ color: 0x0c4a6e });
+      for (let side of [-1, 1]) {
+        for (let g = 0; g < 3; g++) {
+          const gill = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.2, 0.35), gillMat);
+          gill.position.set(side * 2.8, 36.4 - g * 0.45, 3.95);
+          bodyGroup.add(gill);
+        }
+      }
+    } else if (d.faceExtra === 'pain_piercings') {
+      // 페인 천도: 콧등과 양볼의 차크라 수신기 피어싱
+      const studMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+      const noseBar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 0.35), studMat);
+      noseBar.position.set(0, 36.4, 4.82);
+      bodyGroup.add(noseBar);
+      for (let side of [-1, 1]) {
+        for (let r = 0; r < 2; r++) {
+          const stud = new THREE.Mesh(new THREE.SphereGeometry(0.24, 6, 6), studMat);
+          stud.position.set(side * 2.5, 36.1 - r * 0.55, 4.25);
+          bodyGroup.add(stud);
+        }
+      }
+    } else if (d.faceExtra === 'tobirama_lines') {
+      // 토비라마: 양볼과 턱의 붉은 3줄 문양
+      const redMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+      for (let side of [-1, 1]) {
+        const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.5, 0.35), redMat);
+        cheek.position.set(side * 2.1, 36.0, 4.4);
+        bodyGroup.add(cheek);
+      }
+      const chin = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.1, 0.35), redMat);
+      chin.position.set(0, 34.4, 4.55);
+      bodyGroup.add(chin);
     }
   }
 
@@ -3560,6 +4437,75 @@ function createHero3DMesh(u) {
     kunai.rotation.x = Math.PI / 2;
     kunai.position.set(0, -6.3, 3.5);
     rightHandPivot.add(kunai);
+  } else if (d.handProp === 'rasenshuriken') {
+    // 나루토 풍둔 나선수리검: 손 위에 떠 있는 빛나는 나선 구슬 + 4방향 면도날 날개
+    const rCore = new THREE.Mesh(new THREE.SphereGeometry(2.3, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    rCore.position.set(0, -8.5, 1.2);
+    const bladeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+    for (let b = 0; b < 4; b++) {
+      const ang = (b * Math.PI) / 2;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.3, 2.2), bladeMat);
+      blade.position.copy(rCore.position);
+      blade.rotation.y = ang;
+      rightHandPivot.add(blade);
+    }
+    rightHandPivot.add(rCore);
+  } else if (d.handProp === 'dark_chidori') {
+    // 사스케 주인2 검은 치도리: 칠흑 구체 + 보라색 전격 링
+    const dCore = new THREE.Mesh(new THREE.SphereGeometry(3.2, 14, 14), new THREE.MeshBasicMaterial({ color: 0x05070c }));
+    const dRing = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.55, 6, 18), new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
+    dCore.position.set(0, -7.2, 1.4);
+    dRing.position.copy(dCore.position);
+    rightHandPivot.add(dCore, dRing);
+  } else if (d.handProp === 'med_chakra' || d.handProp === 'chakra_scalpel') {
+    // 사쿠라 의료 차크라 / 카부토 차크라 메스
+    const cCol = d.handProp === 'med_chakra' ? 0x34d399 : 0x38bdf8;
+    const cMat = new THREE.MeshBasicMaterial({ color: cCol, transparent: true, opacity: 0.8 });
+    const glow1 = new THREE.Mesh(new THREE.ConeGeometry(1.8, 7.5, 8), cMat);
+    glow1.rotation.x = Math.PI / 2;
+    glow1.position.set(0, -6.3, 3.5);
+    const glow2 = glow1.clone();
+    rightHandPivot.add(glow1);
+    leftRig.elbowPivot.add(glow2);
+  } else if (d.handProp === 'sand_claw') {
+    // 가아라(반수화): 오른팔 전체를 뒤덮은 거대한 수학 모래 괴물 팔 & 발톱!
+    const sandArmMat = makeAnimeToonMat(0xd97706);
+    const giantArm = new THREE.Mesh(new THREE.SphereGeometry(4.2, 14, 14), sandArmMat);
+    giantArm.scale.set(1.1, 1.6, 1.1);
+    giantArm.position.set(0, -5.8, 1.0);
+    addToonOutline(giantArm, 1.06);
+    rightHandPivot.add(giantArm);
+    for (let cl = -1; cl <= 1; cl++) {
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(0.75, 4.5, 6), new THREE.MeshBasicMaterial({ color: 0xfef3c7 }));
+      claw.rotation.x = Math.PI / 2;
+      claw.position.set(cl * 1.5, -7.2, 4.5);
+      rightHandPivot.add(claw);
+    }
+  } else if (d.handProp === 'piston') {
+    // 쥬고(주인화): 오른팔 기계식 주인 부스터 피스톤
+    const pMat = makeAnimeToonMat(0x475569, 0xf97316, 0.5);
+    const armPiston = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 9.5, 12), pMat);
+    armPiston.position.set(0, -5.5, 0.5);
+    addToonOutline(armPiston, 1.06);
+    rightHandPivot.add(armPiston);
+  } else if (d.handProp === 'wood_branch') {
+    // 야마토: 오른손에서 뻗어나온 목둔 나무 줄기
+    const wood = createSculptedHairLock([[0, -6.3, 1], [0.8, -6.3, 7], [-0.5, -6.3, 13]], 1.2, makeAnimeToonMat(0x78350f));
+    rightHandPivot.add(wood);
+  } else if (d.handProp === 'pipe') {
+    // 우타카타: 비눗방울 대나무 담뱃대 + 비눗방울
+    const pipeStick = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.35, 12, 8), makeAnimeToonMat(0x15803d));
+    pipeStick.rotation.x = Math.PI / 2;
+    pipeStick.position.set(0, -6.3, 5.5);
+    const bubble = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 12), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.6 }));
+    bubble.position.set(0, -5.2, 12.5);
+    rightHandPivot.add(pipeStick, bubble);
+  } else if (d.handProp === 'clay_orb') {
+    // 데이다라: 흰색 기폭점토 새
+    const bird = new THREE.Mesh(new THREE.SphereGeometry(2.0, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    bird.scale.set(1.5, 0.7, 1.1);
+    bird.position.set(0, -6.8, 1.5);
+    rightHandPivot.add(bird);
   }
 
   // 등 뒤 소품
@@ -3623,6 +4569,54 @@ function createHero3DMesh(u) {
       const orb = new THREE.Mesh(new THREE.SphereGeometry(2.8, 14, 14), new THREE.MeshBasicMaterial({ color: cols[i] }));
       orb.position.set(Math.cos(ang) * 14, 28 + Math.sin(ang) * 10, -5);
       bodyGroup.add(orb);
+    }
+  } else if (d.backProp === 'ashura_halo') {
+    // 창조: 아수라 육도나루토 등 뒤 거대 황금 구도옥 후광!
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(18.5, 0.85, 8, 36), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    halo.position.set(0, 29, -5.5);
+    bodyGroup.add(halo);
+    for (let g = 0; g < 9; g++) {
+      const ang = (g / 9) * Math.PI * 2;
+      const gOrb = new THREE.Mesh(new THREE.SphereGeometry(1.9, 10, 10), new THREE.MeshBasicMaterial({ color: 0x090d16 }));
+      gOrb.position.set(Math.cos(ang) * 18.5, 29 + Math.sin(ang) * 18.5, -5.5);
+      bodyGroup.add(gOrb);
+    }
+  } else if (d.backProp === 'mokuton') {
+    // 하시라마: 등 뒤에서 솟아나는 목둔 거목 줄기와 초록 잎사귀
+    const woodMat = makeAnimeToonMat(0x78350f);
+    const leafMat = makeAnimeToonMat(0x16a34a);
+    for (let side of [-1, 1]) {
+      const branch = createSculptedHairLock([[side * 3, 20, -4], [side * 9, 32, -7], [side * 12, 42, -5]], 1.8, woodMat);
+      const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5, 1), leafMat);
+      crown.position.set(side * 12, 42, -5);
+      bodyGroup.add(branch, crown);
+    }
+  } else if (d.backProp === 'kirin_dragon') {
+    // 기린 사스케: 상공에서 내려다보는 푸른 번개 용(기린)의 머리!
+    const kMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+    const dragonHead = new THREE.Mesh(new THREE.ConeGeometry(4.5, 14, 6), kMat);
+    dragonHead.rotation.x = Math.PI * 0.75;
+    dragonHead.position.set(6, 48, -2);
+    const horn1 = createSculptedHairLock([[4, 52, -4], [2, 58, -8]], 1.0, new THREE.MeshBasicMaterial({ color: 0xffffff }), false);
+    const horn2 = createSculptedHairLock([[8, 52, -4], [10, 58, -8]], 1.0, new THREE.MeshBasicMaterial({ color: 0xffffff }), false);
+    bodyGroup.add(dragonHead, horn1, horn2);
+  } else if (d.backProp === 'crows') {
+    // 이타치: 주변을 날아다니는 칠흑의 까마귀 떼
+    const crowMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+    const crowCoords = [[-13, 34, -3], [14, 38, -2], [-11, 22, -6], [12, 26, -5]];
+    crowCoords.forEach(([cx, cy, cz]) => {
+      const cBody = new THREE.Mesh(new THREE.SphereGeometry(1.3, 8, 8), crowMat);
+      cBody.scale.set(2.2, 0.5, 0.8);
+      cBody.position.set(cx, cy, cz);
+      cBody.rotation.z = 0.4;
+      bodyGroup.add(cBody);
+    });
+  } else if (d.backProp === 'white_snakes') {
+    // 오로치마루 / 앙코: 어깨 뒤로 뻗어나오는 백사 떼
+    const snakeMat = makeAnimeToonMat(0xf8fafc);
+    for (let side of [-1, 1]) {
+      const snake = createSculptedHairLock([[side * 5, 27, -3], [side * 11, 34, -2], [side * 9, 41, 3]], 1.35, snakeMat);
+      bodyGroup.add(snake);
     }
   }
 
@@ -3734,6 +4728,17 @@ function createHero3DMesh(u) {
     }
     auraGroup.userData.flames = flames;
     root.add(auraGroup);
+  }
+
+  // 10) [등급 위계 표시] 캐릭터 원작 실루엣을 가리지 않도록 발밑 좌대 봉인진으로 등급 권위 표현
+  const gColorThree = hexToThreeColor(d.gCol);
+  if (d.order >= 7) {
+    const outerSeal = new THREE.Mesh(
+      new THREE.RingGeometry(pedRadius + 2.2, pedRadius + 3.6 + (d.order - 7) * 0.5, 48).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: gColorThree, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+    );
+    outerSeal.position.y = 4.9;
+    root.add(outerSeal);
   }
 
   scene.add(root);
@@ -4329,6 +5334,23 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
     spike2.rotation.z = Math.PI / 3;
     const rim = new THREE.Mesh(new THREE.OctahedronGeometry(8.2 * tierScale, 0), new THREE.MeshBasicMaterial({ color: 0xdc2626, wireframe: true }));
     projGroup.add(spike1, spike2, rim);
+  } else if (pType === 'all_killing_ash_bones') {
+    // [오오츠츠키 카구야 전용 궁극기] 이공간 아메노미나카 차원문 + 팽창 구도옥 + 공살의 회골 다발!
+    jutsuColor = new THREE.Color(0xfde047);
+    impactStyle = 'amaterasu';
+    spinZ = 18;
+    const portalOuter = new THREE.Mesh(new THREE.TorusGeometry(18, 1.4, 8, 28), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+    const portalInner = new THREE.Mesh(new THREE.TorusGeometry(13, 1.1, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    const blackCore = new THREE.Mesh(new THREE.SphereGeometry(9.5, 16, 16), new THREE.MeshBasicMaterial({ color: 0x05070c }));
+    projGroup.add(portalOuter, portalInner, blackCore);
+    // 5발의 날카로운 공살의 회골(뼈 창) 동시 발사 조형
+    for (let b = 0; b < 5; b++) {
+      const ang = (b / 5) * Math.PI * 2;
+      const boneShaft = new THREE.Mesh(new THREE.ConeGeometry(2.2, 34, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      boneShaft.rotation.x = Math.PI / 2;
+      boneShaft.position.set(Math.cos(ang) * 8.5, Math.sin(ang) * 8.5, 10);
+      projGroup.add(boneShaft);
+    }
   } else if (pType.includes('bijuu') || pType.includes('truth_seeker') || pType.includes('chibaku') || pType.includes('kamui') || pType.includes('shinra_tensei') || pType.includes('ten_tails') || pType.includes('kotoamatsukami')) {
     // 미수옥 / 구도옥 / 지폭천성 / 카무이: 압축된 고밀도 흑구 + 뒤틀리는 시공간 링
     jutsuColor = new THREE.Color(pType.includes('bijuu') ? 0xf97316 : 0xa855f7);
@@ -4354,6 +5376,76 @@ function spawn3DProjectileAndExplosion(u, target, unitDef, isCrit) {
     waterDrill.rotation.x = Math.PI / 2;
     const spiral = new THREE.Mesh(new THREE.TorusGeometry(6.5 * tierScale, 0.9, 6, 18), new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
     projGroup.add(waterDrill, spiral);
+  } else if (pType.includes('tiger') || pType.includes('night_guy') || pType.includes('jet_cannon')) {
+    // 마이트 가이(점심 호랑이 / 밤가이 혈룡) & 쥬고: 포효하는 맹수/혈룡의 아가리 & 충격파!
+    const isNightGuy = pType.includes('night_guy');
+    jutsuColor = new THREE.Color(isNightGuy ? 0xef4444 : 0x38bdf8);
+    impactStyle = 'vortex';
+    spinZ = 12;
+    const beastHead = new THREE.Mesh(new THREE.ConeGeometry(9.5 * tierScale, 26 * tierScale, 7), new THREE.MeshBasicMaterial({ color: jutsuColor, transparent: true, opacity: 0.88 }));
+    beastHead.rotation.x = Math.PI / 2;
+    const shockHalo = new THREE.Mesh(new THREE.TorusGeometry(11 * tierScale, 1.4, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    projGroup.add(beastHead, shockHalo);
+  } else if (pType.includes('shark')) {
+    // 호시가키 키사메(수둔 대폭수충파 / 대교탄): 거대한 푸른 차크라 상어 탄환!
+    jutsuColor = new THREE.Color(0x0284c7);
+    impactStyle = 'water';
+    const sharkBody = new THREE.Mesh(new THREE.ConeGeometry(7.2 * tierScale, 28 * tierScale, 10), new THREE.MeshBasicMaterial({ color: 0x0284c7 }));
+    sharkBody.rotation.x = Math.PI / 2;
+    const dorsalFin = new THREE.Mesh(new THREE.ConeGeometry(3.2 * tierScale, 9 * tierScale, 4), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    dorsalFin.position.set(0, 6.5 * tierScale, -2);
+    dorsalFin.rotation.x = -0.35;
+    projGroup.add(sharkBody, dorsalFin);
+  } else if (pType.includes('sand')) {
+    // 가아라(사박궤 / 모래 수리검 / 사폭대장 / 수학 풍둔 연공탄): 황금빛 모래 파도 & 모래창!
+    jutsuColor = new THREE.Color(0xd97706);
+    impactStyle = 'sand';
+    spinZ = 14;
+    const sandWave = new THREE.Mesh(new THREE.DodecahedronGeometry(8.5 * tierScale, 1), new THREE.MeshBasicMaterial({ color: 0xd97706 }));
+    sandWave.scale.set(1.35, 0.65, 1.8);
+    const sandSpear = new THREE.Mesh(new THREE.ConeGeometry(4.2 * tierScale, 26 * tierScale, 6), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+    sandSpear.rotation.x = Math.PI / 2;
+    projGroup.add(sandWave, sandSpear);
+  } else if (pType.includes('snake') || pType.includes('ink_beast')) {
+    // 오로치마루/앙코(백사/쌍사상살) & 사이(초수위화): 구불구불 돌진하는 뱀/먹물 짐승!
+    const isInk = pType.includes('ink');
+    jutsuColor = new THREE.Color(isInk ? 0x1e293b : 0xf8fafc);
+    impactStyle = 'pierce';
+    for (let s = 0; s < 3; s++) {
+      const seg = new THREE.Mesh(new THREE.SphereGeometry((3.8 - s * 0.7) * tierScale, 10, 10), new THREE.MeshBasicMaterial({ color: isInk ? 0x090d16 : (s === 0 ? 0xa855f7 : 0xffffff) }));
+      seg.position.set((s % 2 === 0 ? 1 : -1) * 2.5, 0, (1 - s) * 8 * tierScale);
+      projGroup.add(seg);
+    }
+  } else if (pType.includes('bubble') || pType.includes('scale_powder') || pType.includes('octopus_ink')) {
+    // 우타카타(산성 비눗방울), 후우(인분 은신술), 킬러비(문어 먹물): 다중 구체 클러스터!
+    const bCol = pType.includes('octopus') ? 0x312e81 : (pType.includes('scale') ? 0x4ade80 : 0x67e8f9);
+    jutsuColor = new THREE.Color(bCol);
+    impactStyle = 'vortex';
+    spinZ = 16;
+    for (let b = 0; b < 5; b++) {
+      const ang = (b / 5) * Math.PI * 2;
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(3.6 * tierScale, 12, 12), new THREE.MeshBasicMaterial({ color: bCol, transparent: true, opacity: 0.78 }));
+      orb.position.set(Math.cos(ang) * 5.5 * tierScale, Math.sin(ang) * 5.5 * tierScale, (b % 2) * 4);
+      projGroup.add(orb);
+    }
+  } else if (pType.includes('hakke') || pType.includes('twin_lion') || pType.includes('cherry') || pType.includes('heaven_kick')) {
+    // 네지(팔괘 64장), 히나타(유보 쌍사권), 사쿠라/츠나데(괴력): 차크라 장풍 & 사자 머리!
+    const hCol = pType.includes('twin_lion') ? 0xc084fc : (pType.includes('cherry') || pType.includes('heaven') ? 0xf472b6 : 0x38bdf8);
+    jutsuColor = new THREE.Color(hCol);
+    impactStyle = 'vortex';
+    const palmWave = new THREE.Mesh(new THREE.TorusGeometry(9.5 * tierScale, 1.4, 8, 24), new THREE.MeshBasicMaterial({ color: hCol }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(5.2 * tierScale, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    projGroup.add(palmWave, core);
+  } else if (pType.includes('shadow') || pType.includes('chain') || pType.includes('scalpel') || pType.includes('wind_vacuum') || pType.includes('steam') || pType.includes('butterfly')) {
+    // 시카마루(그림자 흉내술), 카린(차크라 사슬), 단조(풍둔 진공대옥), 쵸지(육탄전차)
+    const sCol = pType.includes('shadow') ? 0x4f46e5 : (pType.includes('butterfly') ? 0xf472b6 : (pType.includes('steam') ? 0xf8fafc : 0x34d399));
+    jutsuColor = new THREE.Color(sCol);
+    impactStyle = 'slash';
+    spinZ = 22;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(8.5 * tierScale, 1.2, 6, 20), new THREE.MeshBasicMaterial({ color: sCol }));
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(4.5 * tierScale, 24 * tierScale, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    spike.rotation.x = Math.PI / 2;
+    projGroup.add(ring, spike);
   } else {
     // 기본 풍마 수리검: 4날 십자 별 수리검
     jutsuColor = gradeCol;
@@ -5030,13 +6122,54 @@ function draw() {
       entry.bodyGroup.rotation.y = u.targetAngle;
     }
     const atkPhase = u.attackAnim || 0;
-    entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + Math.sin(atkPhase * Math.PI) * 5;
+    const pulse = Math.sin(atkPhase * Math.PI);
+    const uDef = UNITS[u.key];
+    const pType = uDef.projType || '';
+
     if (entry.rightArmPivot.userData.baseRotX === undefined) {
       entry.rightArmPivot.userData.baseRotX = entry.rightArmPivot.rotation.x;
+      entry.rightArmPivot.userData.baseRotY = entry.rightArmPivot.rotation.y;
+      entry.rightArmPivot.userData.baseRotZ = entry.rightArmPivot.rotation.z;
     }
-    entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - Math.sin(atkPhase * Math.PI) * 1.15;
 
-    if (entry.holoRing) entry.holoRing.rotation.z = now * 0.9;
+    if (entry.isMonster) {
+      // [거대 미수 1~9미 & 십미 본체 전용 공격 모션]: 상체를 뒤로 젖혀 포효하다가 전방으로 몸을 숙이며 미수옥/브레스 발사!
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.6 + u.id) * 1.4 + pulse * 6.5;
+      entry.bodyGroup.position.z = pulse * 7.5;
+      entry.bodyGroup.rotation.x = Math.sin(atkPhase * Math.PI * 2) * 0.24;
+      const roarScale = monsterBaseScaleOf(u.key) * (1 + pulse * 0.08);
+      entry.bodyGroup.scale.set(roarScale, roarScale * (1 + pulse * 0.05), roarScale);
+    } else if (pType.includes('whirlwind') || pType.includes('lotus') || pType.includes('asakujaku') || pType.includes('night_guy') || pType.includes('hirudora') || pType.includes('liger')) {
+      // [체술·팔문둔갑 계열]: 공중 도약 회전 발차기 / 전방 강타 펀치!
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + pulse * 10.5;
+      entry.bodyGroup.rotation.y += atkPhase > 0 ? pulse * 1.8 : 0;
+      entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - pulse * 1.45;
+      entry.rightArmPivot.rotation.z = entry.rightArmPivot.userData.baseRotZ - pulse * 0.4;
+    } else if (pType.includes('sword') || pType.includes('blade') || pType.includes('sever') || pType.includes('majestic') || pType.includes('samehada') || pType.includes('fan')) {
+      // [검술·부채 계열]: 대각선 횡베기 호쾌한 스윙 + 상체 회전!
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + pulse * 4.5;
+      entry.bodyGroup.rotation.y += atkPhase > 0 ? (0.5 - atkPhase) * 1.2 : 0;
+      entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - pulse * 1.35;
+      entry.rightArmPivot.rotation.y = entry.rightArmPivot.userData.baseRotY + (0.5 - atkPhase) * 1.4;
+    } else if (pType.includes('kirin') || pType.includes('meteor') || pType.includes('tsukuyomi') || pType.includes('indra_arrow')) {
+      // [천재지변·낙뢰/운석 계열]: 하늘을 향해 팔을 치켜들었다가 내리꽂는 지휘 모션!
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + pulse * 7.5;
+      entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - pulse * 1.85;
+    } else if (pType.includes('rasengan') || pType.includes('chidori') || pType.includes('raikiri') || pType.includes('rasenshuriken')) {
+      // [나선환·치도리 돌진 계열]: 전방으로 낮게 웅크리며 손끝을 찔러 넣는 돌진 자세!
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + pulse * 3.5;
+      entry.bodyGroup.position.z = pulse * 6.5;
+      entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - pulse * 1.25;
+    } else {
+      // [표준 인술·투척 계열]: 민첩한 수리검 투척 및 인술 방출 모션
+      entry.bodyGroup.position.y = 5 + Math.sin(now * 1.4 + u.id) * 1.2 + pulse * 4.8;
+      entry.bodyGroup.position.z = 0;
+      entry.rightArmPivot.rotation.x = entry.rightArmPivot.userData.baseRotX - pulse * 1.15;
+      entry.rightArmPivot.rotation.y = entry.rightArmPivot.userData.baseRotY;
+      entry.rightArmPivot.rotation.z = entry.rightArmPivot.userData.baseRotZ;
+    }
+
+    if (entry.holoRing) { entry.holoRing.rotation.z = now * 0.9; entry.holoRing.rotation.y = now * 0.65; }
     if (entry.gudodamaGroup) entry.gudodamaGroup.rotation.z = now * 1.1;
     if (entry.auraGroup) {
       entry.auraGroup.rotation.y = now * 0.85;
